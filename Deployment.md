@@ -1,15 +1,20 @@
-While it's possible to run a RIFE2 application with the embedded Jetty server in production,
-it's quite likely that you might want to create a standard `war` archive and deploy your application to another servlet container.
+While it's possible to run a RIFE2 application with the embedded Jetty server
+in production, it's quite likely that you might want to create a standard `war`
+archive and deploy your application to another servlet container.
 
 The good news is that you don't need to change anything to your code at all!
 
-RIFE2 provides a standard filter implementation that takes a `Site` class name as its parameter.
+RIFE2 provides a standard filter implementation that takes a `Site` class name
+as its parameter.
 
-### Hello World deployment descriptor
+## Hello World deployment descriptor
 
-In order to deploy the [Hello World application](Getting-Started), all you need to do is use the following `web.xml` deployment descriptor.
+In order to deploy the [Hello World application](Getting-Started), all you need
+to do is use the following `web.xml` deployment descriptor.
 
-The `rifeSiteClass` init parameter has been set to the `hello.App` class name, which will be instantiated by the `RifeFilter` as your web application is deployed.
+The `rifeSiteClass` init parameter has been set to the `hello.App` class name,
+which will be instantiated by the `RifeFilter` as your web application is
+deployed.
 
 ```xml
 <web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
@@ -32,7 +37,7 @@ The `rifeSiteClass` init parameter has been set to the `hello.App` class name, w
 </web-app>
 ```
 
-### Update your Gradle project to build the `war` archive
+## Update your Gradle project to build the `war` archive
 
 Create the `war` subproject:
 
@@ -47,7 +52,8 @@ rootProject.name = "hello"
 include("app","war")
 ```
 
-Put the `web.xml` deployment descriptor from above in your project at `war/src/web.xml`.
+Put the `web.xml` deployment descriptor from above in your project at
+`war/src/web.xml`.
 
 Create your subproject build settings at `war/build.gradle.kts`:
 
@@ -86,4 +92,4 @@ Your `war` archive will be available at `war/build/libs/hello-1.0.war`.
 
 ---
 
-### Next _todo_
+### Next learn about [Routing](Routing)

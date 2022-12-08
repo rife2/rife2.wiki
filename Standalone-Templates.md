@@ -1,6 +1,9 @@
-RIFE2's template engine is not tied to its web engine and can be used for any text templating purpose.
+RIFE2's template engine is not tied to its web engine and can be used for any
+text templating purpose.
 
-In fact, RIFE2's internal SQL abstraction layer uses the template engine to describe structural and syntactical variations in SQL across the different supported databases.
+In fact, RIFE2's internal SQL abstraction layer uses the template engine to
+describe structural and syntactical variations in SQL across the different
+supported databases.
 
 Other examples of using the templates without the web engine are:
 
@@ -12,7 +15,8 @@ Other examples of using the templates without the web engine are:
 
 ## Example
 
-As an example, let's dynamically change the content of an HTML template and print it to the standard out, without the web engine being in sight.
+As an example, let's dynamically change the content of an HTML template and
+print it to the standard out, without the web engine being in sight.
 
 ```java
 public class App {
@@ -50,7 +54,8 @@ Hello World
 
 ## Configuration
 
-All that's needed for this to work is to include the RIFE2 jar on the class path.
+All that's needed for this to work is to include the RIFE2 jar on the
+classpath.
 
 In Gradle:
 ```kotlin
@@ -68,9 +73,12 @@ In Maven:
 
 ## Pre-compile Templates
 
-When you package your application, you'll probably want to include the template `.class` files instead of the source files.
+When you package your application, you'll probably want to include the template
+`.class` files instead of the source files.
 
-This can be easily done by excluding the template files from your jar package creation and using the RIFE2's `TemplateDeployer` class to generate all the template classes.
+This can be easily done by excluding the template files from your jar package
+creation and using the RIFE2's `TemplateDeployer` class to generate all the
+template classes.
 
 For example in Gradle:
 
