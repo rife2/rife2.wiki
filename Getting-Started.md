@@ -9,53 +9,77 @@ Since then, the world and Java have changed and many of the original RIFE APIs c
 
 # Getting Started
 
-## Create a new project and add the RIFE2 dependency
+## Create a new project
 
-I prefer the Gradle build tool, so that what I will focus on.
+I prefer the [Gradle](https://gradle.org) build tool, so that what I will focus on.
 
 It should be easy to adapt these instructions to other build tools like Maven or Ivy.
 
+Create a new directory and initialize a Gradle project.
+
 ```shell
+mkdir hello
+cd hello
 gradle init
+# choose the following options:
+#   2. application
+#   3. java
+#   1. no - only one
+#   2. Kotlin DSL
+#   no new APIs
+#   4. JUnit Jupiter
+#   default project name
+#   default package name
 ```
 
-Edit `settings.gradle.kts` and add the RIFE2 dependency (provided you're using the Kotlin DSL):
+Edit `app/build.gradle.kts`, name your app's archive add the RIFE2 dependency:
 
 ```kotlin
-implementation("com.uwyn.rife2:rife2:0.5.8")
+// ...
+base {
+    archivesName.set("hello")
+    version = 1.0
+}
+
+dependencies {
+    // ...
+    implementation("com.uwyn.rife2:rife2:0.5.8")
+    // ...
+    // I remove the com.google.guava:guava dependency that Gradle added
+    // ...
+}
 ```
 
 ## Create a RIFE2 Hello World web application
 
-Create the file `HelloWorld.java`:
+Change the file `app/src/main/java/hello/App.java` into:
 
 ```java
+package hello;
+
 import rife.engine.*;
 
-public class HelloWorld extends Site {
+public class App extends Site {
     public void setup() {
         get("/hello", c -> c.print("Hello World"));
     }
 
     public static void main(String[] args) {
-        new Server().start(new HelloWorld());
+        new Server().start(new App());
     }
 }
 ```
 
 ## Run it standalone after adding the Jetty server
 
-Edit `settings.gradle.kts`, set the main class and add the Jetty dependencies:
+Edit `app/build.gradle.kts` and add the Jetty dependencies:
 
 ```kotlin
-application {
-    mainClass.set("HelloWorld")
-}
-
 dependencies {
-    implementation("com.uwyn.rife2:rife2:0.5.8")
+    // ...
     runtimeOnly("org.eclipse.jetty:jetty-server:11.0.12")
     runtimeOnly("org.eclipse.jetty:jetty-servlet:11.0.12")
+    // ...
 }
 ```
 
@@ -68,3 +92,6 @@ gradle run
 ## Visit your web application
 
 Open [http://localhost:8080/hello](http://localhost:8080/hello) in your browser.
+
+---
+### Next learn about [Deployment](Deployment)
