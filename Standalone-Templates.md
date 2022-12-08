@@ -52,9 +52,9 @@ Hello World
 
 All that's needed for this to work is to include the RIFE2 jar on the class path.
 
-In Groovy:
+In Gradle:
 ```kotlin
-implementation("com.uwyn.rife2:rife2:0.5.0")
+implementation("com.uwyn.rife2:rife2:0.5.8")
 ```
 
 In Maven:
@@ -62,7 +62,7 @@ In Maven:
 <dependency>
   <groupId>com.uwyn.rife2</groupId>
   <artifactId>rife2</artifactId>
-  <version>0.5.0</version>
+  <version>0.5.8</version>
 </dependency>
 ```
 
