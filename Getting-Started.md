@@ -25,14 +25,6 @@ Edit `settings.gradle.kts` and add the RIFE2 dependency (provided you're using t
 implementation("com.uwyn.rife2:rife2:0.5.8")
 ```
 
-```xml
-<dependency>
-    <groupId>com.uwyn.rife2</groupId>
-    <artifactId>rife2</artifactId>
-    <version>0.5.8</version>
-</dependency>
-```
-
 ## Create a RIFE2 Hello World web application
 
 Create the file `HelloWorld.java`:
