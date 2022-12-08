@@ -97,4 +97,4 @@ gradle run
 Open [http://localhost:8080/hello](http://localhost:8080/hello) in your browser.
 
 ---
-### Next learn about [Deployment](Deployment)
+*Next learn about [Deployment](Deployment)*
