@@ -8,6 +8,8 @@ and pieces of information as I write them.
 * [Routing](Routing)
 * [Elements](Elements)
 * [Field Annotations](Field-Annotations)
+* [Site](Site)
+* [Path Info Mapping](Path-Info-Mapping)
 * [Standalone Templates](Standalone-Templates)
 
 Thanks for reading!
