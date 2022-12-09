@@ -78,16 +78,10 @@ are available for evaluating the remainder of the URL, called the path info.
 The `Element` implementations are where the logic of your application lives.
 
 In all the examples so far, elements have been lambdas that are very concise
-and convenient for short pieces of code. When using lambdas, a single element
-instance is used for all the requests of a particular route. You might be 
-tempted to replace the lambda with an anonymous inner class, but be aware
-that any fields that are added to that class will then be shared amongst all
-the requests.
+and convenient for short pieces of code.
 
 Once your logic becomes more involved, RIFE2 expects you to create separate
-element classes and to pass these into the route definition. Each request
-will then receive a different instance of the class and fields will only be
-available to that request.
+element classes and to pass these into the route definition. 
 
 For example, let's change the [Hello World](Getting-Started) example to use
 a `HelloWorld` element class.

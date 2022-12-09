@@ -7,6 +7,7 @@ and pieces of information as I write them.
 * [Deployment](Deployment)
 * [Routing](Routing)
 * [Elements](Elements)
+* [Field Annotations](Field-Annotations)
 * [Standalone Templates](Standalone-Templates)
 
 Thanks for reading!
