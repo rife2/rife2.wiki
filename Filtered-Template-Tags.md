@@ -2,4 +2,4 @@ TODO
 
 ---
 
-*Next learn about [Template Types](Template-Types)*
+*Next learn more about [Template Types](Template-Types)*

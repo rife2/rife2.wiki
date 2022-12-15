@@ -219,4 +219,4 @@ separating template into different files.
 
 ---
 
-*Next learn about [Filtered Template Tags](Filtered-Template-Tags)*
+*Next learn more about [Filtered Template Tags](Filtered-Template-Tags)*

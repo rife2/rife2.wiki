@@ -45,4 +45,4 @@ structure of the path info you're mapping.
 
 ---
 
-*Next learn about [Bidirectional Templates](Bidirectional-Templates)*
+*Next learn more about [Bidirectional Templates](Bidirectional-Templates)*
