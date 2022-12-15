@@ -1,3 +1,11 @@
+RIFE2 provides a unique template engine that is logic-less and bidirectional.
+
+The bi-directionality allows the templates to perform the original intent of
+templating in the real world, providing patterns and models to be used for
+further processing and manipulation.
+
+## Value and Block Tags
+
 RIFE2's templates contain two main concepts:
 * *values* - that can be filled in with content and data
 * *blocks* - that will be stripped away and that provide content building blocks
@@ -89,17 +97,126 @@ Another benefit is that RIFE2's template tags can be HTML comments, making them
 completely invisible. This allows you to work on your HTML design as usual and
 preview the template file with a regular browser.
 
-## Include Tags
+Common template manipulation methods include:
+
+```java
+t.setValue(String id, Object value);           // sets contents to a value
+t.setBean(Object bean);                        // sets bean properties for matching values
+t.setBean(Object bean, String prefix);         // sets bean properties for prefixed values
+t.appendValue(String id, Object value);        // appends content to a value
+t.removeValue(String id);                      // remove the constructed content of a value
+t.blankValue(String id);                       // set a value to an empty string
+t.clear();                                     // resets the template to a clean state
+t.setBlock(String valueBlockId);               // set a block to a value with the same ID
+t.setBlock(String valueId, String blockId);    // set a block to a value
+t.appendBlock(String valueBlockId);            // append a block to a value with the same ID
+t.appendBlock(String valueId, String blockId); // append a block to a value
+t.getBlock(String id);                         // get the evaluated content of a block
+t.getContent();                                // get the evaluated content of the template
+```
 
 ## Comment Tags
 
+RIFE2 allows you to comment your templates with tags that will be stripped away.
+
+You could for instance change `Common.html` to include its purpose as a comment:
+```html
+<title>Hello World</title>
+<!--c head section-->Additional meta tags belong here<!--/c-->
+<meta charset="UTF-8">
+<meta property="og:type" content="website">
+```
+
+## Include Tags
+
+Certain sections of templates are often commonly used. RIFE2 allows you to
+include other templates and share the content.
+
+For instance, you might want to have a set of meta tags that are included in the
+`HelloForm.html` head section, and that also apply to other templates.
+
+You could change `HelloForm.html` to:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--i Common/-->
+</head>
+<body>
+<!--v content/-->
+<!--b form-->
+<form action="{{v route:hello/}}" method="post" name="hello">
+  <input type="submit" name="Submit">
+</form>
+<!--/b-->
+<!--b text--><p id="greeting">Hello World</p><!--/b-->
+</body>
+</html>
+```
+
+With `Common.html` being:
+
+```html
+<title>Hello World</title>
+<meta charset="UTF-8">
+<meta property="og:type" content="website">
+```
+
+When you visit the page, you'll see that `Hello World` is now the window title
+and when you view the source of the HTML page, you'll notice that those two meta
+tags have been added.
+
+It's important to note that all include tags will be processed as the first
+parsing step. Only after all inclusions are performed, the block and value tags
+will be evaluated. This allows for some useful constructs with the block value
+and block append tags that are explained below.
+
 ## Block Value and Block Append Tags
 
-## Filtered Value and Block Tags
+You might have noticed that having `Hello World` in the `title` tag above might
+suitable for reuse across many pages, however the `title` tag itself is.
 
-## Template Factory Types
+Let's change `Common.html` to make that changeable:
 
+```html
+<title><!--v title-->Hello World<!--/v--></title>
+<meta charset="UTF-8">
+<meta property="og:type" content="website">
+```
+
+This will provide default content for the `title` value tag, and also allows
+it to be changed.
+
+Now let's create another template that does this, for instance:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--i Common/-->
+<!--bv title-->Welcome Universe<!--/bv-->
+</head>
+<body>
+Welcome Universe!
+</body>
+</html>
+```
+
+When this template is evaluated, the `bv` (block value) tag will define a block
+with the name `title`. As with any template block, its contents will be stripped
+but the `bv` nature will automatically set that content to any value tag with
+the same name, in this case replacing the title of the page with
+`Welcome Universe`.
+
+The `ba` tag (block append), has a similar behavior but instead appends the
+content to a value tag with the same name.
+
+As mentioned above, having all the template inclusions being resolved before
+processing value and block tags, allows the `bv` and `ba` tags to perform
+convenient template content manipulation by merely using related names and 
+separating template into different files.
 
 ---
 
-*Next learn about [Standalone Templates](Standalone-Templates)*
+*Next learn about [Filtered Template Tags](Filtered-Template-Tags)*
