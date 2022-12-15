@@ -49,8 +49,8 @@ Sometimes, the same logic can be served by multiple path info mapping patterns.
 This can be achieved in RIFE2 by creating your element as a class and defining
 multiple routes towards it.
 
-For instance, your element might be to handle either the person's first name, or
-their full name:
+For instance, your element might want to handle either the person's first name
+or their full name:
 
 ```java
 public class HelloPerson implements Element {
@@ -77,7 +77,7 @@ public class App extends Site {
 }
 ```
 
-Both URLs  [http://localhost:8080/hello/Jimmy](http://localhost:8080/hello/Jimmy)
+Both the URLs [http://localhost:8080/hello/Jimmy](http://localhost:8080/hello/Jimmy)
 and [http://localhost:8080/hello/Jimmy/John](http://localhost:8080/hello/Jimmy/John)
 will now work.
 

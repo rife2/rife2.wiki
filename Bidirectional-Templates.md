@@ -115,6 +115,20 @@ t.getBlock(String id);                         // get the evaluated content of a
 t.getContent();                                // get the evaluated content of the template
 ```
 
+## Default Value Content
+
+Value tags can be expressed in a short or a long form, for example:
+
+```html
+<!--v value1/-->
+<!--v value2-->default content<!--/v-->
+```
+
+When using the long form, any content between the value start and end tags will
+be considered the default content. Note that you can't nest value tags. If you
+want more complicated default content, consider using block value tags as 
+described below.
+
 ## Comment Tags
 
 RIFE2 allows you to comment your templates with tags that will be stripped away.
@@ -216,6 +230,18 @@ As mentioned above, having all the template inclusions being resolved before
 processing value and block tags, allows the `bv` and `ba` tags to perform
 convenient template content manipulation by merely using related names and 
 separating template into different files.
+
+## Two Tag Formats
+
+You might have noticed that there are two ways to write RIFE2 template tags.
+
+* a long one that is an HTML comment:  
+  `<!--v id-->default content<!--/v-->`
+* a short one that can be used inside tags without generating invalid XML:  
+  `{{v id}}default content{{/v}}`
+
+You can freely decide to use either, depending on what makes the most sense or
+feels the most natural to you.
 
 ---
 
