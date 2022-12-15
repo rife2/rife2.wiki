@@ -36,15 +36,18 @@ public class HelloWorld implements Element {
 }
 ```
 
-After starting the web application, visit the route: [http://localhost:8080/hello](http://localhost:8080/hello).
+After starting the web application, visit the route:
+[http://localhost:8080/hello](http://localhost:8080/hello).
 
-The element's `name` field has the default value `"Unknown"`, so as you visit the URL without query parameters, you'll see the output:
+The element's `name` field has the default value `"Unknown"`, so as you visit
+the URL without query parameters, you'll see the output:
 
 ```
 Hello World, Unknown
 ```
 
-Now, pass in a value through a query parameter: [http://localhost:8080/hello?Joe](http://localhost:8080/hello?Joe).
+Now, pass in a value through a query parameter:
+[http://localhost:8080/hello?Joe](http://localhost:8080/hello?Joe).
 
 As expected, you'll see:
 
@@ -52,19 +55,23 @@ As expected, you'll see:
 Hello World, Joe
 ```
 
-Now, let's change how the route's path info mapping so that the parameter can come in through the URL.
+Now, let's change how the route's [path info mapping](Path-Info-Mapping) so that
+the parameter can come in through the URL.
 
 ```java
 get("/hello", PathInfoHandling.MAP(m -> m.p("name")), HelloWorld.class);
 ```
 
-When you visit the URL [http://localhost:8080/hello/James](http://localhost:8080/hello/James), you'll see:
+When you visit the URL
+[http://localhost:8080/hello/James](http://localhost:8080/hello/James), you'll
+see:
 
 ```
 Hello World, James
 ```
 
-In case your class field name is different from the expected parameter name, you can
+In case your class field name is different from the expected parameter name, you
+can
 use the `value` annotation parameter.
 
 For instance:
@@ -83,12 +90,13 @@ public class HelloWorld implements Element {
 ## Data in/out flow
 
 By default, all field annotations are set up for state flowing into your element
-from the request. Most of the annotations, except for `FileUpload` and `PathInfo`,
-support a `flow` parameter that allows state to also flow out from your element
-fields into the response, or to be bidirectional and flow both in and out.
+from the request. Most of the annotations, except for `FileUpload` and
+`PathInfo`, support a `flow` parameter that allows state to also flow out from
+your element fields into the response, or to be bidirectional and flow both in
+and out.
 
-For example, you could add a `counter` cookie to the `HelloWorld` element class that will increase every time the element is
-processed:
+For example, you could add a `counter` cookie to the `HelloWorld` element class
+that will increase every time the element is processed:
 
 ```java
 public class HelloWorld implements Element {

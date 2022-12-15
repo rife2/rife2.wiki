@@ -12,8 +12,8 @@ A route contains the following parts:
 
 Routes are evaluated in the order they are defined.
 
-Let's take a look at what the anatomy of the [Hello World](Getting-Started) route
-looks like by adding the optional path info handling.
+Let's take a look at what the anatomy of the [Hello World](Getting-Started)
+route looks like by adding the optional path info handling.
 
 ```java
 // HTTP method   Route path  Path info handling       Java execution element
@@ -71,7 +71,7 @@ are available for evaluating the remainder of the URL, called the path info.
    captured as the path info.
 * `PathInfoHandling.MAP()`  
    The route path matches the beginning of the URL path and the path info
-   has to match the mapping structure.
+   has to match the [mapping structure](Path-Info-Mapping).
 
 ## Java execution element
 

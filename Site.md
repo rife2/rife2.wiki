@@ -1,4 +1,161 @@
-TODO
+Your RIFE2 `Site` implementation sets up all the routes that will be active in
+your application.
+
+`Site` extends `Router` and is intended to be the first, top-level router in
+your application. You can group other `Router` implementations, but we'll get
+into that later.
+
+Let's take another look at the Hello World `Site` you created:
+
+```java
+public class App extends Site {
+    public void setup() {
+        get("/hello", c -> c.print("Hello World"));
+    }
+
+    public static void main(String[] args) {
+        new Server().start(new App());
+    }
+}
+```
+
+The `setup()` method is called immediately after your site is being registered,
+you can think of it as equivalent to a being constructor, with the advantage
+that `setup()` can be implemented in an anonymous inner class when nesting
+routers.  This means that you can create your routes in a constructor but also
+as fields.
+
+For instance:
+
+```java
+public class App extends Site {
+    Route hello = get("/hello", c -> c.print("Hello World"));
+    // public static void main ...
+}
+```
+
+## Type-safe links and URLs
+
+Having a route available as a field, makes it possible to use it for URL
+generation. For instance, let's add a new route that contains an HTML link
+towards the previous `hello` route. In reality, we should be using templates
+here, but for now let's just use string concatenation.
+
+```java
+public class App extends Site {
+    Route hello = get("/hello", c -> c.print("Hello World"));
+    Route link = get("/link", c-> c.print("<a href='" + c.urlFor(hello) + "'>Hello</a>"));
+    // public static void main ...
+}
+```
+
+The `c.urlFor(hello)` call takes the `hello` route field and generates an
+absolute URL towards it, using the active context.
+
+If you visit [http://localhost:8080/link](http://localhost:8080/link), you'll
+notice that the link points to `http://localhost:8080/hello`.
+
+Now, try to change the path section of the `hello` route, to `"/bonjour"`:
+```java
+public class App extends Site {
+    Route hello = get("/bonjour", c -> c.print("Hello World"));
+    Route link = get("/link", c-> c.print("<a href='" + c.urlFor(hello) + "'>Hello</a>"));
+    // public static void main ...
+}
+```
+
+If you now visit [http://localhost:8080/link](http://localhost:8080/link),
+you can see that the link has automatically been changed to
+`http://localhost:8080/bonjour`.
+
+One of the most brittle aspects of web application development is typing links
+and URLs as text literals, without anything guaranteeing that they remain
+correct when your routes change or when you deploy your application in different
+web application contexts.
+RIFE2's routing API allows all your application links to be generated correctly
+without any effort on your behalf.
+
+## Route groups
+
+Routes can be grouped together to share an optional path prefix, and to also
+have `before` and `after` elements apply to the processing of all the routes in
+the group. This can be very useful to for instance implement features like
+authentication or identification. Note that your main `Site` is also a `Router`,
+so everything here applies there as well.
+
+For instance, this site adds a group to the Hello World example:
+
+```java
+public class App extends Site {
+    Route hello = get("/hello", c -> c.print("Hello World"));
+    Router group = group("/group", new Router() {
+        public void setup() {
+            before(c -> c.print("before "));
+            get("/hello", c -> c.print("hello inside"));
+            get("/bonjour", c -> c.print("bonjour inside"));
+            after(c -> c.print(" after"));
+        }
+    });
+    // public static void main ...
+}
+```
+
+When you visit [http://localhost:8080/group/hello](http://localhost:8080/group/hello),
+in your browser you'll see:
+
+```
+before hello inside after
+```
+
+When you visit [http://localhost:8080/group/bonjour](http://localhost:8080/group/bonjour),
+in your browser you'll see this instead:
+
+```
+before bonjour inside after
+```
+
+The `Router` you pass into a group can be implemented as a dedicated class,
+allowing you to reuse sections of your web application or to share it across
+different applications.
+
+## Error handling
+
+Similarly to `before` and `after` applying to all the routes in a `Router`,
+you can use `fallback` and `exception` to register elements that should apply
+when paths can't be mapped to a router (HTTP status 404) or when an exception occurs during
+element execution (HTTP status 500).
+
+Let's see what this could look like:
+
+```java
+public class App extends Site {
+    public void setup() {
+        get("/error", c -> {
+            throw new Exception("the error");
+        });
+        exception(c -> c.print("Oh no: " + c.engineException().getCause().getMessage()));
+        fallback(c -> c.print("It's not here!"));
+    }
+    // public static void main ...
+}
+```
+
+Try to visit [http://localhost:8080/treasure](http://localhost:8080/treasure),
+and you'll see:
+
+```
+It's not here!
+```
+
+Visiting [http://localhost:8080/error](http://localhost:8080/error) will display:
+
+```
+Oh no: the error
+```
+
+Using custom elements for error handling, allows you to display intentional
+messaging and layouts or to add detailed logging and tracking for your
+application.
 
 ---
 
