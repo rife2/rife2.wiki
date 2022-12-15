@@ -118,10 +118,7 @@ public class App extends Site {
     public void setup() {
         get("/hello", HelloWorld.class);
     }
-
-    public static void main(String[] args) {
-        new Server().start(new App());
-    }
+   // public static void main ...
 }
 ```
 ---

@@ -10,6 +10,7 @@ Other examples of using the templates without the web engine are:
 * HTML templating with other web frameworks
 * email templating that are customized for individual users
 * JSON web service payloads where data is filled in on-the-fly
+* SVG image generation
 * SQL query templating without using RIFE2's database layer
 * ... and much more ...
 
