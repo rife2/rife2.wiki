@@ -155,7 +155,7 @@ You could change `HelloForm.html` to:
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!--i Common/-->
+<!--i common/-->
 </head>
 <body>
 <!--v content/-->
@@ -169,7 +169,7 @@ You could change `HelloForm.html` to:
 </html>
 ```
 
-With `Common.html` being:
+With `common.html` being:
 
 ```html
 <title>Hello World</title>
@@ -191,7 +191,7 @@ and block append tags that are explained below.
 You might have noticed that having `Hello World` in the `title` tag above might
 suitable for reuse across many pages, however the `title` tag itself is.
 
-Let's change `Common.html` to make that changeable:
+Let's change `common.html` to make that changeable:
 
 ```html
 <title><!--v title-->Hello World<!--/v--></title>
@@ -208,7 +208,7 @@ Now let's create another template that does this, for instance:
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!--i Common/-->
+<!--i common/-->
 <!--bv title-->Welcome Universe<!--/bv-->
 </head>
 <body>
@@ -236,9 +236,11 @@ separating template into different files.
 You might have noticed that there are two ways to write RIFE2 template tags.
 
 * a long one that is an HTML comment:  
-  `<!--v id-->default content<!--/v-->`
+  `<!--v id-->default content<!--/v-->`  
+  `<!--b id-->block content<!--/b-->`
 * a short one that can be used inside tags without generating invalid XML:  
-  `{{v id}}default content{{/v}}`
+  `{{v id}}default content{{/v}}`  
+  `{{b id}}block content{{/b}}`
 
 You can freely decide to use either, depending on what makes the most sense or
 feels the most natural to you.

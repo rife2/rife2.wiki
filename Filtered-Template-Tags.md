@@ -9,6 +9,8 @@ them yourself, still offering full templating flexibility.
 
 ## Web Engine Filtered Tags
 
+These are the filtered value tags that are supported by the RIFE2 web engine:
+
 ```html
 <!--v webapp:rootUrl/-->        // the root URL of your web app deployment
 <!--v server:rootUrl/-->        // the root URL of your servlet container
@@ -113,9 +115,28 @@ differentiated.
 
 ## Localization Filtered Tags
 
+These are the RIFE2 filtered tags for localization:
+
+```html
+<!--v l10n:[key]/-->                // dynamic localization based of resource bundles
+<!--v lang:[key]/-->                // fixed localization based on language setting
+<!--b lang:[key]:[lang]--><!--/b--> // localization content for specific language
+```
+
 ## Authentication Filtered Tags
 
+RIFE2 has comprehensive authentication features. When those are used, templates
+can automatically display content based on who is logged in and which roles
+they have.
 
+These are the RIFE2 filtered tags for authentication:
+
+```html
+<!--v auth:[id]/-->                       // display an auth block with the [id] when appropriate
+<!--b auth:[id]--><!--/b-->               // display block for auth:[id] when authenticated
+<!--b auth:[id]::login:[user]--><!--/b--> // display block for auth:[id] when login is authenticated
+<!--b auth:[id]::role:[role]--><!--/b-->  // display block for auth:[id] when role is authenticated
+```
 
 ---
 
