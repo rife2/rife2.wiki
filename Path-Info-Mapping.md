@@ -43,6 +43,44 @@ As you can see in the example above, each of these methods return the `m`
 instance, allowing you to chain them together to conveniently express the
 structure of the path info you're mapping.
 
+## Multiple Mapping Patterns
+
+Sometimes, the same logic can be served by multiple path info mapping patterns.
+This can be achieved in RIFE2 by creating your element as a class and defining
+multiple routes towards it.
+
+For instance, your element might be to handle either the person's first name, or
+their full name:
+
+```java
+public class HelloPerson implements Element {
+    @Parameter String first;
+    @Parameter String last;
+    public void process(Context c) {
+        c.print(first);
+        if (last != null) {
+            c.print(" " + last);
+        }
+    }
+}
+```
+
+It can then be mapped in the following way:
+
+```java
+public class App extends Site {
+    public void setup() {
+        get("/hello", PathInfoHandling.MAP(m -> m.p("first")), HelloPerson.class);
+        get("/hello", PathInfoHandling.MAP(m -> m.p("first").s().p("last")), HelloPerson.class);
+    }
+    // public static void main ...
+}
+```
+
+Both URLs  [http://localhost:8080/hello/Jimmy](http://localhost:8080/hello/Jimmy)
+and [http://localhost:8080/hello/Jimmy/John](http://localhost:8080/hello/Jimmy/John)
+will now work.
+
 ---
 
 *Next learn more about [Bidirectional Templates](Bidirectional-Templates)*
