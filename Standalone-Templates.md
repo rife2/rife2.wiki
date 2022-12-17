@@ -1,18 +1,4 @@
-RIFE2's template engine is not tied to its web engine and can be used for any
-text templating purpose.
-
-In fact, RIFE2's internal SQL abstraction layer uses the template engine to
-describe structural and syntactical variations in SQL across the different
-supported databases.
-
-Other examples of using the templates without the web engine are:
-
-* HTML templating with other web frameworks
-* email templating that are customized for individual users
-* JSON web service payloads where data is filled in on-the-fly
-* SVG image generation
-* SQL query templating without using RIFE2's database layer
-* ... and much more ...
+RIFE2's template engine can be used in any Java application or web framework.
 
 ## Example
 
