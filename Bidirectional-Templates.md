@@ -113,6 +113,7 @@ t.appendBlock(String valueBlockId);            // append a block to a value with
 t.appendBlock(String valueId, String blockId); // append a block to a value
 t.getBlock(String id);                         // get the evaluated content of a block
 t.getContent();                                // get the evaluated content of the template
+t.addResourceBundle(ResourceBundle bundle);    // adds a resource bundle for localization
 ```
 
 ## Default Value Content

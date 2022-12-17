@@ -123,6 +123,41 @@ These are the RIFE2 filtered tags for localization:
 <!--b lang:[key]:[lang]--><!--/b--> // localization content for specific language
 ```
 
+### The tag `l10:[key]`
+
+Java provides a standard way for localizing content through the use of resource
+bundles. They basically provide a list of key/value mappings where the value
+changes for the `Locale` that is used.
+
+RIFE2 provides several ways of registering `ResourceBundle` instances, for instance:
+
+* Adding them to individual template instances through  
+`template.addResourceBundle()`
+* Adding them to the global `RifeConfig` for all templates of a particular type:  
+`RifeConfig.template().setDefaultResourceBundles()`
+
+From then on, any `[key]` that can be found the registered resource bundles will
+have its `l10n:[key]` value tag replaced in the template.
+
+The `l10n` has an additional format where you can provide the resource bundle
+directly in the template through `l10n:[bundle path]:[key]`. The `ResourceBundle`
+will be looked up through the `[bundle path]` and instantiated using a `Locale`
+that uses the default RIFE language obtained from
+`RifeConfig.tools().getDefaultLanguage()`.
+
+### The tag `lang:[key]`
+
+Sometimes you want to put localized content directly into your templates and
+have it be displayed depending on which language is active. This can be achieved
+with the `lang:[key]` tags.
+
+The value tag provides the location where the localized content needs to be
+displayed and the block tag provided the content for an individual language.
+RIFE2 will automatically assign the block to the value by using the language
+that was set in the template instance through the `template.setLanguage()`
+method. If no language is set, `RifeConfig.tools().getDefaultLanguage()` is
+used.
+
 ## Authentication Filtered Tags
 
 RIFE2 has comprehensive authentication features. When those are used, templates
@@ -134,9 +169,26 @@ These are the RIFE2 filtered tags for authentication:
 ```html
 <!--v auth:[id]/-->                       // display an auth block with the [id] when appropriate
 <!--b auth:[id]--><!--/b-->               // display block for auth:[id] when authenticated
-<!--b auth:[id]::login:[user]--><!--/b--> // display block for auth:[id] when login is authenticated
-<!--b auth:[id]::role:[role]--><!--/b-->  // display block for auth:[id] when role is authenticated
+<!--b auth:[id]::login:[user]--><!--/b--> // display block for auth:[id] when [user] is authenticated
+<!--b auth:[id]::role:[role]--><!--/b-->  // display block for auth:[id] when [role] is authenticated
 ```
+
+### The tag `auth:[id]`
+
+The value tag `auth:[id]` provides a location in which authenticated content
+will be displayed. That location is identified through the `[id]`.
+
+The corresponding block tags will then provide content to display depending on
+various conditions:
+
+These are the block tags that can be used:
+
+* Block tag `auth:[id]`  
+This block is displayed when any user is authenticated
+* Block tag `auth:[id]::login:[user]`  
+This block is displayed when a user is authenticated with login `[user]`
+* Block tag `auth:[id]::role:[role]`  
+This block is displayed when a user is authenticated with login `[role]`
 
 ---
 
