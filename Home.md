@@ -1,7 +1,12 @@
 Welcome to the RIFE2 wiki!
 
-At the moment, I have no structured plan and will just start collecting bits
-and pieces of information as I write them.
+RIFE2 is a full-stack, no-declaration, framework to quickly and effortlessly
+create web applications with modern Java.
+
+RIFE2 is built on the foundations of the original RIFE framework that was
+popular from 2002-2010. Since then, the world and Java have changed and many of
+the original RIFE APIs can finally be replaced with pure Java, no-XML, no-YAML,
+leaving only type-safe expressive code.
 
 * Web Engine
   * [Getting Started](Getting-Started)
@@ -16,5 +21,7 @@ and pieces of information as I write them.
   * [Filtered Template Tags](Filtered-Template-Tags)
   * [Template Types](Template-Types)
   * [Standalone Templates](Standalone-Templates)
+
+_More documentation is being added regularly_
 
 Thanks for reading!
