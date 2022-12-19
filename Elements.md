@@ -88,9 +88,8 @@ c.attribute(String name);               // a named request attribute
 c.attributeNames();                     // a list of request attribute names
 c.header(String name);                  // a named request header
 c.headerNames();                        // a list of request header names
-c.session();                            // the request's HttpSession
+c.session();                            // the request's Session
 
-c.addCookie(Cookie cookie);             // add a cookie to the response
 c.addCookie(CookieBuilder b);           // build and add a cookie to the response
 c.removeCookie(String name);            // remove a cookie from the response
 c.addHeader(String name, String value); // add a string header to the response
