@@ -46,8 +46,9 @@ structure of the path info you're mapping.
 ## Multiple Mapping Patterns
 
 Sometimes, the same logic can be served by multiple path info mapping patterns.
-This can be achieved in RIFE2 by creating your element as a class and defining
-multiple routes towards it.
+This can be achieved in RIFE2 by simply listing multiple mapping definitions
+one after the other, they will be considered in the order they've been defined
+in until one of them matches.
 
 For instance, your element might want to handle either the person's first name
 or their full name:
@@ -70,8 +71,9 @@ It can then be mapped in the following way:
 ```java
 public class App extends Site {
     public void setup() {
-        get("/hello", PathInfoHandling.MAP(m -> m.p("first")), HelloPerson.class);
-        get("/hello", PathInfoHandling.MAP(m -> m.p("first").s().p("last")), HelloPerson.class);
+        get("/hello", PathInfoHandling.MAP(
+            m -> m.p("first"),
+            m -> m.p("first").s().p("last")), HelloPerson.class);
     }
     // public static void main ...
 }
