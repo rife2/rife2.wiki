@@ -118,6 +118,26 @@ The `Router` you pass into a group can be implemented as a dedicated class,
 allowing you to reuse sections of your web application or to share it across
 different applications.
 
+## Element chains
+
+Using `before` and `after` alongside routes in your router setup, creates chains
+of element execution flow:
+```
+before -> before -> route -> after -> after
+```
+
+By default, all the elements in this chain will be processed one after the
+other. There are however situations where you want to have more control over
+how this element chain is being processed.
+
+This is possible through the following `Context` methods:
+
+```java
+c.defer();   // stop processing current chain and defer to servlet container
+c.respond(); // stop processing current chain and send the HTTP response
+c.next();    // stop processing current element and process next in the chain
+```
+
 ## Error handling
 
 Similarly to `before` and `after` applying to all the routes in a `Router`,
