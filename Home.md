@@ -16,6 +16,7 @@ leaving only type-safe expressive code.
   * [Field Annotations](Field-Annotations)
   * [Site](Site)
   * [Path Info Mapping](Path-Info-Mapping)
+  * [Out-of-container Testing](Out-of-container-Testing)
 * Template Engine
   * [Bidirectional Templates](Bidirectional-Templates)
   * [Filtered Template Tags](Filtered-Template-Tags)
