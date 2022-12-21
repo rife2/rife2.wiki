@@ -23,6 +23,8 @@ leaving only type-safe expressive code.
   * [Template Types](Template-Types)
   * [Standalone Templates](Standalone-Templates)
 * Database Engine
+  * [Datasources](Datasources)
+  * [Query Builders](Query-Builders.md)
 * Validation and Constraints
 * Authentication
 * Scheduler

@@ -88,3 +88,8 @@ tasks.jar {
     dependsOn("precompileTemplates")
 }
 ```
+
+
+---
+
+*Next learn more about [Datasources](Datasources)
