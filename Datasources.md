@@ -119,7 +119,6 @@ dependency and datasource details:
   Datasource:  
   `("org.hsqldb.jdbcDriver", "jdbc:hsqldb:.", "sa", "", 5)`
 
-
 ---
 
 *Next learn more about [Query Builders](Query-Builders)*

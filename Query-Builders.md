@@ -210,3 +210,7 @@ names for convenience:
 When you now visit [http://localhost:8080/list](http://localhost:8080/list),
 you can see all the names you added before, and you have links to conveniently
 navigation between the add and list pages.
+
+---
+
+*Next learn more about [Transactions](Transactions)*
