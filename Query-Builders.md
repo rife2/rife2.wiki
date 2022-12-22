@@ -8,7 +8,7 @@ SQL knowledge you have will directly apply. If you have little SQL experience,
 it's recommended to first get familiar with how SQL works before using the
 RIFE2 query builders.
 
-## Create the Database Structure
+## Create the database structure
 
 You can create a new database table by using the `CreateTable` class, for example:
 
@@ -75,7 +75,7 @@ Try it out by starting the app with Gradle and visiting
 gradle run
 ```
 
-## Remove the Database Structure
+## Remove the database structure
 
 During testing, you'll probably want to be able to drop the table that you just
 created. This can be done with the `DropTable` query builder.
@@ -109,7 +109,7 @@ browser now removes the database structure.
 > documentation. You should never use a `get` HTTP method that results into
 > data changes, consider using a `post` route instead.
 
-## Insert Data into the Database
+## Insert data into the database
 
 Next, let's create a little form that allows you to enter a name and submit it
 for insertion into the database.
@@ -167,7 +167,7 @@ names.
 > **NOTE** : If your database structure is not installed, you'll get an error
 > when adding a name, make sure to install it first as explained above.
 
-## Retrieve Data from the Database
+## Retrieve data from the database
 
 Finally, you'll want to display all the names you entered, a `SelectQuery` is
 exactly what you want:
