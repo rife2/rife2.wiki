@@ -211,6 +211,26 @@ When you now visit [http://localhost:8080/list](http://localhost:8080/list),
 you can see all the names you added before, and you have links to conveniently
 navigation between the add and list pages.
 
+## Query builder classes
+
+You've seen four of the query builder classes, RIFE2 provides a complete set of
+classes that represent standard SQL. Each class has carefully designed methods
+to represent the syntax of each SQL statement in Java as closely as possible,
+and often adds convenience features that are not available when expressing SQL
+as a string.
+
+```java
+new CreateSequence(datasource);
+new CreateTable(datasource);
+new Delete(datasource);
+new DropSequence(datasource);
+new DropTable(datasource);
+new Insert(datasource);
+new Select(datasource);
+new SequenceValue(datasource);
+new Update(datasource);
+```
+
 ## The DbQueryManager
 
 The `DbQueryManager` is a convenience class to make it easy to control the
