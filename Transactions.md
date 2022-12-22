@@ -76,20 +76,21 @@ For instance, let's assume that only a maximum of 5 names can be added in our
 example:
 
 ```java
-manager.inTransaction(new DbTransactionUserWithoutResult<>() {
-    public void useTransactionWithoutResult()
-    throws InnerClassException {
-        manager.executeUpdate(insertQuery,
-            statement -> statement.setString("name", name));
-        var count = manager.executeGetFirstInt(countQuery);
-        if (count > 5) {
-            c.print("Maximum number of names reached<br><br>");
-            rollback();
-        }
-        c.print("Added " + name + " (#" + count+ ")<br><br>");
-    }
-});
-
+        // ...
+        manager.inTransaction(new DbTransactionUserWithoutResult<>() {
+            public void useTransactionWithoutResult()
+            throws InnerClassException {
+                manager.executeUpdate(insertQuery,
+                    statement -> statement.setString("name", name));
+                var count = manager.executeGetFirstInt(countQuery);
+                if (count > 5) {
+                    c.print("Maximum number of names reached<br><br>");
+                    rollback();
+                }
+                c.print("Added " + name + " (#" + count+ ")<br><br>");
+            }
+        });
+        // ...
 ```
 
 The rollback method of the `DbTransactionUserWithoutResult` class backs out of
