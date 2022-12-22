@@ -43,7 +43,7 @@ As you can see in the example above, each of these methods return the `m`
 instance, allowing you to chain them together to conveniently express the
 structure of the path info you're mapping.
 
-## Multiple Mapping Patterns
+## Multiple mapping patterns
 
 Sometimes, the same logic can be served by multiple path info mapping patterns.
 This can be achieved in RIFE2 by simply listing multiple mapping definitions

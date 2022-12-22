@@ -89,7 +89,6 @@ tasks.jar {
 }
 ```
 
-
 ---
 
-*Next learn more about [Datasources](Datasources)
+*Next learn more about [Datasources](Datasources)*

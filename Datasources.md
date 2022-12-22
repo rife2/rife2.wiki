@@ -8,7 +8,7 @@ powerful. RIFE2 does not provide any object-relational mapping features but
 other mature solutions can be used for that and integrated into your RIFE2
 application.
 
-## Create a New Example Structure
+## Create a new example structure
 
 In order to walk through these features step-by-step, let's create a new RIFE2
 application as detailed in the [getting started](Getting-Started) section.
@@ -21,7 +21,7 @@ table that stores names, and four web pages that allow you to:
 * Add new names
 * List the stored names
 
-## Register a Database Driver
+## Register a database driver
 
 Java's JDBC API requires each database to be accessed through a dedicated driver.
 
@@ -72,7 +72,7 @@ The initial database connection will only be made and the pool will only be
 initialized when a connection is obtained for the first time. The `Datasource`
 instantiation only stores the connection parameters.
 
-## Supported Databases
+## Supported databases
 
 RIFE2 supports several databases. Here's an overview of them with their
 dependency and datasource details:

@@ -4,7 +4,7 @@ The bi-directionality allows the templates to perform the original intent of
 templating in the real world, providing patterns and models to be used for
 further processing and manipulation.
 
-## Value and Block Tags
+## Value and block tags
 
 RIFE2's templates contain two main concepts:
 * *values* - that can be filled in with content and data
@@ -45,7 +45,7 @@ generating heavily optimized bytecode.
 This happens on-the-fly during development. For production, templates can be
 pre-compiled, making them incredibly fast.
 
-## Template Manipulation
+## Template manipulation
 
 Let's change the example some more and create a single route that can respond to
 both `get` and `post` requests.
@@ -116,7 +116,7 @@ t.getContent();                                // get the evaluated content of t
 t.addResourceBundle(ResourceBundle bundle);    // adds a resource bundle for localization
 ```
 
-## Default Value Content
+## Default value content
 
 Value tags can be expressed in a short or a long form, for example:
 
@@ -130,7 +130,7 @@ be considered the default content. Note that you can't nest value tags. If you
 want more complicated default content, consider using block value tags as 
 described below.
 
-## Comment Tags
+## Comment tags
 
 RIFE2 allows you to comment your templates with tags that will be stripped away.
 
@@ -142,7 +142,7 @@ You could for instance change `Common.html` to include its purpose as a comment:
 <meta property="og:type" content="website">
 ```
 
-## Include Tags
+## Include tags
 
 Certain sections of templates are often commonly used. RIFE2 allows you to
 include other templates and share the content.
@@ -187,7 +187,7 @@ parsing step. Only after all inclusions are performed, the block and value tags
 will be evaluated. This allows for some useful constructs with the block value
 and block append tags that are explained below.
 
-## Block Value and Block Append Tags
+## Block value and block append tags
 
 You might have noticed that having `Hello World` in the `title` tag above might
 suitable for reuse across many pages, however the `title` tag itself is.
@@ -232,7 +232,7 @@ processing value and block tags, allows the `bv` and `ba` tags to perform
 convenient template content manipulation by merely using related names and 
 separating template into different files.
 
-## Two Tag Formats
+## Two tag formats
 
 You might have noticed that there are two ways to write RIFE2 template tags.
 

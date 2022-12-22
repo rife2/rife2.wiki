@@ -7,7 +7,7 @@ performance impact.
 The filtered value tags will only be set when you have not provided a value for
 them yourself, still offering full templating flexibility.
 
-## Web Engine Filtered Tags
+## Web engine filtered tags
 
 These are the filtered value tags that are supported by the RIFE2 web engine:
 
@@ -113,7 +113,7 @@ differentiated.
 <!--v render:hello.DateRenderer:second/--><br>
 ```
 
-## Localization Filtered Tags
+## Localization filtered tags
 
 These are the RIFE2 filtered tags for localization:
 
@@ -158,7 +158,7 @@ that was set in the template instance through the `template.setLanguage()`
 method. If no language is set, `RifeConfig.tools().getDefaultLanguage()` is
 used.
 
-## Authentication Filtered Tags
+## Authentication filtered tags
 
 RIFE2 has comprehensive authentication features. When those are used, templates
 can automatically display content based on who is logged in and which roles

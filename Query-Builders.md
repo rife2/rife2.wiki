@@ -211,6 +211,33 @@ When you now visit [http://localhost:8080/list](http://localhost:8080/list),
 you can see all the names you added before, and you have links to conveniently
 navigation between the add and list pages.
 
+## The DbQueryManager
+
+The `DbQueryManager` is a convenience class to make it easy to control the
+queries that handle the retrieval, storage, update and removal of data in a
+database. All queries will be executed in a connection of the `Datasource`
+that's provided to the constructor of the `DbQueryManager`.
+
+The javadoc of the `DbQueryManager` class describes all its methods.
+
+The list below summarizes some of the most frequently used ones:
+
+```java
+m.executeUpdate(Query);                                                 // execute an update query directly
+m.executeUpdate(Query, PreparedStatementHandler);                       // execute a customizable update query
+m.executeUpdate(String);                                                // execute update SQL directly
+m.executeQuery(ReadQuery, PreparedStatementHandler);                    // execute a customizable select query
+m.executeHasResultRows(ReadQuery, PreparedStatementHandler);            // check result rows of a customizable select query
+m.executeGetFirstString(ReadQuery, PreparedStatementHandler);           // fetch first string of a customizable select query
+m.executeFetchFirst(ReadQuery, RowProcessor, PreparedStatementHandler); // fetch first row of a customizable select query
+m.executeFetchFirstBean(ReadQuery, Class, PreparedStatementHandler);    // fetch first bean of a customizable select query
+m.executeFetchAll(ReadQuery, RowProcessor, PreparedStatementHandler);   // fetch all rows of a customizable select query
+m.executeFetchAllBeans(ReadQuery, Class, PreparedStatementHandler);     // fetch all beans of a customizable select query
+m.inTransaction(TransactionUser);                                       // execute enclosed queries in transaction and commit
+
+// ... and much more ...
+```
+
 ---
 
 *Next learn more about [Transactions](Transactions)*
