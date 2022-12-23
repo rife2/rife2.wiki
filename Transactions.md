@@ -113,3 +113,7 @@ since it ensures that transactional code can be re-used and enclosed within
 other transactional code. Correctly using the regular JDBC transaction-related
 methods requires great care and planning and often results in error-prone code
 that is not reusable.
+
+---
+
+*Next learn more about [Generic Query Manager](Generic-Query-Manager)*
