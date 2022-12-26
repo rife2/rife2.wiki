@@ -1,8 +1,11 @@
 RIFE2 supports a collection of specifically named template value and block tags
 that can be used to integrate with various features of the framework, called
-filtered tags. These tags will be detected when a template is parsed, and 
+filtered tags. These tags will be detected when a template is parsed and 
 they will be compiled into the template's byte code, having a negligible runtime
 performance impact.
+
+The filtered value tags will only be set when you have not provided a value for
+them yourself, still offering full templating flexibility.
 
 ## Web engine filtered tags
 
