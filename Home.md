@@ -27,7 +27,7 @@ leaving only type-safe expressive code.
   * [Query Builders](Query-Builders)
   * [Transactions](Transactions)
   * [Generic Query Manager](Generic-Query-Manager)
-* Validation and Constraints
+* Metadata
   * [Constraints](Constraints)
 * Authentication
 * Scheduler

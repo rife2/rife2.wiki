@@ -65,6 +65,22 @@ Finally, listing all the names can now be done like this:
     manager.restore(person -> c.print(person.getName() + "<br>"));
 ```
 
+## Customizing queries
+
+When you restore the person entries like above, you'll notice that they're
+sorted in the order they've been added to the database, which is the natural
+sort order. You'll probably want this to be the alphabetical order of the names
+instead. Instead of writing queries from scratch like in the previous example,
+you can get the queries that the `GenericQueryManager` uses as a base and
+customize them for your needs.
+
+For instance:
+
+```java
+    manager.restore(manager.getRestoreQuery().orderBy("name"),
+        person -> c.print(person.getName() + "<br>"));
+```
+
 You can find the complete example in the RIFE2 repository:  
 https://github.com/gbevin/rife2/blob/main/app/src/main/java/rife/HelloGenericQueryManager.java
 
