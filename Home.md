@@ -28,6 +28,7 @@ leaving only type-safe expressive code.
   * [Transactions](Transactions)
   * [Generic Query Manager](Generic-Query-Manager)
 * Validation and Constraints
+  * [Constraints](Constraints)
 * Authentication
 * Scheduler
 * Resource Abstraction
