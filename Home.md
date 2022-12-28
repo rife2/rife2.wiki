@@ -30,6 +30,8 @@ leaving only type-safe expressive code.
   * [Generic Query Manager](Generic-Query-Manager)
 * Metadata
   * [Constraints](Constraints)
+  * [Metadata Merging](Metadata-Merging)
+  * [Validation](Validation)
 * Authentication
 * Scheduler
 * Resource Abstraction

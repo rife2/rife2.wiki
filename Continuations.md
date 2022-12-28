@@ -87,6 +87,10 @@ Some template engine features are used in the example above that are
 [explained later](Bidirectional-Templates), but I hope it will bring the concept
 of continuations across. You can find the [full example](https://github.com/gbevin/rife2/blob/main/app/src/main/java/rife/HelloFormContinuations.java) in the RIFE2 repository.
 
+> **IMPORTANT** : Continuations are only available in element classes and not
+> in element lambdas since RIFE2 needs to be able to create new instances of the
+> elements.
+
 You can continue using all of Java's language features together with
 continuations.
 
@@ -114,6 +118,11 @@ public class Counter implements Element {
 
 The RIFE2 source repository also provides a [more involved example](https://github.com/gbevin/rife2/blob/main/app/src/main/java/rife/HelloContinuations.java),
 that implements a number guessing game with continuations in a single element.
+
+> **NOTE** : Continuations have a limited lifespan, when it takes too long to
+> resume them, RIFE2 will automatically purge them. A continuation's maximum
+> duration and the purge task frequency can be configured through
+> `RifeConfig.engine()`
 
 ## The continuation lifecycle
 
@@ -185,6 +194,11 @@ tasks.war {
     rootSpec.exclude("**/jetty*.jar", "**/slf4j*.jar", "**/rife2*-agent.jar")
 }
 ```
+
+> **NOTE** : If RIFE2's instrumentation agent isn't present, your element will
+> still be processed by the web engine, but instead of executing the `c.pause()`
+> call as expected, it will trigger an exception that indicates instrumentation
+> is missing.
 
 ---
 
