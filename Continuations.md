@@ -155,8 +155,8 @@ Edit `app/build.gradle.kts` and to add the RIFE2 agent dependency:
 ```kotlin
 dependencies {
     // ...
-    implementation("com.uwyn.rife2:rife2:0.9.0")
-    runtimeOnly("com.uwyn.rife2:rife2:0.9.0:agent")
+    implementation("com.uwyn.rife2:rife2:0.9.1")
+    runtimeOnly("com.uwyn.rife2:rife2:0.9.1:agent")
     // ...
 }
 ```
