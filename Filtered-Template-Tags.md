@@ -16,6 +16,7 @@ These are the filtered value tags that are supported by the RIFE2 web engine:
 <!--v server:rootUrl/-->        // the root URL of your servlet container
 <!--v context:pathInfo/-->      // the path info of the request
 <!--v context:paramRandom/-->   // a random query parameter for the deployment
+<!--v context:contId/-->        // query parameter with active continuation ID
 <!--v cookie:[name]/-->         // value of request cookie [name]
 <!--v param:[name]/-->          // value of parameter [name]
 <!--v route:[field path]/-->    // URL towards route stored in a router field
@@ -44,6 +45,7 @@ already cached it.
 ### The tag `route:[field path]`
 
 You've already encountered the `route:` filtered value tag [previously](Bidirectional-Templates).
+
 When the `[field path]` is empty, it will generate the route towards the
 currently active route. This makes it very convenient to for instance specify
 HTML form `action` URLs.

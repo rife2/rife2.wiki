@@ -89,6 +89,7 @@ c.attributeNames();                     // a list of request attribute names
 c.header(String name);                  // a named request header
 c.headerNames();                        // a list of request header names
 c.session();                            // the request's Session
+c.pause();                              // pauses execution with a continuation
 
 c.addCookie(CookieBuilder b);           // build and add a cookie to the response
 c.removeCookie(String name);            // remove a cookie from the response
