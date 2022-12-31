@@ -32,6 +32,7 @@ leaving only type-safe expressive code.
   * [Constraints](Constraints)
   * [Metadata Merging](Metadata-Merging)
   * [Validation](Validation)
+  * [Error Reporting](Error-Reporting)
   * [Form Generation](Form-Generation)
 * Authentication
 * Scheduler

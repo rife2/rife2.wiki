@@ -50,6 +50,21 @@ Calling `validate()` evaluates the active validation rules and accumulates
 validation errors. When validation errors are present, `false` will be returned
 and the errors can be obtained through `getValidationErrors()`.
 
+The previous section about [constraints](Constraints) has an example
+demonstrating this, here are the extracted relevant lines:
+
+```java
+    var person = c.parametersBean(Person.class);
+    if (!person.validate()) {
+        // person is invalid
+        person.getValidationErrors().forEach(e ->
+            // do something with each validation error
+        );
+    } else {
+        // person is valid
+    }
+```
+
 You can also perform any validation logic of your own and add custom validation
 errors through `addValidationError(ValidationError)`. This allows all the
 validation results to end up in one collection that can be handled the same way.
@@ -108,33 +123,29 @@ Groups are currently only used for validation, and you have two options:
 For example, validating a group could look like this:
 
 ```java
-var person = new Person();
-person.validateGroup("step1");
-// do something if errors occurred
-    
-person.resetValidation();
-person.validateGroup("step2");
-// do something if errors occurred
+    var person = new Person();
+    person.validateGroup("step1");
+    // do something if errors occurred
+        
+    person.resetValidation();
+    person.validateGroup("step2");
+    // do something if errors occurred
 ```
 
 And focusing on the errors of a particular group could look like this:
 
 ```java
-var person = new Person();
-person.validate();
-person.focusGroup("step1");
-// do something if errors occurred
-    
-person.resetValidation();
-person.validate();
-person.focusGroup("step2");
-// do something if errors occurred
+    var person = new Person();
+    person.validate();
+    person.focusGroup("step1");
+    // do something if errors occurred
+        
+    person.resetValidation();
+    person.validate();
+    person.focusGroup("step2");
+    // do something if errors occurred
 ```
-
-## Validation error reporting with template tags
-
-_TODO_
 
 ---
 
-*Next learn more about [Form Generation](Form-Generation)*
+*Next learn more about [Error Reporting](Error-Reporting)*
