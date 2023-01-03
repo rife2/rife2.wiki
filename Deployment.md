@@ -92,4 +92,4 @@ Your `war` archive will be available at `war/build/libs/hello-1.0.war`.
 
 ---
 
-*Next learn more about [Routing](Routing)*
+*Next learn more about [Static Resources](Static-Resources)*

@@ -11,6 +11,7 @@ leaving only type-safe expressive code.
 * Web Engine
   * [Getting Started](Getting-Started)
   * [Deployment](Deployment)
+  * [Static Resources](Static-Resources)
   * [Routing](Routing)
   * [Elements](Elements)
   * [Field Annotations](Field-Annotations)
