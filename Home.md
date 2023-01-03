@@ -39,6 +39,8 @@ leaving only type-safe expressive code.
 * Authentication
 * Scheduler
 * Resource Abstraction
+* Miscellaneous
+  * [Hosting](Hosting)
 
 _More documentation is being added regularly_
 
