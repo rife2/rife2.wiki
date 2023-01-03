@@ -217,6 +217,30 @@ Finally, just to tidy up any loose ends, you can now remove the `TCP 8080`
 incoming rule in the Hetzner firewall. You'll not be needing it anymore because
 nginx is proxying everything through ports 80 and 443.
 
+## Tell your application you're using a reverse proxy
+
+As far are RIFE2 is concerned, your application is using the `http` protocol,
+and not the `https` one. You can change the root URL that RIFE2 uses to generate
+URLs by setting your own through `RifeConfig.engine().setProxyRootUrl()`.
+
+For example:
+
+```java
+import rife.config.RifeConfig;
+
+public class HelloAll extends Site {
+  public void setup() {
+    RifeConfig.engine().setProxyRootUrl("https://rife2.hopto.org");
+    // ...
+  }
+  // public static void main ...
+}
+```
+
+> **NOTE:** The example above changes the root URL even when you're running in
+> development mode on your local machine. You can look into using [Hierarchical Properties](Hierarchical-Properties)
+> in order to only activate this configuration when running in production.
+
 ---
 
 *Next go back to the [table of contents](Home)*
