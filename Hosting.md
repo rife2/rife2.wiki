@@ -126,7 +126,7 @@ nohup ./gradlew run > build.log 2>&1 < /dev/null &
 > containers also default to port 8080, so all the other instructions here
 > should apply.
 
-## Configure nginx as a reverse proxy
+### Configure nginx as a reverse proxy
 
 Your web server is now running on port 8080, but you'll want your visitors to
 be able to access your website without adding that port number. There are
@@ -172,7 +172,7 @@ service nginx restart
 You can now visit the web application without the `8080` port added:
 [http://5.161.98.146:8080](http://5.161.98.146:8080)
 
-## Get a domain name and enable SSL
+### Get a domain name and enable SSL
 
 You really should not be running any public websites without using SSL.
 In order to use the freely available [Let's Encrypt](https://letsencrypt.org)
@@ -211,13 +211,13 @@ redirection.
 
 _Congratulations, you now have a fully working public RIFE2 web application!_
 
-## Disable the 8080 firewall rule
+### Disable the 8080 firewall rule
 
 Finally, just to tidy up any loose ends, you can now remove the `TCP 8080`
 incoming rule in the Hetzner firewall. You'll not be needing it anymore because
 nginx is proxying everything through ports 80 and 443.
 
-## Tell your application you're using a reverse proxy
+### Tell your application you're using a reverse proxy
 
 As far are RIFE2 is concerned, your application is using the `http` protocol,
 and not the `https` one. You can change the root URL that RIFE2 uses to generate
