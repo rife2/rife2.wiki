@@ -1,8 +1,8 @@
 A few people have asked me about recommendations for hosting RIFE2 and Java
-web applications. I recommend getting any solution for a reputable company that
+web applications. I recommend getting any solution of a reputable company that
 provides you full root access and unlimited data. If you find a cheap solution
 that seems too good to be true, make sure to double-check how long the company
-has been around for and if they seem trustworthy. If you can find proof that
+has been around for and if they seem trustworthy. If you can't find proof that
 is comforting, assume it's not a good choice.
 
 ## Recommended hosting providers
@@ -94,7 +94,7 @@ useradd -m -d /opt/jetty-base -s /bin/bash jetty
 su - jetty
 ```
 
-The line command changed the active user to being `jetty`.
+The last command changed the active user to being `jetty`.
 
 Let's check out the RIFE2 sources and start the built-in examples:
 
@@ -143,7 +143,7 @@ Now edit the configuration of the nginx reverse proxy for jetty:
 nano /etc/nginx/sites-available/jetty
 ```
 
-This should be its contents, you can copy/paste it:
+These should be its contents, you can copy/paste it:
 ```nginx
 server {
     listen 80 default_server;
@@ -174,7 +174,7 @@ You can now visit the web application without the `8080` port added:
 
 ## Get a domain name and enable SSL
 
-You really should not be running any public websites these without using SSL.
+You really should not be running any public websites without using SSL.
 In order to use the freely available [Let's Encrypt](https://letsencrypt.org)
 service, you need to have a domain name available.
 
@@ -209,11 +209,11 @@ If you're curious, you can look at the nginx site configuration, and you'll see
 that certbot has made all the required changes and even set up http to https
 redirection.
 
-**Congratulations, you now have a fully working public RIFE2 web application!**
+_Congratulations, you now have a fully working public RIFE2 web application!_
 
 ## Disable the 8080 firewall rule
 
-Finally, just to tidy up and loose ends, you can now remove the `TCP 8080`
+Finally, just to tidy up any loose ends, you can now remove the `TCP 8080`
 incoming rule in the Hetzner firewall. You'll not be needing it anymore because
 nginx is proxying everything through ports 80 and 443.
 
