@@ -1,0 +1,141 @@
+RIFE2 improves on traditional property structures by creating a hierarchy of
+linked property collections. Changes to each collection don't modify others,
+but when a specific property is looked up, RIFE2 traverses the hierarchy and
+returns the first match. Intelligent caches makes this fast, even with extensive
+hierarchies of many property collections.
+
+## Standard hierarchy
+
+From the perspective of an element instance, this is the standard hierarchy
+of property collections that will be traversed when RIFE2 is deployed in a
+servlet container.
+
+```
+   Element Router
+          ↓
+ [each router group]
+          ↓
+        Site
+          ↓
+Filter Init Parameters
+          ↓
+Java System Properties
+```
+
+Inside your element, you can then for instance look up a configuration
+property, as such:
+
+```java
+public void process(Context c) {
+    // ...
+    c.property("configParameter1");
+    // ...
+}
+```
+
+First this will be looked up through your `Site` and `Router` hierarchy, then
+the `web.xml` with `init-param` tags for the RIFE2 filter, finally the system
+properties.
+
+You can quickly test things out during development by for instance setting a
+system property, but then in production set up the `init-param` with the
+appropriate value. As far is your element implementation is concerned, nothing
+changes, and it will get the value from the property collection that is the
+closest in the hierarchy.
+
+## Property access outside elements
+
+Hierarchical properties are also extremely convenient to configure
+application-wide settings, for instance a flag to switch between development
+and production mode.
+
+In your site setup, you can for instance check for it:
+
+```java
+public class App extends Site {
+    public void setup() {
+        if (properties().contains("tests-badge.production.deployment")) {
+            properties().put("activateLogging", true);
+            // production setup, for instance production datasource
+        } else {
+            properties().put("activateLogging", false);
+            // development setup, for instance local development datasource
+        }
+        // ...
+    }
+
+    public static void main(String[] args) {
+        new Server().start(new App());
+    }
+}
+```
+
+This can allow you to for instance switch between different setups without
+having to maintain separate configuration files, but as you can see it also
+allows your `Site` (and any other `Router`), to set their own properties. In
+the example about, the site sets a property that indicates whether logging
+should be activated or not.
+
+## Properties when not deployed
+
+There are two main other scenarios where there's a property hierarchy,
+due to the different layers involved, there are some slight changes.
+
+However, as far as your site, routers and elements are concerned, they all
+just transparently work with whatever hierarchy that is provided to them.
+
+### Embedded server
+
+When you're running standalone with the embedded Jetty server:
+
+```
+   Element Router
+          ↓
+ [each router group]
+          ↓
+        Site
+          ↓
+Server().properties()
+          ↓
+Java System Properties
+```
+
+### Out-of-container tests
+
+When running out-of-container tests, this is the hierarchy:
+
+```
+        Element Router
+               ↓
+      [each router group]
+               ↓
+             Site
+               ↓
+MockConversation().properties()
+               ↓
+     Java System Properties
+```
+
+## Property field injection
+
+Class elements allow you to set the `@Property` on any of the fields.
+
+For instance, in case you want to check the `activateLogging` property that
+was set in the site above, you could write:
+
+```java
+public class YourElement implements Element {
+    @Property boolean activateLogging;
+    public void process(Context c) {
+        if (activateLogging) {
+            // activate logging
+        }
+        
+        // ...
+    }
+}
+```
+
+---
+
+*Next learn more about [Bidirectional Templates](Bidirectional-Templates)*

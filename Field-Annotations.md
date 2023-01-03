@@ -7,6 +7,7 @@ Field annotations mirror the programmatic state access of the [processing
 Context](Elements), the following annotations are available:
 
 ```java
+@ActiveSite                // sets active site
 @Body                      // sets request body
 @Cookie                    // sets value of cookie with field name
 @Cookie("foo")             // sets value of cookie with provided name
@@ -15,8 +16,10 @@ Context](Elements), the following annotations are available:
 @Header                    // sets header with field name
 @Header("foo")             // sets header with provided name
 @Parameter                 // sets parameter with field name
-@Parameter("foo")          // sets parameters with provided name
+@Parameter("foo")          // sets parameter with provided name
 @PathInfo                  // sets path info
+@Property                  // sets hierarchical property with field name
+@Property("foo")           // sets hierarchical property with provided name
 @RequestAttribute          // sets request attribute with field name
 @RequestAttribute("foo")   // sets request attribute with provided name
 @SessionAttribute          // sets session attribute with field name

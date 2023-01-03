@@ -246,6 +246,24 @@ You might have noticed that there are two ways to write RIFE2 template tags.
 You can freely decide to use either, depending on what makes the most sense or
 feels the most natural to you.
 
+## Template reloading during development
+
+If RIFE2 can find the template source files in your classpath, those will be
+checked for changes and be automatically parsed again and reloaded while your app
+is running.
+
+All that's necessary is to ensure that the templates are accessible through your
+runtime classpath. In Gradle, you could change your `build.gradle.kts` to
+include this section.
+
+```kotlin
+sourceSets {
+    main {
+        runtimeClasspath = files(file("src/main/resources"), runtimeClasspath);
+    }
+}
+```
+
 ---
 
 *Next learn more about [Filtered Template Tags](Filtered-Template-Tags)*

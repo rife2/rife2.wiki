@@ -18,6 +18,7 @@ leaving only type-safe expressive code.
   * [Path Info Mapping](Path-Info-Mapping)
   * [Continuations](Continuations)
   * [Out-of-container Testing](Out-of-container-Testing)
+  * [Hierarchical Properties](Hierarchical-Properties)
 * Template Engine
   * [Bidirectional Templates](Bidirectional-Templates)
   * [Filtered Template Tags](Filtered-Template-Tags)

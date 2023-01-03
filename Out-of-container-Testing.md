@@ -126,4 +126,4 @@ test, can make it very easy to test REST service APIs.
 
 ---
 
-*Next learn more about [Bidirectional Templates](Bidirectional-Templates)*
+*Next learn more about [Hierarchical Properties](Hierarchical-Properties)*

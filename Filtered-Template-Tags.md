@@ -19,6 +19,7 @@ These are the filtered value tags that are supported by the RIFE2 web engine:
 <!--v context:contId/-->        // query parameter with active continuation ID
 <!--v cookie:[name]/-->         // value of request cookie [name]
 <!--v param:[name]/-->          // value of parameter [name]
+<!--v property:[name]/-->       // value of hierarchical property [name]
 <!--v route:[field path]/-->    // URL towards route stored in a router field
 <!--v render:[classname]/-->    // the full class name of a ValueRenderer
 ```
