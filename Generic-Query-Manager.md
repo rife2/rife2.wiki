@@ -65,7 +65,7 @@ Finally, listing all the names can now be done like this:
     manager.restore(person -> c.print(person.getName() + "<br>"));
 ```
 
-## Customizing queries
+## Customize queries
 
 When you restore the person entries like above, you'll notice that they're
 sorted in the order they've been added to the database, which is the natural
@@ -86,6 +86,101 @@ https://github.com/gbevin/rife2/blob/main/app/src/main/java/rife/HelloGenericQue
 
 In the next section you'll learn how to add constraints to your JavaBean to
 customize and enhance the behavior of the `GenericQueryManager`.
+
+## Many-to-many and many-to-one
+
+RIFE2 also supports many-to-many and many-to-one relationships in the
+`GenericQueryManager`, all that is required is for you to set up the necessary
+constraints with `manyToMany()`, `manyToManyAssociation()`, `manyToOne()`, and
+`manyToOneAssociation()`. There are useful options to consider for these
+constraints, so make sure look at the available methods in
+`ConstrainedProperty`.
+
+When installing the `GenericQueryManager` database structure, the necessary
+join tables will be created for many-to-many to work properly. Make sure to
+create the structure for each bean class that is involved in the database
+relationship, and to do so in the right order.
+
+Imagine we have two bean classes: `Friend` and `Email` where each friend can 
+have multiple emails.
+
+```java
+public class Email extends MetaData {
+    private Integer id_;
+    private String email_;
+    private Friend friend_;
+
+    public void activateMetaData() {
+        addConstraint(new ConstrainedProperty("id")
+            .identifier(true));
+        addConstraint(new ConstrainedProperty("email")
+            .notNull(true)
+            .maxLength(50)
+            .email(true));
+        addConstraint(new ConstrainedProperty("friend")
+            .manyToOne());
+    }
+    // setters and getters
+}
+```
+
+```java
+public class Friend extends MetaData {
+    private Integer id_;
+    private String name_;
+    private List<Email> emails_;
+
+    public void activateMetaData() {
+        addConstraint(new ConstrainedBean()
+            .defaultOrder("name"));
+
+        addConstraint(new ConstrainedProperty("id")
+            .identifier(true));
+        addConstraint(new ConstrainedProperty("name")
+            .notNull(true)
+            .maxLength(20));
+        addConstraint(new ConstrainedProperty("emails")
+            .manyToOneAssociation());
+    }
+    // setters and getters
+}
+```
+
+These can now be installed like this:
+
+```java
+var friends = GenericQueryManagerFactory.instance(datasource, Friend.class);
+var emails = GenericQueryManagerFactory.instance(datasource, Email.class);
+friends.install();
+emails.install();
+```
+> **NOTE:** Friends need to be installed before emails, since the many-to-one
+> relationship will create a foreign key from the email table to the friend.
+ 
+The rest of the `GenericQueryManager` will understand when to use the `friend`
+property of an `Email` instance, and when to use the `emails` property of a
+`Friend` instance.
+
+You can simply continue using statements like:
+
+```java
+friends.save(friend);
+
+friends.restore(friend -> {
+    // do something with the instance
+});
+```
+
+You can find a complete example of how to use database relationships with the
+`GenericQueryManager` in the RIFE2 repository:
+https://github.com/gbevin/rife2/blob/main/app/src/main/java/rife/HelloValidation.java
+
+## Lazy loading
+
+RIFE2 support lazy loading of many-to-many and many-to-one relationship
+collections, this is achieved through bytecode manipulation and requires the
+RIFE2 agent to be activated. Please follow the instructions in the
+[continuations](Continuations) section for more information.
 
 ---
 

@@ -36,6 +36,7 @@ leaving only type-safe expressive code.
   * [Validation](Validation)
   * [Error Reporting](Error-Reporting)
   * [Form Generation](Form-Generation)
+* Content Management
 * Authentication
 * Scheduler
 * Resource Abstraction

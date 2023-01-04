@@ -20,6 +20,7 @@ These are the filtered value tags that are supported by the RIFE2 web engine:
 <!--v cookie:[name]/-->         // value of request cookie [name]
 <!--v param:[name]/-->          // value of parameter [name]
 <!--v property:[name]/-->       // value of hierarchical property [name]
+<!--v attribute:[name]/-->      // string value of request attribute [name]
 <!--v route:[field path]/-->    // URL towards route stored in a router field
 <!--v render:[classname]/-->    // the full class name of a ValueRenderer
 ```
