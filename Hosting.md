@@ -243,4 +243,4 @@ public class HelloAll extends Site {
 
 ---
 
-*Next go back to the [table of contents](Home)*
+*Next learn more about [what does RIFE stand for?](RIFE-Acronym)*
