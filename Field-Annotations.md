@@ -114,6 +114,19 @@ public class HelloWorld implements Element {
     }
 }
 ```
+
+Parameters can also have outwards flow annotations, these will be detected by
+the `URLBuilder` in `c.urlFor(route)`, and your template `{{v route:/}}` tags.
+
+RIFE2 will look at the element currently in your context when the URL is being
+generated and the element targeted by your route. Any output parameters that
+have corresponding input parameter names on the target, will be automatically
+added to the generated URL with the value they currently hold.
+
+RIFE2 is smart enough to figure out which input parameters are used by the path
+info mapping of your target route, and which ones are used by the parameter
+annotations, and will take those into account for the URLs that are built.
+
 ---
 
 *Next learn more about [Site](Site)*
