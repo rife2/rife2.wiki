@@ -46,7 +46,7 @@ classpath.
 
 In Gradle:
 ```kotlin
-implementation("com.uwyn.rife2:rife2:0.9.4")
+implementation("com.uwyn.rife2:rife2:0.9.5")
 ```
 
 In Maven:
