@@ -55,57 +55,58 @@ The javadoc of the `Context` class describes all its methods.
 The list below summarizes some of the most frequently used ones:
 
 ```java
-c.print(Object o);                      // print the string representation of an object
-c.print(Template t);                    // print a RIFE2 template
-c.template();                           // instantiate template for element name 
-c.template(String name);                // instantiate template with specified name
-c.generateForm(Template t, Object b);   // generate a HTML form for a bean
-c.removeForm(Template t, Class klass);  // removes a generated HTML form
-c.urlFor(Route route);                  // generate the URL for an existing route
+c.print(Object o);                        // print the string representation of an object
+c.print(Template t);                      // print a RIFE2 template
+c.template();                             // instantiate template for element name 
+c.template(String name);                  // instantiate template with specified name
+c.generateForm(Template t, Object b);     // generate a HTML form for a bean
+c.generateEmptyForm(Template t, Class c); // generate an empty HTML form for a bean
+c.removeForm(Template t, Class klass);    // removes a generated HTML form
+c.urlFor(Route route);                    // generate the URL for an existing route
 
-c.defer();                              // stop execution and defer to servlet container
-c.redirect(Object url);                 // stop execution and redirect to URL 
-c.redirect(Route route);                // stop execution and redirect to route
-c.respond();                            // stop execution and send the HTTP response
-c.next();                               // stop execution and process the next element
+c.defer();                                // stop execution and defer to servlet container
+c.redirect(Object url);                   // stop execution and redirect to URL 
+c.redirect(Route route);                  // stop execution and redirect to route
+c.respond();                              // stop execution and send the HTTP response
+c.next();                                 // stop execution and process the next element
 
-c.pathInfo();                           // the request path info that was captured
-c.method();                             // the request method as an enum
-c.parameters();                         // the request parameters (query, form, path info)
-c.parameter(String name);               // the first value of a named request parameter
-c.parameterValues(String name);         // the value array of a named request parameter
-c.parametersBean(Class klass);          // new bean instance with properties filled from parameters
-c.parametersBean(Object bean);          // existing bean with properties filled from parameters
-c.body();                               // the request body as a string
-c.contentType();                        // the request content type
-c.locale();                             // the request Locale
-c.files();                              // the map of files that were uploaded
-c.file(String name);                    // a named uploaded file
-c.cookies();                            // the array of cookies in this request
-c.cookie(String name);                  // a named cookie
-c.cookieValue(String name);             // the value of a named cookie
-c.attribute(String name);               // a named request attribute
-c.attributeNames();                     // a list of request attribute names
-c.header(String name);                  // a named request header
-c.headerNames();                        // a list of request header names
-c.session();                            // the request's Session
-c.pause();                              // pauses execution with a continuation
+c.pathInfo();                             // the request path info that was captured
+c.method();                               // the request method as an enum
+c.parameters();                           // the request parameters (query, form, path info)
+c.parameter(String name);                 // the first value of a named request parameter
+c.parameterValues(String name);           // the value array of a named request parameter
+c.parametersBean(Class klass);            // new bean instance with properties filled from parameters
+c.parametersBean(Object bean);            // existing bean with properties filled from parameters
+c.body();                                 // the request body as a string
+c.contentType();                          // the request content type
+c.locale();                               // the request Locale
+c.files();                                // the map of files that were uploaded
+c.file(String name);                      // a named uploaded file
+c.cookies();                              // the array of cookies in this request
+c.cookie(String name);                    // a named cookie
+c.cookieValue(String name);               // the value of a named cookie
+c.attribute(String name);                 // a named request attribute
+c.attributeNames();                       // a list of request attribute names
+c.header(String name);                    // a named request header
+c.headerNames();                          // a list of request header names
+c.session();                              // the request's Session
+c.pause();                                // pauses execution with a continuation
 
-c.addCookie(CookieBuilder b);           // build and add a cookie to the response
-c.removeCookie(String name);            // remove a cookie from the response
-c.addHeader(String name, String value); // add a string header to the response
-c.addHeader(String name, long date);    // add a date header to the response
-c.setStatus(int statusCode);            // set the response status
-c.enableTextBufffer(boolean flag);      // the response text buffer on/off (default: on)
-c.clearBuffer();                        // clear the response text buffer
-c.flush();                              // flush the response text buffer
-c.setContentType(String type);          // set the response content type
-c.setLocale(Locale locale);             // set the response Locale
-c.outputStream();                       // get the reponse OutputStream
-c.setContentLength(int length);         // set the response content length
+c.addCookie(CookieBuilder b);             // build and add a cookie to the response
+c.removeCookie(String name);              // remove a cookie from the response
+c.addHeader(String name, String value);   // add a string header to the response
+c.addHeader(String name, long date);      // add a date header to the response
+c.setStatus(int statusCode);              // set the response status
+c.enableTextBufffer(boolean flag);        // the response text buffer on/off (default: on)
+c.clearBuffer();                          // clear the response text buffer
+c.flush();                                // flush the response text buffer
+c.setContentType(String type);            // set the response content type
+c.setLocale(Locale locale);               // set the response Locale
+c.outputStream();                         // get the reponse OutputStream
+c.setContentLength(int length);           // set the response content length
 
-c.request();                            // direct access to the Request methods
-c.response();                           // direct access to the Response methods
+c.request();                              // direct access to the Request methods
+c.response();                             // direct access to the Response methods
 
 // ... and much more ...
 ```

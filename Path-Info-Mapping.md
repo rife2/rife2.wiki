@@ -35,7 +35,7 @@ These are some of the DSL methods:
 ```java
 m.s()                           // expect a path separator '/'
 m.t(String literal)             // expect a string literal
-m.p(String name)                // expect a named parameter matching the \w+ regexp
+m.p(String name)                // expect a named parameter matching the [\w\-\._]+ regexp
 m.p(String name, String regexp) // expect a named parameter matching a regexp
 ```
 
