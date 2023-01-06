@@ -132,6 +132,16 @@ result into the following generated form:
 You can find this as a complete example in the RIFE2 repository:
 https://github.com/gbevin/rife2/blob/main/app/src/main/java/rife/HelloFormGeneration.java
 
+## Displaying values
+
+If you're not generating an empty form, RIFE2 will look at the actual values of
+your bean's properties and include them in the template generation. Text fields
+will thus be populated, checkboxes ticked, radio buttons selected, and select
+options highlighted.
+
+This makes it very easy to create forms where the user has to correct invalid
+data or where existing data can be edited.
+
 ## Custom field layout
 
 By default, the generation of the form fields only includes the field itself.
