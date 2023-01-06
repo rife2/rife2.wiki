@@ -177,7 +177,7 @@ of values. However, these values are rarely those that you want to display to
 the user in the interface. Most of the time, a more descriptive label is shown
 for each option so that the interface becomes less cryptic. You can specify
 these labels in blocks in the template, the format of the label block ID is:
-'form:label:property:value'.
+`form:label:property:value`.
 
 However, before being able to generate all these options, RIFE2 has to know what
 the possible values are for the field. This is currently only possible through
