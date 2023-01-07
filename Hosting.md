@@ -243,4 +243,4 @@ public class HelloAll extends Site {
 
 ---
 
-*Next learn more about [what does RIFE stand for?](RIFE-Acronym)*
+*Next learn more about [Why RIFE2?](Why-RIFE2)*

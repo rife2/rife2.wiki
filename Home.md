@@ -46,6 +46,7 @@ leaving only type-safe expressive code.
 * Resource Abstraction
 * Miscellaneous
   * [Hosting](Hosting)
+  * [Why RIFE2?](Why-RIFE2)
   * [What does RIFE stand for?](RIFE-Acronym)
 
 _More documentation is being added regularly_
