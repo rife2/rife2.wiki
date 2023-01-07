@@ -245,4 +245,4 @@ generate the correct option values.
 
 ---
 
-*Next learn more about [Hosting](Hosting)*
+*Next learn more about [Content Management Framework](Content-Management-Framework)
