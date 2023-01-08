@@ -30,15 +30,16 @@ of the `Context` type, and that is then used to print out the text
 The following HTTP methods are supported.
 
 ```java
-get("/g",    c -> { /* retrieve data  */ });
-post("/p",   c -> { /* create data    */ });
-put("/u",    c -> { /* update data    */ });
-delete("/d", c -> { /* delete data    */ });
-patch("/a",  c -> { /* partial update */ });
-route("/r",  c -> { /* do anything    */ });
+get("/g",     c -> { /* retrieve data        */ });
+post("/p",    c -> { /* create data          */ });
+getPost("/f", c -> { /* retrieve/create data */ });
+put("/u",     c -> { /* update data          */ });
+delete("/d",  c -> { /* delete data          */ });
+patch("/a",   c -> { /* partial update       */ });
+route("/r",   c -> { /* do anything          */ });
 ```
 
-When `get`, `post`, `put`, `delete` or `patch` are used, only those HTTP
+When `get`, `post`, `getPost`, `put`, `delete` or `patch` are used, only those HTTP
 methods will be considered for the route. Using `route`, doesn't filter on the
 HTTP method and only `path` and `path info handling` will be evaluated for
 routing.
