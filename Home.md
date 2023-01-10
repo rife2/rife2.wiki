@@ -42,7 +42,7 @@ leaving only type-safe expressive code.
   * [Serving Content](Serving-Content)
   * [CMF Example](CMF-Example)
 * Authentication
-* Scheduler
+* [Scheduler](Scheduler)
 * Resource Abstraction
 * Miscellaneous
   * [Hosting](Hosting)

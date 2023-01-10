@@ -15,7 +15,7 @@ RIFE2 has features that after 20 years still can't be found elsewhere:
 dependencies, metadata-driven [SQL query builders](Query-Builders), 
 [content management framework](Content-Management-Framework.md),
 [full localization support](Filtered-Template-Tags), resource abstraction,
-cron-like scheduler.
+persisted cron-like [scheduler](Scheduler).
 
 Most of these features have stood the test of time and after 20 years still
 prove to be great choices for web application development. RIFE2 has learned

@@ -196,4 +196,4 @@ sections discuss additional framework components that could come in handy later.
 
 ---
 
-*Next learn more about [Hosting](Hosting)*
+*Next learn more about [Scheduler](Scheduler)*
