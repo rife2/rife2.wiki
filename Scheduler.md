@@ -4,21 +4,21 @@ are triggered by cron on a Linux system. RIFE2 provides a pure Java approach
 where tasks can be stored in a database and be scheduled for execution at
 certain intervals.
 
-## Install the scheduler structure
+## Install the scheduling structure
 
 To obtain an instance of the scheduler for a particular database, all you need
-to do is to get an instance from the `DatabaseSchedulerFactory`. Before the
+to do is to get an instance from the `DatabaseSchedulingFactory`. Before the
 first use, you should make sure the database structure is created with the
 `install()` method.
 
 For instance:
 
 ```java
-var database_scheduler = DatabaseSchedulerFactory.instance(datasource);
-database_scheduler.install();
+var scheduling = DatabaseSchedulingFactory.instance(datasource);
+scheduling.install();
 ```
 
-> **NOTE:** RIFE2 also provides a `MemoryScheduler` that isn't backed by a
+> **NOTE:** RIFE2 also provides a `MemoryScheduling` that isn't backed by a
 > database. It doesn't require installation, but it will also not persist
 > tasks across restarts.
 
@@ -59,7 +59,7 @@ overriding the `getRescheduleDelay` method, each executor can change this.
 Now, let's register the executor with the scheduler:
 
 ```java
-var scheduler = database_scheduler.getScheduler();
+var scheduler = scheduling.getScheduler();
 var executor = new CounterExecutor();
 scheduler.addExecutor(executor);
 ```
