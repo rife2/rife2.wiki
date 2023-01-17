@@ -147,8 +147,8 @@ to enable continuations support, it's necessary to launch your JVM with the
 RIFE2 agent jar. This is distributed with the regular Maven artifact and uses
 the `agent` classifier.
 
-For instance, this is how you can change the Gradle project you have created for
-the document to enable the RIFE2 agent.
+For instance, this is how you can change the Gradle project you have created
+before to enable the RIFE2 agent.
 
 Edit `app/build.gradle.kts` and to add the RIFE2 agent dependency:
 
