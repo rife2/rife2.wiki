@@ -14,7 +14,7 @@ RIFE2 has features that after 20 years still can't be found elsewhere:
 [bean-centric metadata system](Constraints), [full-stack](Home) without
 dependencies, metadata-driven [SQL query builders](Query-Builders), 
 [content management framework](Content-Management-Framework.md),
-[full localization support](Filtered-Template-Tags), resource abstraction,
+[full localization support](Filtered-Template-Tags), [resource abstraction](Resource-Abstraction),
 persisted cron-like [scheduler](Scheduler).
 
 Most of these features have stood the test of time and after 20 years still
