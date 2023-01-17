@@ -17,6 +17,7 @@ Context](Elements), the following annotations are available:
 @Header("foo")             // sets header with provided name
 @Parameter                 // sets parameter with field name
 @Parameter("foo")          // sets parameter with provided name
+@ParametersBean            // sets parameters from the bean properties
 @PathInfo                  // sets path info
 @Property                  // sets hierarchical property with field name
 @Property("foo")           // sets hierarchical property with provided name

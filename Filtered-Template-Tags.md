@@ -12,18 +12,20 @@ them yourself, still offering full templating flexibility.
 These are the filtered value tags that are supported by the RIFE2 web engine:
 
 ```html
-<!--v webapp:rootUrl/-->        // the root URL of your web app deployment
-<!--v server:rootUrl/-->        // the root URL of your servlet container
-<!--v context:pathInfo/-->      // the path info of the request
-<!--v context:paramRandom/-->   // a random query parameter for the deployment
-<!--v context:paramContId/-->   // query parameter with active continuation ID
-<!--v context:contId/-->        // value of active continuation ID
-<!--v cookie:[name]/-->         // value of request cookie [name]
-<!--v param:[name]/-->          // value of parameter [name]
-<!--v property:[name]/-->       // value of hierarchical property [name]
-<!--v attribute:[name]/-->      // string value of request attribute [name]
-<!--v route:[field path]/-->    // URL towards route stored in a router field
-<!--v render:[classname]/-->    // the full class name of a ValueRenderer
+<!--v webapp:rootUrl/-->            // the root URL of your web app deployment
+<!--v server:rootUrl/-->            // the root URL of your servlet container
+<!--v context:pathInfo/-->          // the path info of the request
+<!--v context:paramRandom/-->       // a random query parameter for the deployment
+<!--v context:paramContId/-->       // query parameter with active continuation ID
+<!--v context:contId/-->            // value of active continuation ID
+<!--v cookie:[name]/-->             // value of request cookie [name]
+<!--v param:[name]/-->              // value of parameter [name]
+<!--v property:[name]/-->           // value of hierarchical property [name]
+<!--v attribute:[name]/-->          // string value of request attribute [name]
+<!--v route:[field path]/-->        // URL towards route stored in a router field
+<!--v route:action:[field path]/--> // form action towards route from field
+<!--v route:inputs:[field path]/--> // form hidden inputs towards route from field
+<!--v render:[classname]/-->        // the full class name of a ValueRenderer
 ```
 
 ### The tag `context:paramRandom`
@@ -73,6 +75,14 @@ routerField               // relative path, starting at current router
 
 Any combinations of `.` and `^` is supported to navigate through publicly
 available router and route field.
+
+### The tags `route:action:[field path]` and `route:inputs:[field path]`
+
+Both these tags operate in the same way as the `route:[field path]` tag, but
+they're intended to be used with HTML forms by splitting up the `action` part
+for the URL path and the hidden `inputs` part for the parameters. You should
+always use both these tags together, otherwise RIFE2 might not generate the
+transferred state correctly.
 
 ### The tag `render:[classname]`
 

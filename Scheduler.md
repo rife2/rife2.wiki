@@ -173,4 +173,4 @@ public static class CounterExecutor extends Executor {
 
 ---
 
-*Next learn more about [Hosting](Hosting)*
+*Next learn more about [Resource Abstraction](Resource-Abstraction)*

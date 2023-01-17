@@ -43,7 +43,7 @@ leaving only type-safe expressive code.
   * [CMF Example](CMF-Example)
 * Authentication
 * [Scheduler](Scheduler)
-* Resource Abstraction
+* [Resource Abstraction](Resource-Abstraction)
 * Miscellaneous
   * [Hosting](Hosting)
   * [Why RIFE2?](Why-RIFE2)
