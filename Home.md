@@ -5,8 +5,16 @@ create web applications with modern Java.
 
 RIFE2 is built on the foundations of the original RIFE framework that was
 popular from 2002-2010. Since then, the world and Java have changed and many of
-the original RIFE APIs can finally be replaced with pure Java, no-XML, no-YAML,
-leaving only type-safe expressive code.
+the original RIFE APIs could finally be replaced with pure Java, no-XML,
+no-YAML, leaving only type-safe expressive code.
+
+RIFE2 preserves most of the original features and adds new ones, for a fraction
+of the footprint and with even greater developer productivity than before.
+RIFE2 is created by Geert Bevin, one of the first Java Champions and speaker at
+many Java conferences.
+
+**The [RIFE2 Javadocs](https://gbevin.github.io/rife2/) complement this
+documentation with many more details.**
 
 * Web Engine
   * [Getting Started](Getting-Started)
@@ -48,7 +56,6 @@ leaving only type-safe expressive code.
   * [Hosting](Hosting)
   * [Why RIFE2?](Why-RIFE2)
   * [What does RIFE stand for?](RIFE-Acronym)
-
-_More documentation is being added regularly_
+  * [RIFE2 Javadocs](https://gbevin.github.io/rife2/)
 
 Thanks for reading!
