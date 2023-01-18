@@ -50,6 +50,9 @@ documentation with many more details.**
   * [Serving Content](Serving-Content)
   * [CMF Example](CMF-Example)
 * Authentication
+  * [Credentials](Credentials)
+  * [Authentication Sessions](Authentication-Sessions)
+  * [Protected Routes](Protected-Routes)
 * [Scheduler](Scheduler)
 * [Resource Abstraction](Resource-Abstraction)
 * Miscellaneous
