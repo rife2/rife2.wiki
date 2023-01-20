@@ -26,12 +26,12 @@ the convenience of the tight integration throughout a full-stack.
 
 For instance: [out-of-container tests](Out-of-container-Testing) can analyze the
 structure of the resulting templates without having to parse HTML, the
-authentication system is built from all the other pieces of the full-stack and
-seamlessly integrates into your web application, [URLs are generated](Site) from
-the configuration you created without the risk of becoming stale, the logic-less
-templates are really purely content driven and can generate
-[any text-based format](Template-Types.md) (JSON, XML, HTML, SVG, SQL), ...
-and much more.
+[authentication](Protected-Routes) system is built from all the other pieces of
+the full-stack and seamlessly integrates into your web application,
+[URLs are generated](Site) from the configuration you created without the risk
+of becoming stale, the logic-less templates are really purely content driven and
+can generate [any text-based format](Template-Types.md) (JSON, XML, HTML, SVG,
+SQL), ... and much more.
 
 *RIFE2 is the red pill*, ready to show you how deep the rabbit hole can go, if
 you're up for it!
