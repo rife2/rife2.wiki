@@ -11,7 +11,7 @@ provides all the methods necessary for this, here's a few of them:
 startSession(long userId, String authData,      // Starts a new session and returns an authId
              boolean remembered);               // indicating whether it was remembered or not
 isSessionValid(String authId, String authData); // Verifies if a session is valid
-boolean continueSession(String authId);         // Continues an already active session
+continueSession(String authId);                 // Continues an already active session
 eraseSession(String authId);                    // Completely removes an authentication session
 wasRemembered(String authId);                   // Checks if a session was created from remembered data
 eraseUserSessions(long userId);                 // Removes all authentication sessions for a user
