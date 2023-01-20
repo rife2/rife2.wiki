@@ -81,8 +81,8 @@ For instance:
         person -> c.print(person.getName() + "<br>"));
 ```
 
-You can find the complete example in the RIFE2 repository:  
-https://github.com/gbevin/rife2/blob/main/app/src/main/java/rife/HelloGenericQueryManager.java
+You can find the [complete example](https://github.com/gbevin/rife2/blob/main/app/src/main/java/rife/HelloGenericQueryManager.java)
+in the RIFE2 GitHub repository.
 
 In the next section you'll learn how to add constraints to your JavaBean to
 customize and enhance the behavior of the `GenericQueryManager`.
@@ -171,9 +171,9 @@ friends.restore(friend -> {
 });
 ```
 
-You can find a complete example of how to use database relationships with the
-`GenericQueryManager` in the RIFE2 repository:
-https://github.com/gbevin/rife2/blob/main/app/src/main/java/rife/HelloValidation.java
+You can find a [complete example](https://github.com/gbevin/rife2/blob/main/app/src/main/java/rife/HelloValidation.java)
+of how to use database relationships with the `GenericQueryManager` in the RIFE2
+GitHub repository.
 
 ## Lazy loading
 

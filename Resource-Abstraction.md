@@ -112,8 +112,8 @@ public class HelloResources extends Site {
 }
 ```
 
-You can find this complete example in the RIFE2 repository:
-https://github.com/gbevin/rife2/blob/main/app/src/main/java/rife/HelloResources.java
+You can find this [complete example](https://github.com/gbevin/rife2/blob/main/app/src/main/java/rife/HelloResources.java)
+in the RIFE2 repository.
 
 The example above changes the `TemplateFactory.HTML` instance that is used
 throughout the entire application. You can however also create your own
