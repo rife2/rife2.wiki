@@ -97,7 +97,8 @@ public class ArticleMetaData extends MetaData {
 with the following template snippet:
 
 ```html
-<form action="{{v route:/}}" method="post">
+<form action="{{v route:action:/}}" method="post">
+  <!--v route:inputs:/-->
   <label>Title<br>
     <!--v form:input:title-->size="50"<!--/v-->
   </label><br>
@@ -115,7 +116,8 @@ Calling `c.generateEmptyForm(t, Article.class);` in your element will then
 result into the following generated form:
 
 ```html
-<form action="http://localhost:8080/form" method="post">
+<form action="{{v route:action:/}}" method="post">
+  <!--v route:inputs:/-->
   <label>Title<br>
     <input type="text" name="title" size="50" minlength="1" maxlength="120" required="required" />
   </label><br>
