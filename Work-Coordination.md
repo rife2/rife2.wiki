@@ -37,10 +37,10 @@ public class HelloWorkflow extends Site {
 > running standalone, you can simply use `new Workflow()` to create a new
 > instance.
 
-## Trigger events from elements
+## Send events from elements
 
 As a final step in our example, we're creating three routes and three elements
-that will directly trigger events.
+that will directly send events.
 
 For instance:
 
@@ -56,11 +56,29 @@ public class HelloWorkflow extends Site {
     }
     // ... main
 }
-
 ```
 
-Each element will trigger a dedicated event with the value of the `account`
-query string parameter.
+You'll notice that there are two ways to send events:
+
+```java
+workflow.trigger(Object type, Object data); // Sends event that will be queued if nobody is waiting
+workflow.inform(Object type, Object data);  // Sends event that will be lost if nobody is waiting
+```
+
+The distinction between `trigger` and `inform` matters. For instance, consider
+the `CONFIRMATION` event, if we would use `trigger` here, any confirmation sent
+before the `PAYMENT` event is triggered, will be added to a queue. As soon as
+the `PaymentWork` class calls `workflow.start(new ConfirmationWork(event.getData()));`,
+a `ConfirmationWork` instance will pause for the `CONFIRMATION` event and find
+one in the queue, resuming immediately. When using `inform`, that earlier
+confirmation will not be queued but be discarded instead. `ConfirmationWork`
+will then not resume immediately but pause until the confirmation comes through
+afterwards.
+
+## Test the example
+
+In our example, each element will send a dedicated event with the value of the
+`account` query string parameter.
 
 For instance when you type this in your console 
 ```bash
