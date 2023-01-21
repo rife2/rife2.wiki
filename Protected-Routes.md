@@ -137,4 +137,4 @@ in the RIFE2 repository.
 
 ---
 
-*Next learn more about [Scheduler](Scheduler)*
+*Next learn more about [Workflow Continuations](Workflow-Continuations)*

@@ -53,6 +53,9 @@ documentation with many more details.**
   * [Credentials](Credentials)
   * [Authentication Sessions](Authentication-Sessions)
   * [Protected Routes](Protected-Routes)
+* Workflow Engine
+  * [Workflow Continuations](Workflow-Continuations) 
+  * [Work Coordination](Work-Coordination)
 * [Scheduler](Scheduler)
 * [Resource Abstraction](Resource-Abstraction)
 * Miscellaneous

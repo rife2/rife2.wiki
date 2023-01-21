@@ -1,5 +1,5 @@
 When the RIFE2 bytecode instrumentation agent is active (instructions
-in the [Continuations section](Constraints)), you can use the metadata merging
+in the [Continuations section](Continuations)), you can use the metadata merging
 feature. This an automated method to add metadata to classes without having any
 additional code nor annotations inside those classes themselves.
 
