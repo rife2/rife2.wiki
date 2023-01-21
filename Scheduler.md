@@ -80,6 +80,10 @@ scheduler.addTask(executor.createTask()
     .frequency(Frequency.MINUTELY));
 ```
 
+> **NOTE:** tasks can either be scheduled repeatedly with a frequency like
+> above, or a specific timestamp can be set to execute a task as a one-shot in 
+> the future using `.planned(long timestamp)`.
+
 Now, make sure to start the scheduler and this task will run every minute,
 causing the executor to increase its counter. If you add multiple tasks, the
 counter will increase more rapidly.
