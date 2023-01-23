@@ -59,6 +59,7 @@ documentation with many more details.**
 * [Scheduler](Scheduler)
 * [Resource Abstraction](Resource-Abstraction)
 * Miscellaneous
+  * [Requirements](Requirements)
   * [Hosting](Hosting)
   * [Why RIFE2?](Why-RIFE2)
   * [What does RIFE stand for?](RIFE-Acronym)
