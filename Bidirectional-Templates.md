@@ -19,7 +19,7 @@ further processing and manipulation.
 > reused and rearranged and have placeholders to put content in. In visual
 > design tools, you're usually the one doing the rearranging, templates just
 > don't rearrange themselves. Similarly, in RIFE2, you write the Java language
-> statements to do these template manipulations.
+> statements to perform these template manipulations.
 > 
 > You can find a number of template examples in the RIFE2 [GitHub repository](https://github.com/gbevin/rife2/tree/main/app/src/main).
 
