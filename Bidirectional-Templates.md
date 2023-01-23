@@ -1,6 +1,6 @@
 RIFE2 provides a unique template engine that is logic-less and bidirectional.
 
-The bidirectional allows the templates to perform the original intent of
+The bidirectionality allows the templates to perform the original intent of
 templating in the real world, providing patterns and models to be used for
 further processing and manipulation.
 
