@@ -1,8 +1,28 @@
 RIFE2 provides a unique template engine that is logic-less and bidirectional.
 
-The bi-directionality allows the templates to perform the original intent of
+The bidirectional allows the templates to perform the original intent of
 templating in the real world, providing patterns and models to be used for
 further processing and manipulation.
+
+> **NOTE:** it's easy to glance over the fundamental difference between RIFE2's
+> template engine and the majority of other template engines, and to conclude
+> that RIFE2's is too simple and underpowered. The bidirectional nature is
+> unique and fundamentally changes how you design and interact with your
+> templates.  
+> 
+> In RIFE2, you manipulate the templates like a puzzle, using Java. Each
+> template provides reusable pieces that can be rearranged and reassembled.
+> There's no need for logic nor data binding in the template engine since you
+> can use any Java  language construct. There's also no template
+> execution model, templates are just structured content. This is inspired by
+> how templates behave in visual design tools, they provide pieces than can be
+> reused and rearranged and have placeholders to put content in. In visual
+> design tools, you're usually the one doing the rearranging, templates just
+> don't rearrange themselves. Similarly, in RIFE2, you write the Java language
+> statements to do these template manipulations.
+> 
+> You can find a number of template examples in the RIFE2 [GitHub repository](https://github.com/gbevin/rife2/tree/main/app/src/main).
+
 
 ## Value and block tags
 
