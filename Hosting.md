@@ -243,4 +243,4 @@ public class HelloAll extends Site {
 
 ---
 
-*Next learn more about [Why RIFE2?](Why-RIFE2)*
+*Next learn more about [IntelliJ IDEA Plugin](IntelliJ-IDEA-Plugin)*

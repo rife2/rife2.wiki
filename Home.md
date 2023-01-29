@@ -63,6 +63,7 @@ documentation with many more details.**
 * Miscellaneous
   * [Requirements](Requirements)
   * [Hosting](Hosting)
+  * [IntelliJ IDEA Plugin](IntelliJ-IDEA-Plugin)
   * [Why RIFE2?](Why-RIFE2)
   * [What does RIFE stand for?](RIFE-Acronym)
   * [RIFE2 Javadocs](https://gbevin.github.io/rife2/)
