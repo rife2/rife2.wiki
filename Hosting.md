@@ -170,7 +170,7 @@ service nginx restart
 ```
 
 You can now visit the web application without the `8080` port added:
-[http://5.161.98.146:8080](http://5.161.98.146:8080)
+[http://5.161.98.146](http://5.161.98.146)
 
 ### Get a domain name and enable SSL
 
