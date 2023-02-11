@@ -1,9 +1,10 @@
 RIFE2's elements are the main building blocks of your web application.
 
-You can use them in two ways:
+You can use them in three ways:
 
 * Lambdas that are implemented together with the route definition
 * Classes that are instantiated as the route is processed
+* Suppliers that provide an element instance as the route is processed
 
 ## Element lambdas
 
@@ -39,6 +40,34 @@ get("/hello", HelloWorld.class);
 public class HelloWorld implements Element {
     public void process(Context c) {
         c.print("Hello World");
+    }
+}
+```
+
+## Element suppliers _(since v1.1)_
+
+Element suppliers allow full control over the construction of your elements.
+They offer all the features of element classes, but also allow non-default
+constructors to be used. This can for instance be useful for dependency
+injection.
+
+Like for element classes, each request will receive a different element
+instance, which the `Supplier` creates.
+
+```java
+get("/hello", () -> new HelloWorld("Hello World"));
+```
+
+```java
+public class HelloWorld implements Element {
+    final String message_;
+    
+    public HelloWorld(String message) {
+        message_ = message;
+    }
+    
+    public void process(Context c) {
+        c.print(message_);
     }
 }
 ```
