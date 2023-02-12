@@ -44,7 +44,7 @@ public class HelloWorld implements Element {
 }
 ```
 
-## Element suppliers _(since v1.1)_
+## Element suppliers
 
 Element suppliers allow full control over the construction of your elements.
 They offer all the features of element classes, but also allow non-default
