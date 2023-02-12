@@ -84,11 +84,53 @@ tasks.war {
 
 Now you can use Gradle to build the archive:
 
-```kotlin
+```shell
 gradle war
 ```
 
 Your `war` archive will be available at `war/build/libs/hello-1.0.war`.
+
+## Create an UberJar
+
+Another popular way of deploying a web application is by creating an UberJar.
+This is a single executable jar archive that contains everything that is
+necessary to run your application, including the dependencies and resources.
+
+This can easily be done by adding a task to your application's Gradle build
+script `app/build.gradle.kts`:
+
+```kotlin
+// ...
+tasks.register<Jar>("uberJar") {
+    dependsOn("jar")
+    archiveBaseName.set("hello-uber")
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest {
+        attributes["Main-Class"] = "hello.App"
+    }
+    val dependencies = configurations
+        .runtimeClasspath.get()
+        .map(::zipTree)
+    from(dependencies)
+    with(tasks.jar.get())
+}
+```
+
+Now you can create the UberJar with the following Gradle command:
+
+```bash
+gradle uberJar
+```
+
+You'll find the UberJar at `app/build/libs/hello-uber-1.0.jar` and do run it,
+type the following:
+
+```bash
+java -jar app/build/libs/hello-uber-1.0.jar
+```
+
+> **NOTE:** You can find these deployment strategies already set up in the RIFE2
+> [GitHub template repository](https://github.com/gbevin/rife2-hello).
 
 ---
 

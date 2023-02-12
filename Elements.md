@@ -55,17 +55,17 @@ Like for element classes, each request will receive a different element
 instance, which the `Supplier` creates.
 
 ```java
-get("/hello", () -> new HelloWorld("Hello World"));
+get("/hello", () -> new HelloMessage("Hello World"));
 ```
 
 ```java
-public class HelloWorld implements Element {
+public class HelloMessage implements Element {
     final String message_;
-    
-    public HelloWorld(String message) {
+
+    public HelloMessage(String message) {
         message_ = message;
     }
-    
+
     public void process(Context c) {
         c.print(message_);
     }

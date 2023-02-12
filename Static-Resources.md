@@ -70,6 +70,65 @@ This is the default list:
 If you need to add more types or remove some, you can tweak this list yourself
 by using `RifeConfig.engine().setPassThroughSuffixes()`
 
+## Bundling resources into an UberJar
+
+When you choose to deploy your application in an UberJar, you'll want to include
+all the static resources also.
+
+First, adapt your Gradle task to copy these resources into a temporary
+directory, and then to include them with the `webapp` directory into your
+UberJar. You can do this by editing `app/build.gradle.kts` as such:
+
+```kotlin
+// ...
+tasks.register<Copy>("copyWebapp") {
+    from("src/main/")
+    include("webapp/**")
+    into("$buildDir/webapp")
+}
+
+tasks.register<Jar>("uberJar") {
+    dependsOn("jar")
+    dependsOn("copyWebapp")
+    archiveBaseName.set("hello-uber")
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest {
+        attributes["Main-Class"] = "hello.AppUber"
+    }
+    val dependencies = configurations
+        .runtimeClasspath.get()
+        .map(::zipTree)
+    from(dependencies, "$buildDir/webapp")
+    with(tasks.jar.get())
+}
+```
+
+You'll notice that the main class has changed in this version to
+`hello.AppUber`. If you want to continue to run your application in development
+mode with Gradle and also have the embedded Jetty container find the static
+resources when they're included in a jar, you'll have to tell RIFE2 that the
+static resource base is different.
+
+The `app/src/main/java/hello/AppUber.java` file extends your existing site and
+merely provides a main method that is configured for UberJar deployment:
+
+```java
+public class AppUber extends App {
+    public static void main(String[] args) {
+        new Server()
+            .staticUberJarResourceBase("webapp")
+            .start(new AppUber());
+    }
+}
+```
+
+Since the UberJar is likely intended for production deployment, you can further
+configure the Jetty server in this class also, for instance by specifying a
+hostname, port number, configuring the thread pool or even set up SSL.
+
+> **NOTE:** The RIFE2 [GitHub template repository](https://github.com/gbevin/rife2-hello)
+> already has everything set up to use static resources in your project.
+
 ---
 
 *Next learn more about [Routing](Routing)*

@@ -12,6 +12,11 @@ leaving only type-safe expressive code.
 
 # Getting Started
 
+> **NOTE:** I recommend going through this manual in order, building out your
+> project step-by-step to understand all the details. You can however also use
+> the RIFE2 [GitHub template repository](https://github.com/gbevin/rife2-hello)
+> to bootstrap your project and start coding immediately.
+
 ## Create a new project
 
 I prefer the [Gradle](https://gradle.org) build tool, so that what I will focus on.

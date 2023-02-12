@@ -289,6 +289,8 @@ sourceSets {
     }
 }
 ```
+> **NOTE:** Template reloading, pre-compilation and packaging is already set up
+> in the RIFE2 [GitHub template repository](https://github.com/gbevin/rife2-hello).
 
 ---
 
