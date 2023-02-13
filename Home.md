@@ -30,6 +30,7 @@ documentation with many more details.**
   * [Continuations](Continuations)
   * [Out-of-container Testing](Out-of-container-Testing)
   * [Hierarchical Properties](Hierarchical-Properties)
+  * [Dependency Injection](Dependency-Injection)
 * Template Engine
   * [Bidirectional Templates](Bidirectional-Templates)
   * [Filtered Template Tags](Filtered-Template-Tags)

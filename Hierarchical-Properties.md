@@ -140,4 +140,4 @@ public class YourElement implements Element {
 
 ---
 
-*Next learn more about [Bidirectional Templates](Bidirectional-Templates)*
+*Next learn more about [Dependency Injection](Dependency-Injection)*
