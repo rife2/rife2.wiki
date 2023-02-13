@@ -11,15 +11,16 @@ of property collections that will be traversed when RIFE2 is deployed in a
 servlet container.
 
 ```
-   Element Router
-          ↓
- [each router group]
-          ↓
-        Site
-          ↓
-Filter Init Parameters
-          ↓
-Java System Properties
+    Element Router
+           ↓
+  [each router group]
+           ↓
+         Site
+           ↓
+Filter setupProperties()
+ Filter Init Parameters
+           ↓
+ Java System Properties
 ```
 
 Inside your element, you can then for instance look up a configuration
@@ -89,15 +90,16 @@ just transparently work with whatever hierarchy that is provided to them.
 When you're running standalone with the embedded Jetty server:
 
 ```
-   Element Router
-          ↓
- [each router group]
-          ↓
-        Site
-          ↓
-Server().properties()
-          ↓
-Java System Properties
+    Element Router
+           ↓
+  [each router group]
+           ↓
+         Site
+           ↓
+Filter setupProperties()
+ Server().properties()
+           ↓
+ Java System Properties
 ```
 
 ### Out-of-container tests
