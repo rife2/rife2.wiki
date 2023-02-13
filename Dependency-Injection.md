@@ -198,8 +198,8 @@ public class ServiceUser implements Element {
 ```
 
 Your site could set up the `/service` route with a `Supplier` lambda that
-creates a new `ServiceUser` for each request and that passes in the `service`
-to the element's constructor.
+creates a new `ServiceUser` for each request and passes the `service` to the
+element's constructor.
 
 ```java
 public class HelloDependencyInjection extends Site {
@@ -219,7 +219,50 @@ public class HelloDependencyInjection extends Site {
 }
 ```
 
-When running a test, the exact same code as the example above could be used.
+When running a test, the exact same code as the previous example could be used.
+
+Element suppliers allow even more control over the instantiation of your
+elements, for instance if you don't want to use constructor-based injection,
+but setter-based injection instead. You could re-write the previous code
+like this for instance:
+
+
+```java
+public class ServiceUser implements Element {
+    MyService service;
+
+    public void setMyService(MyService service) {
+        this.service = service;
+    }
+
+    public void process(Context c) {
+        c.print(service.serviceApi());
+    }
+}
+```
+
+```java
+public class HelloDependencyInjection extends Site {
+    final MyService service;
+    
+    public HelloDependencyInjection(MyService service) {
+        this.service = service;
+    }
+    
+    public void setup() {
+        get("/service", () -> {
+            var element = new ServiceUser();
+            element.setMyService(service);
+            return element;
+        });
+    }
+    
+    public static void main(String[] args) {
+        new Server().start(new HelloDependencyInjection(new HelloService()));
+    }
+}
+```
+
 
 You can find a [complete example](https://github.com/gbevin/rife2/blob/main/app/src/main/java/rife/HelloDependencyInjection.java)
 of these dependency injection techniques in the RIFE2 GitHub repository.
