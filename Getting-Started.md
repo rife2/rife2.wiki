@@ -45,7 +45,7 @@ Edit `app/build.gradle.kts`, name your app's archive add the RIFE2 dependency:
 ```kotlin
 plugins {
     application
-    id("com.uwyn.rife2") version "1.0.5"
+    id("com.uwyn.rife2") version "1.0.6"
 }
 
 rife2 {
