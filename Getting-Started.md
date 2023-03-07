@@ -43,19 +43,27 @@ gradle init
 Edit `app/build.gradle.kts`, name your app's archive add the RIFE2 dependency:
 
 ```kotlin
-// ...
+plugins {
+    application
+    id("com.uwyn.rife2") version "1.0.5"
+}
+
+rife2 {
+    version.set("1.4.0")
+}
+
 base {
     archivesName.set("hello")
     version = 1.0
 }
-
+// ...
 dependencies {
-    // ...
-    implementation("com.uwyn.rife2:rife2:1.4.0")
+    testImplementation("org.junit.jupiter:junit-jupiter:5.9.1")
     // ...
     // I remove the com.google.guava:guava dependency that Gradle added
     // ...
 }
+// ...
 ```
 
 ## Create a RIFE2 Hello World web application
@@ -78,19 +86,7 @@ public class App extends Site {
 }
 ```
 
-## Run it standalone after adding the Jetty server
-
-Edit `app/build.gradle.kts` and add the Jetty dependencies:
-
-```kotlin
-dependencies {
-    // ...
-    runtimeOnly("org.eclipse.jetty:jetty-server:11.0.13")
-    runtimeOnly("org.eclipse.jetty:jetty-servlet:11.0.13")
-    runtimeOnly("org.slf4j:slf4j-simple:2.0.5")
-    // ...
-}
-```
+## Run it standalone
 
 Compile the project and start the server:
 

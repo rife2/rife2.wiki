@@ -279,16 +279,9 @@ checked for changes and be automatically parsed again and reloaded while your ap
 is running.
 
 All that's necessary is to ensure that the templates are accessible through your
-runtime classpath. In Gradle, you could change your `build.gradle.kts` to
-include this section.
+runtime classpath. When you use the RIFE2 Gradle plugin, this is automatically
+set up for you.
 
-```kotlin
-sourceSets {
-    main {
-        runtimeClasspath = files(file("src/main/resources"), runtimeClasspath);
-    }
-}
-```
 > **NOTE:** Template reloading, pre-compilation and packaging is already set up
 > in the RIFE2 [GitHub template repository](https://github.com/gbevin/rife2-hello).
 

@@ -54,7 +54,7 @@ In Maven:
 <dependency>
   <groupId>com.uwyn.rife2</groupId>
   <artifactId>rife2</artifactId>
-  <version>0.9.4</version>
+  <version>1.4.0</version>
 </dependency>
 ```
 
@@ -67,7 +67,24 @@ This can be easily done by excluding the template files from your jar package
 creation and using the RIFE2's `TemplateDeployer` class to generate all the
 template classes.
 
-For example in Gradle:
+If you're using the RIFE2 Gradle plugin, you can enable template pre-compilation
+by indicating which template types you want this to happen for. You can edit
+`app/build.gradle.kts` as such:
+
+```kotlin
+import com.uwyn.rife2.gradle.TemplateType.*
+//...
+rife2 {
+    version.set("1.4.0")
+    uberMainClass.set("hello.AppUber")
+    useAgent.set(true)
+    precompiledTemplateTypes.add(HTML)
+}
+//...
+```
+
+If you're using RIFE2 standalone without a web application, this is how you
+could set up template deployment in a Gradle task:
 
 ```kotlin
 

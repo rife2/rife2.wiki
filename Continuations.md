@@ -147,52 +147,17 @@ to enable continuations support, it's necessary to launch your JVM with the
 RIFE2 agent jar. This is distributed with the regular Maven artifact and uses
 the `agent` classifier.
 
-For instance, this is how you can change the Gradle project you have created
-before to enable the RIFE2 agent.
-
-Edit `app/build.gradle.kts` and to add the RIFE2 agent dependency:
+The RIFE2 Gradle plugin has support for activating the agent, simply edit
+`app/build.gradle.kts` and enable the option:
 
 ```kotlin
-dependencies {
-    // ...
-    implementation("com.uwyn.rife2:rife2:1.4.0")
-    runtimeOnly("com.uwyn.rife2:rife2:1.4.0:agent")
-    // ...
+//...
+rife2 {
+    version.set("1.4.0")
+    uberMainClass.set("hello.AppUber")
+    useAgent.set(true)
 }
-```
-
-Also replace the `application` plugin with the `java` plugin:
-```kotlin
-plugins {
-    java
-}
-```
-
-Remove the `application` extension configuration:
-```kotlin
-//application {
-//   mainClass.set("hello.App")
-//}
-```
-And implement a new `run` task with the RIFE2 agent activated:
-
-```kotlin
-tasks.register<JavaExec>("run") {
-    classpath = sourceSets["main"].runtimeClasspath
-    mainClass.set("hello.App")
-    val rifeAgentJar = configurations.runtimeClasspath.get().files
-        .filter { it.toString().contains("rife2") }
-        .filter { it.toString().endsWith("-agent.jar") }[0]
-    jvmArgs = listOf("-javaagent:$rifeAgentJar")
-}
-```
-Finally, adapt `war/build.gradle.kts` to exclude the agent from the war archive:
-
-```kotlin
-tasks.war {
-    // ...
-    rootSpec.exclude("**/jetty*.jar", "**/slf4j*.jar", "**/rife2*-agent.jar")
-}
+//...
 ```
 
 > **NOTE** : If RIFE2's instrumentation agent isn't present, your element will

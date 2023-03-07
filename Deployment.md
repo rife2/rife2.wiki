@@ -96,27 +96,10 @@ Another popular way of deploying a web application is by creating an UberJar.
 This is a single executable jar archive that contains everything that is
 necessary to run your application, including the dependencies and resources.
 
-This can easily be done by adding a task to your application's Gradle build
-script `app/build.gradle.kts`:
+The RIFE2 Gradle plugin you already activated in your project has support
+for creating an UberJar built .
 
-```kotlin
-// ...
-tasks.register<Jar>("uberJar") {
-    dependsOn("jar")
-    archiveBaseName.set("hello-uber")
-    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-    manifest {
-        attributes["Main-Class"] = "hello.App"
-    }
-    val dependencies = configurations
-        .runtimeClasspath.get()
-        .map(::zipTree)
-    from(dependencies)
-    with(tasks.jar.get())
-}
-```
-
-Now you can create the UberJar with the following Gradle command:
+Simply use the following Gradle command:
 
 ```bash
 gradle uberJar

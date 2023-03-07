@@ -73,46 +73,34 @@ by using `RifeConfig.engine().setPassThroughSuffixes()`
 ## Bundling resources into an UberJar
 
 When you choose to deploy your application in an UberJar, you'll want to include
-all the static resources also.
+all the static resources also. The RIFE2 Gradle plugin already does this as long
+as you put them in the standard `webapp` directory.
 
-First, adapt your Gradle task to copy these resources into a temporary
-directory, and then to include them with the `webapp` directory into your
-UberJar. You can do this by editing `app/build.gradle.kts` as such:
+In order to have the server look those resource up from the UberJar, I recommend
+that you create a dedicated main class, called `AppUber`. You can tell the
+RIFE2 Gradle plugin about it by editing `app/build.gradle.kts` as such:
 
 ```kotlin
 // ...
-tasks.register<Copy>("copyWebapp") {
-    from("src/main/")
-    include("webapp/**")
-    into("$buildDir/webapp")
-}
-
-tasks.register<Jar>("uberJar") {
-    dependsOn("jar")
-    dependsOn("copyWebapp")
-    archiveBaseName.set("hello-uber")
-    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-    manifest {
-        attributes["Main-Class"] = "hello.AppUber"
-    }
-    val dependencies = configurations
-        .runtimeClasspath.get()
-        .map(::zipTree)
-    from(dependencies, "$buildDir/webapp")
-    with(tasks.jar.get())
+rife2 {
+    version.set("1.4.0")
+    uberMainClass.set("hello.AppUber")
 }
 ```
 
-You'll notice that the main class has changed in this version to
-`hello.AppUber`. If you want to continue to run your application in development
-mode with Gradle and also have the embedded Jetty container find the static
-resources when they're included in a jar, you'll have to tell RIFE2 that the
-static resource base is different.
+The dedicated main class allows you to continue to run your application in
+development mode with Gradle and also have the embedded Jetty container find the
+static resources when they're included in a jar, you'll just have to tell RIFE2
+that the static resource base is different.
 
 The `app/src/main/java/hello/AppUber.java` file extends your existing site and
 merely provides a main method that is configured for UberJar deployment:
 
 ```java
+package hello;
+
+import rife.engine.Server;
+
 public class AppUber extends App {
     public static void main(String[] args) {
         new Server()

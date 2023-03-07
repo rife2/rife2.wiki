@@ -79,21 +79,21 @@ dependency and datasource details:
 
 * **PostgreSQL** ([Website](https://www.postgresql.org))  
   Dependency:  
-  `runtimeOnly("org.postgresql:postgresql:42.5.0")`  
+  `runtimeOnly("org.postgresql:postgresql:42.5.4")`  
   Datasource:  
   `("org.postgresql.Driver", "jdbc:postgresql://localhost:5432/db", "user", "pw", 5)`
 
 
 * **MySQL** ([Website](https://www.mysql.com))  
   Dependency:  
-  `runtimeOnly("mysql:mysql-connector-java:8.0.31")`  
+  `runtimeOnly("mysql:mysql-connector-java:8.0.32")`  
   Datasource:  
   `(com.mysql.cj.jdbc.Driver", "jdbc:mysql://localhost:3306/db", "user", "pw"", 5)`
 
 
 * **Oracle** ([Website](https://www.oracle.com/database/technologies/))  
   Dependency:  
-  `runtimeOnly("com.oracle.database.jdbc:ojdbc11:21.7.0.0")`  
+  `runtimeOnly("com.oracle.database.jdbc:ojdbc11:21.9.0.0")`  
   Datasource:  
   `("oracle.jdbc.OracleDriver", "jdbc:oracle:thin:@localhost:1521/XEPDB1", "user", "pw", 5)`
 
