@@ -52,9 +52,10 @@ rife2 {
     version.set("1.4.0")
 }
 
+version = 1.0
+
 base {
     archivesName.set("hello")
-    version = 1.0
 }
 // ...
 dependencies {
