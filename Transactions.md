@@ -114,6 +114,12 @@ other transactional code. Correctly using the regular JDBC transaction-related
 methods requires great care and planning and often results in error-prone code
 that is not reusable.
 
+> **NOTE** : RIFE2's nested transactions rely on custom exceptions to cleanly
+> roll back transactions in the case of other exceptions. It's strongly
+> discouraged to have catch-all exception statements inside a RIFE2 
+> `DbTransactionUser` since you might prevent transactions from properly rolling
+> back.
+
 ---
 
 *Next learn more about [Generic Query Manager](Generic-Query-Manager)*
