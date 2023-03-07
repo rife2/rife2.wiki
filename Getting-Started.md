@@ -1,4 +1,4 @@
-<p align="center"><img src="https://github.com/gbevin/rife2/raw/main/rife2_logo.png" width="200"></p>
+<p align="center"><img src="https://github.com/rife2/rife2/raw/main/rife2_logo.png" width="200"></p>
 
 # Welcome
 
@@ -14,7 +14,7 @@ leaving only type-safe expressive code.
 
 > **NOTE:** I recommend going through this manual in order, building out your
 > project step-by-step to understand all the details. You can however also use
-> the RIFE2 [GitHub template repository](https://github.com/gbevin/rife2-hello)
+> the RIFE2 [GitHub template repository](https://github.com/rife2/rife2-hello)
 > to bootstrap your project and start coding immediately.
 
 ## Create a new project

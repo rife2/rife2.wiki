@@ -21,7 +21,7 @@ further processing and manipulation.
 > don't rearrange themselves. Similarly, in RIFE2, you write the Java language
 > statements to perform these template manipulations.
 > 
-> You can find a number of template examples in the RIFE2 [GitHub repository](https://github.com/gbevin/rife2/tree/main/app/src/main).
+> You can find a number of template examples in the RIFE2 [GitHub repository](https://github.com/rife2/rife2/tree/main/app/src/main).
 
 
 ## Value and block tags
@@ -283,7 +283,7 @@ runtime classpath. When you use the RIFE2 Gradle plugin, this is automatically
 set up for you.
 
 > **NOTE:** Template reloading, pre-compilation and packaging is already set up
-> in the RIFE2 [GitHub template repository](https://github.com/gbevin/rife2-hello).
+> in the RIFE2 [GitHub template repository](https://github.com/rife2/rife2-hello).
 
 ---
 

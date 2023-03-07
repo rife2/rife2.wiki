@@ -114,7 +114,7 @@ Since the UberJar is likely intended for production deployment, you can further
 configure the Jetty server in this class also, for instance by specifying a
 hostname, port number, configuring the thread pool or even set up SSL.
 
-> **NOTE:** The RIFE2 [GitHub template repository](https://github.com/gbevin/rife2-hello)
+> **NOTE:** The RIFE2 [GitHub template repository](https://github.com/rife2/rife2-hello)
 > already has everything set up to use static resources in your project.
 
 ---

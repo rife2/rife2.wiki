@@ -132,7 +132,7 @@ public class HelloAuthentication extends Site {
 That's it, you now have a functional authenticated site section with a fully
 customizable login and logout experience.
 
-You can find the [full example](https://github.com/gbevin/rife2/blob/main/app/src/main/java/rife/HelloAuthentication.java)
+You can find the [full example](https://github.com/rife2/rife2/blob/main/app/src/main/java/rife/HelloAuthentication.java)
 in the RIFE2 repository.
 
 ---

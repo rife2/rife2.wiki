@@ -99,7 +99,7 @@ The last command changed the active user to being `jetty`.
 Let's check out the RIFE2 sources and start the built-in examples:
 
 ```shell
-git clone https://github.com/gbevin/rife2.git
+git clone https://github.com/rife2/rife2.git
 cd rife2
 ./gradlew run
 ```
