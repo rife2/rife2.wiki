@@ -54,27 +54,21 @@ rife2 {
 }
 
 version = 1.0
-
 base {
     archivesName.set("hello")
 }
 
-repositories {
-    mavenCentral()
-}
+// ...
 
 dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter:5.9.1")
-    // I remove the com.google.guava:guava dependency that Gradle added
+    // I removed the com.google.guava:guava dependency that Gradle added
 }
 
 application {
     mainClass.set("hello.App")
 }
-
-tasks.named<Test>("test") {
-    useJUnitPlatform()
-}
+// ...
 ```
 
 > **NOTE:** the RIFE2 Gradle plugin relies on the `application` plugin and the
