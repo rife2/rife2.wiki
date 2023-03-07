@@ -40,7 +40,8 @@ gradle init
 #   default package name
 ```
 
-Edit `app/build.gradle.kts`, name your app's archive add the RIFE2 dependency:
+Edit `app/build.gradle.kts`, name your app's archive, version it and setup the
+RIFE2 Gradle plugin:
 
 ```kotlin
 plugins {
@@ -57,15 +58,28 @@ version = 1.0
 base {
     archivesName.set("hello")
 }
-// ...
+
+repositories {
+    mavenCentral()
+}
+
 dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter:5.9.1")
-    // ...
     // I remove the com.google.guava:guava dependency that Gradle added
-    // ...
 }
-// ...
+
+application {
+    mainClass.set("hello.App")
+}
+
+tasks.named<Test>("test") {
+    useJUnitPlatform()
+}
 ```
+
+> **NOTE:** the RIFE2 Gradle plugin relies on the `application` plugin and the
+> availability of a `mainClass` property. Make sure to set this in case you're
+> integrating RIFE2 into an existing application
 
 ## Create a RIFE2 Hello World web application
 
