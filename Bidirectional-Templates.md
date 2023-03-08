@@ -27,8 +27,8 @@ further processing and manipulation.
 ## Value and block tags
 
 RIFE2's templates contain two main concepts:
-* *values* - that can be filled in with content and data
-* *blocks* - that will be stripped away and that provide content building blocks
+* *values* - that can be filled in with content and data (`v`-tags)
+* *blocks* - that will be stripped away and that provide content building blocks (`b`-tags)
 
 Your Java code will compose the final layout by assigning and appending blocks,
 and by putting data into values.
@@ -54,7 +54,7 @@ With `HelloTemplate.html` being:
 <!DOCTYPE html>
 <html lang="en">
 <body>
-<a href="{{v route:hello/}}">Hello</a>
+<a href="{{v route:hello/}}"><!--v message-->Hello<!--/v--></a>
 </body>
 </html>
 ```
@@ -67,7 +67,20 @@ pre-compiled, making them incredibly fast.
 
 ## Template manipulation
 
-Let's change the example some more and create a single route that can respond to
+You'll notice that there's one other value tag: `message`. This will by default
+contain `Hello` (see the default value content section below).
+If you want to change its content, this can be done through template
+manipulation from Java.
+
+For instance, this will display `Bonjour` instead:
+
+```java
+var t = c.template("HelloTemplate");
+t.setValueEncoded("message", "Bonjour");
+c.print(t);
+```
+
+Now, let's change the example some more and create a single route that can respond to
 both `get` and `post` requests.
 
 * the `get` request will display a form with a single button to click.
