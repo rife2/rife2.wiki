@@ -126,6 +126,7 @@ Common template manipulation methods include:
 
 ```java
 t.setValue(String id, Object value);           // sets contents to a value
+t.setValueEncoded(String id, Object value);    // sets the encoded contents to a value
 t.setBean(Object bean);                        // sets bean properties for matching values
 t.setBean(Object bean, String prefix);         // sets bean properties for prefixed values
 t.appendValue(String id, Object value);        // appends content to a value
