@@ -46,7 +46,7 @@ RIFE2 Gradle plugin:
 ```kotlin
 plugins {
     application
-    id("com.uwyn.rife2") version "1.0.7"
+    id("com.uwyn.rife2") version "1.0.8"
 }
 
 rife2 {

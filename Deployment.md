@@ -102,7 +102,7 @@ for creating an UberJar built .
 Simply use the following Gradle command:
 
 ```bash
-gradle uberJar
+gradle uberjar
 ```
 
 You'll find the UberJar at `app/build/libs/hello-uber-1.0.jar` and do run it,
