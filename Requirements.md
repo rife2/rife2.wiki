@@ -8,6 +8,7 @@ No other dependencies are necessary except for specific situations:
 * TIFF image support in the content management framework requires ImageJ v1.15.x
 * Database connectivity requires an appropriate JDBC driver:
   * PostgreSQL : org.postgresql:postgresql:42.x
+  * MariaDB : org.mariadb.jdbc:mariadb-java-client:3.1.x
   * MySQL : mysql:mysql-connector-java:8.x
   * Oracle : com.oracle.database.jdbc:ojdbc11:21.8.x
   * HSQLDB : org.hsqldb:hsqldb:2.7.x

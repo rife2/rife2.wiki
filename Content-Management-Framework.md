@@ -21,7 +21,7 @@ If the `repository:` prefix is omitted, the content will be stored in the
 'absolute'; this is completely analogous to unix file system paths.
 
 Content is stored through an instance of `ContentManager` and RIFE2 includes
-implementations for the storage in PostgreSQL, MySQL, Oracle, Derby, HSQLDB and
+implementations for the storage in PostgreSQL, MariaDB, MySQL, Oracle, Derby, HSQLDB and
 H2 databases.
 
 Below are a few terms and their definitions in the context of the CMF:

@@ -84,6 +84,13 @@ dependency and datasource details:
   `("org.postgresql.Driver", "jdbc:postgresql://localhost:5432/db", "user", "pw", 5)`
 
 
+* **MariaDB** ([Website](https://mariadb.org))  
+  Dependency:  
+  `runtimeOnly("org.mariadb.jdbc:mariadb-java-client:3.1.2")`  
+  Datasource:  
+  `(org.mariadb.jdbc.Driver", "jdbc:mariadb://localhost:3306/db", "user", "pw"", 5)`
+
+
 * **MySQL** ([Website](https://www.mysql.com))  
   Dependency:  
   `runtimeOnly("mysql:mysql-connector-java:8.0.32")`  
