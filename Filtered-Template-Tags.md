@@ -207,4 +207,4 @@ This block is displayed when a user is authenticated with login `[role]`
 
 ---
 
-*Next learn more about [Template Types](Template-Types)*
+*Next learn about [Value Renderers](Value-Renderers)*

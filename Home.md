@@ -42,6 +42,7 @@ documentation with many more details.**
 * Template Engine
   * [Bidirectional Templates](Bidirectional-Templates)
   * [Filtered Template Tags](Filtered-Template-Tags)
+  * [Value Renderers](Value-Renderers)
   * [Template Types](Template-Types)
   * [Standalone Templates](Standalone-Templates)
 * Database Engine
