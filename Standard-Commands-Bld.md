@@ -7,7 +7,7 @@ instead of the global one:
 ```
 
 You'll see a similar output as you saw in the
-[installation section](Installation-Bld.md), but this time only the commands
+[installation section](Installation-Bld), but this time only the commands
 that your project supports are listed:
 
 ```

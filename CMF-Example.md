@@ -119,7 +119,7 @@ This section of the template will be used both by the `AddNews` element about
 and by the list news route that's defined in the site below. If you need a
 refresher of the relevant RIFE2 features, you can take a look at the
 [templates](Bidirectional-Templates), [form generation](Form-Generation),
-[validation](Validation) and [filtered template tags](Filtered-Template-Tags.md)
+[validation](Validation) and [filtered template tags](Filtered-Template-Tags)
 sections.
 
 ```html

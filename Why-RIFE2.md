@@ -13,7 +13,7 @@ RIFE2 has features that after 20 years still can't be found elsewhere:
 [web continuations](Continuations), [bidirectional template engine](Bidirectional-Templates),
 [bean-centric metadata system](Constraints), [full-stack](Home) without
 dependencies, metadata-driven [SQL query builders](Query-Builders), 
-[content management framework](Content-Management-Framework.md),
+[content management framework](Content-Management-Framework),
 [full localization support](Filtered-Template-Tags), [resource abstraction](Resource-Abstraction),
 persisted cron-like [scheduler](Scheduler).
 
@@ -30,7 +30,7 @@ structure of the resulting templates without having to parse HTML, the
 the full-stack and seamlessly integrates into your web application,
 [URLs are generated](Site) from the configuration you created without the risk
 of becoming stale, the logic-less templates are really purely content driven and
-can generate [any text-based format](Template-Types.md) (JSON, XML, HTML, SVG,
+can generate [any text-based format](Template-Types) (JSON, XML, HTML, SVG,
 SQL), ... and much more.
 
 *RIFE2 is the red pill*, ready to show you how deep the rabbit hole can go, if

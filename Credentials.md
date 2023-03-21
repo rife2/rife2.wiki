@@ -11,7 +11,7 @@ authentication features fit many custom scenarios.
 Everything starts from the `Credentials` interface, which is essentially a
 marker interface that merely extends the `Validated` interface, meaning that
 credentials should be able to validate their own data elements using RIFE2's
-[validation](Validation.md) features. A `CredentialsManager` is then able to
+[validation](Validation) features. A `CredentialsManager` is then able to
 verify a particular type of credentials. It's expected that a concrete
 credentials manager only works with a particular credentials class.
 

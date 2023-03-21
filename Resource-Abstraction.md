@@ -122,4 +122,4 @@ affecting anything else, if that is more appropriate for your use-case.
 
 ---
 
-*Next learn more about [What is bld?](What-Is-Bld.md)*
+*Next learn more about [What is bld?](What-Is-Bld)*
