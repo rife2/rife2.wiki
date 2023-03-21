@@ -174,8 +174,6 @@ public class TestHelp implements CommandHelp {
 }
 ```
 
-**WIP**
-
 ---
 
-*Next learn more about [RIFE2 Requirements](Requirements)*
+*Next learn more about [Configuring Bld Files](Configuring-Bld-Files)*

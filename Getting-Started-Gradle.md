@@ -27,7 +27,7 @@ plugins {
 }
 
 rife2 {
-    version.set("1.5.3")
+    version.set("1.5.4")
 }
 
 version = 1.0
