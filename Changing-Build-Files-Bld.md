@@ -34,7 +34,7 @@ public class MyappBuild extends WebProject {
 }
 ```
 
-You can your new command out:
+You can your new command:
 
 ```shell
 ./bld newcommand
