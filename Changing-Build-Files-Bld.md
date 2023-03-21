@@ -82,7 +82,7 @@ public class MyappBuild extends WebProject {
 }
 ```
 
-Alternatively, you can also implement a class that implements
+Alternatively, you can also create a class that implements
 `CommandDefinition` if you want to further modularize your code:
 
 ```java
