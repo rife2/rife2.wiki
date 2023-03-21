@@ -26,7 +26,7 @@ to do is to pass it into a `MockConversation`.
 
 Let's test our first Hello World [example](Getting-Started) with JUnit 5.
 
-Edit `app/src/test/java/hello/AppTest.java` and replace it with:
+Edit `src/test/java/hello/AppTest.java` and replace it with:
 
 ```java
 package hello;
@@ -38,7 +38,7 @@ import rife.test.MockConversation;
 
 class HelloTest {
     @Test void verifyHelloWorld() {
-        var m = new MockConversation(new App());
+        var m = new MockConversation(new AppSite());
         assertEquals("Hello Wold", m.doRequest("/hello").getText());
     }
 }
@@ -92,7 +92,7 @@ As an example, let's test our earlier [type-safe links](Site) site:
 ```java
 class HelloTest {
     @Test void verifyHelloLink() {
-        var m = new MockConversation(new App());
+        var m = new MockConversation(new AppSite());
         assertEquals("Hello World", m.doRequest("/link")
             .getParsedHtml().getLinkWithText("Hello")
             .follow().getText());
@@ -112,7 +112,7 @@ Let's test the behavior of the first template example from the
 ```java
 class HelloTest {
     @Test void verifyHelloLink() {
-        var m = new MockConversation(new App());
+        var m = new MockConversation(new AppSite());
         var t = m.doRequest("/link").getTemplate();
         var link = t.getValue("route:hello");
         assertEquals("Hello World", m.doRequest(link).getText());

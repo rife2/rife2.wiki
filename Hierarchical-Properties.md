@@ -21,6 +21,10 @@ Filter setupProperties()
  Filter Init Parameters
            ↓
  Java System Properties
+           ↓
+[Custom Properties File] 
+           ↓
+  System Env Variables
 ```
 
 Inside your element, you can then for instance look up a configuration
@@ -35,14 +39,25 @@ public void process(Context c) {
 ```
 
 First this will be looked up through your `Site` and `Router` hierarchy, then
-the `web.xml` with `init-param` tags for the RIFE2 filter, finally the system
-properties.
+the `web.xml` with `init-param` tags for the RIFE2 filter, the system
+properties, an optional custom properties file, and finally your system
+environment variables.
 
 You can quickly test things out during development by for instance setting a
 system property, but then in production set up the `init-param` with the
 appropriate value. As far is your element implementation is concerned, nothing
 changes, and it will get the value from the property collection that is the
 closest in the hierarchy.
+
+## Custom properties file
+
+It's common practice to store sensitive data like passwords, private keys, API
+keys, ... in a file that can only be accessed by a specific user. When you
+provide the `RIFE2_PROPERTIES_FILE` environment variable, RIFE2 will read that
+file as a standard Java properties file and insert it into the hierarchy.
+
+This provides a convenient way to isolate certain properties into a dedicated
+file and to still be able to use the `HierarchicalProperties` mechanism.
 
 ## Property access outside elements
 
@@ -53,7 +68,7 @@ and production mode.
 In your site setup, you can for instance check for it:
 
 ```java
-public class App extends Site {
+public class AppSite extends Site {
     public void setup() {
         if (properties().contains("tests-badge.production.deployment")) {
             properties().put("activateLogging", true);
@@ -66,7 +81,7 @@ public class App extends Site {
     }
 
     public static void main(String[] args) {
-        new Server().start(new App());
+        new Server().start(new AppSite());
     }
 }
 ```
@@ -100,6 +115,10 @@ Filter setupProperties()
  Server().properties()
            ↓
  Java System Properties
+           ↓
+[Custom Properties File] 
+           ↓
+  System Env Variables
 ```
 
 ### Out-of-container tests
@@ -116,6 +135,10 @@ When running out-of-container tests, this is the hierarchy:
 MockConversation().properties()
                ↓
      Java System Properties
+               ↓
+    [Custom Properties File] 
+               ↓
+      System Env Variables
 ```
 
 ## Property field injection

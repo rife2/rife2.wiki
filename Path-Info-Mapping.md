@@ -10,7 +10,7 @@ For example, we can change the Hello World example to take the user's first and
 last name as parameters in the URL.
 
 ```java
-public class App extends Site {
+public class AppSite extends Site {
     public void setup() {
         get("/hello",
             PathInfoHandling.MAP(m -> m.p("first").s().p("last")),
@@ -69,7 +69,7 @@ public class HelloPerson implements Element {
 It can then be mapped in the following way:
 
 ```java
-public class App extends Site {
+public class AppSite extends Site {
     public void setup() {
         get("/hello", PathInfoHandling.MAP(
             m -> m.p("first"),

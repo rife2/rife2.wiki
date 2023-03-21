@@ -9,7 +9,7 @@ handling that is already implemented.
 
 ## Leverage the servlet container
 
-In the previous section about [deployment](Deployment), you set up a war
+In the previous section about [deployment](Deployment-Gradle), you set up a war
 subproject that points to `../app/src/main/webapp` as the webapp directory.
 All you need to do, it to create this directory in your project at
 `app/src/main/webapp` from the root onwards (the previous one was a relative
@@ -27,12 +27,12 @@ For instance:
 │       │   └── webapp/
 │       │       ├── css/
 │       │       │   └── main.css
+│       │       ├── favicon.ico
 │       │       ├── images/
 │       │       │   ├── logo.png
 │       │       │   └── photo.jpg
 │       │       ├── js/
 │       │       │   └── main.js
-│       │       ├── favicon.ico
 │       │       └── robots.txt
 │       └── test/
 │           ├── java/
@@ -46,13 +46,13 @@ All that's now left to do, is to tell the RIFE2 embedded web server to use that
 same directory when you run your application that way:
 
 ```java
-public class App extends Site {
+public class AppSite extends Site {
     // ...
     
     public static void main(String[] args) {
         new Server()
             .staticResourceBase("src/main/webapp")
-            .start(new App());
+            .start(new AppSite());
     }
 }
 ```
@@ -77,14 +77,14 @@ all the static resources also. The RIFE2 Gradle plugin already does this as long
 as you put them in the standard `webapp` directory.
 
 In order to have the server look those resource up from the UberJar, I recommend
-that you create a dedicated main class, called `AppUber`. You can tell the
+that you create a dedicated main class, called `AppSiteUber`. You can tell the
 RIFE2 Gradle plugin about it by editing `app/build.gradle.kts` as such:
 
 ```kotlin
 // ...
 rife2 {
-    version.set("1.5.1")
-    uberMainClass.set("hello.AppUber")
+    version.set("1.5.2")
+    uberMainClass.set("hello.AppSiteUber")
 }
 ```
 
@@ -93,7 +93,7 @@ development mode with Gradle and also have the embedded Jetty container find the
 static resources when they're included in a jar, you'll just have to tell RIFE2
 that the static resource base is different.
 
-The `app/src/main/java/hello/AppUber.java` file extends your existing site and
+The `app/src/main/java/hello/AppSiteUber.java` file extends your existing site and
 merely provides a main method that is configured for UberJar deployment:
 
 ```java
@@ -101,7 +101,7 @@ package hello;
 
 import rife.engine.Server;
 
-public class AppUber extends App {
+public class AppSiteUber extends AppSite {
     public static void main(String[] args) {
         new Server()
             .staticUberJarResourceBase("webapp")
@@ -116,6 +116,13 @@ hostname, port number, configuring the thread pool or even set up SSL.
 
 > **NOTE:** The RIFE2 [GitHub template repository](https://github.com/rife2/rife2-hello)
 > already has everything set up to use static resources in your project.
+
+## Source file locations in the next sections
+
+In order to generate a war archive in the recommended Gradle way, your project
+has been set up with two subprojects: `app` and `war`. All your code will
+however reside inside the `app` directory. Therefore, from now on, the location
+of the sources files will be relative to that subproject.
 
 ---
 

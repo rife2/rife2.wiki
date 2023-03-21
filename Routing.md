@@ -90,10 +90,10 @@ a `HelloWorld` element class.
 Create an `elements` package for organization:
 
 ```shell
-mkdir app/src/main/java/hello/elements
+mkdir src/main/java/hello/elements
 ```
 
-Then create the `app/src/main/java/hello/elements/HelloWorld.java` class:
+Then create the `src/main/java/hello/elements/HelloWorld.java` class:
 
 ```java
 package hello.elements;
@@ -115,7 +115,7 @@ package hello;
 import rife.engine.*;
 import hello.elements.*;
 
-public class App extends Site {
+public class AppSite extends Site {
     public void setup() {
         get("/hello", HelloWorld.class);
     }

@@ -9,10 +9,10 @@ as its parameter.
 
 ## Hello World deployment descriptor
 
-In order to deploy the [Hello World application](Getting-Started), all you need
+In order to deploy the [Hello World application](Getting-Started-Gradle), all you need
 to do is use the following `web.xml` deployment descriptor.
 
-The `rifeSiteClass` init parameter has been set to the `hello.App` class name,
+The `rifeSiteClass` init parameter has been set to the `hello.AppSite` class name,
 which will be instantiated by the `RifeFilter` as your web application is
 deployed.
 
@@ -26,7 +26,7 @@ deployed.
         <filter-class>rife.servlet.RifeFilter</filter-class>
         <init-param>
             <param-name>rifeSiteClass</param-name>
-            <param-value>hello.App</param-value>
+            <param-value>hello.AppSite</param-value>
         </init-param>
     </filter>
 
@@ -105,7 +105,7 @@ Simply use the following Gradle command:
 gradle uberjar
 ```
 
-You'll find the UberJar at `app/build/libs/hello-uber-1.0.jar` and do run it,
+You'll find the UberJar at `app/build/libs/hello-uber-1.0.jar` and to run it,
 type the following:
 
 ```bash
@@ -117,4 +117,4 @@ java -jar app/build/libs/hello-uber-1.0.jar
 
 ---
 
-*Next learn more about [Static Resources](Static-Resources)*
+*Next learn more about [Static Resources](Static-Resources-Gradle)*

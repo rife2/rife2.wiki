@@ -1,0 +1,60 @@
+<p align="center"><img src="https://github.com/rife2/rife2/raw/main/bld_logo.png" height="60"></p>
+
+RIFE2's `bld` is a new build system that allows you to write your build logic
+in pure Java.
+
+`bld` is designed with the following principles in mind:
+
+* nothing happens without you telling it to happen
+* no implicit task dependencies that could turn into auto-magical behavior
+* locally managing libraries yourself is totally fine 
+* build logic is written in Java, with all the advantages of Java
+* `bld` is part of RIFE2, if you have the RIFE2 jar, you have the build system
+
+## Designed for modern Java
+
+`bld` relies on Java 17 and leverages many of the features that this modern
+version of Java provides. Thanks to the modern language constructs, your Java
+build logic ends up looking very concise, is easily readable and understood
+by any IDE. You automatically get support for auto-completion and javadoc
+documentation, and you can split your build logic into multiple files and
+classes when you outgrow a single file.
+
+Here is a complete `bld` file for a RIFE2 web application, nothing else is
+needed to be able to run it, test it and distribute it:
+
+```java
+public class MyappBuild extends WebProject {
+    public MyappBuild() {
+        pkg = "com.example";
+        name = "Myapp";
+        mainClass = "com.example.MyappSite";
+        uberJarMainClass = "com.example.MyappSiteUber";
+        version = version(0,1,0);
+
+        precompiledTemplateTypes = List.of(HTML);
+
+        repositories = List.of(MAVEN_CENTRAL, SONATYPE_SNAPSHOTS);
+        scope(compile)
+            .include(dependency("com.uwyn.rife2", "rife2", version(1,5,2)));
+        scope(test)
+            .include(dependency("org.jsoup", "jsoup", version(1,15,4)))
+            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,9,2)))
+            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,9,2)));
+        scope(standalone)
+            .include(dependency("org.eclipse.jetty", "jetty-server", version(11,0,14)))
+            .include(dependency("org.eclipse.jetty", "jetty-servlet", version(11,0,14)))
+            .include(dependency("org.slf4j", "slf4j-simple", version(2,0,5)));
+    }
+
+    public static void main(String[] args) {
+        new MyappBuild().start(args);
+    }
+}
+```
+
+Let's take a look at how to install `bld`.
+
+---
+
+*Next learn more about [Installation](Installation-Bld)*

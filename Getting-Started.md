@@ -13,99 +13,37 @@ leaving only type-safe expressive code.
 # Getting Started
 
 > **NOTE:** I recommend going through this manual in order, building out your
-> project step-by-step to understand all the details. You can however also use
-> the RIFE2 [GitHub template repository](https://github.com/rife2/rife2-hello)
-> to bootstrap your project and start coding immediately.
+> project step-by-step to understand all the details.
 
 ## Create a new project
 
-I prefer the [Gradle](https://gradle.org) build tool, so that what I will focus on.
+You have several options to start a new project:
 
-It should be easy to adapt these instructions to other build tools like Maven or Ivy.
+### RIFE2's bld tool
 
-Create a new directory and initialize a Gradle project.
+Get the complete RIFE2 experience by using `bld`.  
+Bld is an integrated pure-Java build system that's easy to understand.  
+Bld works with auto-completion in your IDE and gives you full control over your
+build process without having to learn an enterprise-level tool or a new
+programming language. 
 
-```shell
-mkdir hello
-cd hello
-gradle init
-# choose the following options:
-#   2. application
-#   3. java
-#   1. no - only one
-#   2. Kotlin DSL
-#   no new APIs
-#   4. JUnit Jupiter
-#   default project name
-#   default package name
-```
+[Get started with Bld](Getting-Started-Bld)
 
-Edit `app/build.gradle.kts`, name your app's archive, version it and setup the
-RIFE2 Gradle plugin:
+### Gradle build tool
 
-```kotlin
-plugins {
-    application
-    id("com.uwyn.rife2") version "1.0.8"
-}
+If you use the Gradle build tool, RIFE2 provides a fully featured Gradle plugin
+that will make your life easy.
+Gradle is a favorite amongst RIFE2 developers and users, and was used primarily
+before `bld` was created.
 
-rife2 {
-    version.set("1.5.1")
-}
+[Get started with Gradle](Getting-Started-Gradle)
 
-version = 1.0
-base {
-    archivesName.set("hello")
-}
+### Maven build tool
 
-// ...
-
-dependencies {
-    testImplementation("org.junit.jupiter:junit-jupiter:5.9.1")
-    // I removed the com.google.guava:guava dependency that Gradle added
-}
-
-application {
-    mainClass.set("hello.App")
-}
-// ...
-```
-
-> **NOTE:** the RIFE2 Gradle plugin relies on the `application` plugin and the
-> availability of a `mainClass` property. Make sure to set this in case you're
-> integrating RIFE2 into an existing application
-
-## Create a RIFE2 Hello World web application
-
-Change the file `app/src/main/java/hello/App.java` into:
-
-```java
-package hello;
-
-import rife.engine.*;
-
-public class App extends Site {
-    public void setup() {
-        get("/hello", c -> c.print("Hello World"));
-    }
-
-    public static void main(String[] args) {
-        new Server().start(new App());
-    }
-}
-```
-
-## Run it standalone
-
-Compile the project and start the server:
-
-```shell
-gradle run
-```
-
-## Visit your web application
-
-Open [http://localhost:8080/hello](http://localhost:8080/hello) in your browser.
+If you use Maven, you should be able to follow along the Gradle instructions
+above.  
+You can also find examples in the RIFE2 [Maven Hello](https://github.com/rife2/rife2-maven-hello)
+project that should be helpful.
 
 ---
-*Next learn about [Deployment](Deployment)*
+*Next [get started with bld](Getting-Started-Bld)*

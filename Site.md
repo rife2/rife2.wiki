@@ -8,13 +8,13 @@ into that later.
 Let's take another look at the Hello World `Site` you created:
 
 ```java
-public class App extends Site {
+public class AppSite extends Site {
     public void setup() {
         get("/hello", c -> c.print("Hello World"));
     }
 
     public static void main(String[] args) {
-        new Server().start(new App());
+        new Server().start(new AppSite());
     }
 }
 ```
@@ -28,7 +28,7 @@ as fields.
 For instance:
 
 ```java
-public class App extends Site {
+public class AppSite extends Site {
     Route hello = get("/hello", c -> c.print("Hello World"));
     // public static void main ...
 }
@@ -42,7 +42,7 @@ towards the previous `hello` route. In reality, we should be using templates
 here, but for now let's just use string concatenation.
 
 ```java
-public class App extends Site {
+public class AppSite extends Site {
     Route hello = get("/hello", c -> c.print("Hello World"));
     Route link = get("/link", c-> c.print("<a href='" + c.urlFor(hello) + "'>Hello</a>"));
     // public static void main ...
@@ -57,7 +57,7 @@ notice that the link points to `http://localhost:8080/hello`.
 
 Now, try to change the path section of the `hello` route, to `"/bonjour"`:
 ```java
-public class App extends Site {
+public class AppSite extends Site {
     Route hello = get("/bonjour", c -> c.print("Hello World"));
     Route link = get("/link", c-> c.print("<a href='" + c.urlFor(hello) + "'>Hello</a>"));
     // public static void main ...
@@ -86,7 +86,7 @@ so everything here applies there as well.
 For instance, this site adds a group to the Hello World example:
 
 ```java
-public class App extends Site {
+public class AppSite extends Site {
     Route hello = get("/hello", c -> c.print("Hello World"));
     Router group = group("/group", new Router() {
         public void setup() {
@@ -148,7 +148,7 @@ element execution (HTTP status 500).
 Let's see what this could look like:
 
 ```java
-public class App extends Site {
+public class AppSite extends Site {
     public void setup() {
         get("/error", c -> {
             throw new Exception("the error");

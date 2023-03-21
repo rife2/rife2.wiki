@@ -20,8 +20,16 @@ documentation with many more details.**
 
 * Web Engine
   * [Getting Started](Getting-Started)
-  * [Deployment](Deployment)
-  * [Static Resources](Static-Resources)
+    * RIFE2's `bld` build tool
+      * [Get started](Getting-Started-Bld)
+      * [Deployment](Deployment-Bld)
+      * [Static Resources](Static-Resources-Bld)
+    * Gradle build tool
+      * [Get started](Getting-Started-Gradle)
+      * [Deployment](Deployment-Gradle)
+      * [Static Resources](Static-Resources-Gradle)
+    * Maven build tool
+      * [Get started](Getting-Started-Maven)
   * [Routing](Routing)
   * [Elements](Elements)
   * [Field Annotations](Field-Annotations)
@@ -61,6 +69,12 @@ documentation with many more details.**
   * [Work Coordination](Work-Coordination)
 * [Scheduler](Scheduler)
 * [Resource Abstraction](Resource-Abstraction)
+* Build tool `bld`
+  * [What is bld?](What-Is-Bld)
+  * [Installation](Installation-Bld)
+  * [Project Creation](Project-Creation-Bld)
+  * [Standard Commands](Standard-Commands-Bld)
+  * [Changing Build Files](Changing-Build-Files-Bld)
 * Miscellaneous
   * [Requirements](Requirements)
   * [Hosting](Hosting)

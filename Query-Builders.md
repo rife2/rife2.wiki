@@ -34,7 +34,7 @@ new DbQueryManager(datasource).executeUpdate(createQuery);
 Let's now update our [name database example](Datasources) to have an element
 that allow you to create the database structure from a browser.
 
-Edit `app/src/main/java/hello/App.java` and add in the new pieces:
+Edit `src/main/java/hello/AppSite.java` and add in the new pieces:
 
 ```java
 package hello;
@@ -43,7 +43,7 @@ import rife.database.*;
 import rife.database.queries.*;
 import rife.engine.*;
 
-public class App extends Site {
+public class AppSite extends Site {
     Datasource datasource = new Datasource(
         "org.h2.Driver", "jdbc:h2:./embedded_dbs/h2/hello", "sa", "", 5);
     DbQueryManager manager = new DbQueryManager(datasource);
@@ -56,7 +56,7 @@ public class App extends Site {
     });
 
     public static void main(String[] args) {
-        new Server().start(new App());
+        new Server().start(new AppSite());
     }
 }
 ```

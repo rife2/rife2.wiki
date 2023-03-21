@@ -41,7 +41,7 @@ automatically be replaced with the URL of the route that is available with that
 field name in your active `Site`.
 
 ```java
-public class App extends Site {
+public class AppSite extends Site {
     Route hello = get("/hello", c -> c.print("Hello World"));
     Route link = get("/link", c-> c.print(c.template("HelloTemplate")));
     // public static void main ...
@@ -87,7 +87,7 @@ both `get` and `post` requests.
 * the `post` request will receive the form's submission and display `Hello World`.
 
 ```java
-public class App extends Site {
+public class AppSite extends Site {
     Route hello = route("/hello", c -> {
         var t = c.template("HelloForm");
         switch (c.method()) {

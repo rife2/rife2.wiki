@@ -38,7 +38,7 @@ dependencies {
 }
 ```
 
-Now edit `app/src/main/java/hello/App.java` and create a RIFE2 `Datasource` to
+Now edit `src/main/java/hello/AppSite.java` and create a RIFE2 `Datasource` to
 access the H2 database which will be started in an embedded fashion:
 
 ```java
@@ -47,12 +47,12 @@ package hello;
 import rife.database.*;
 import rife.engine.*;
 
-public class App extends Site {
+public class AppSite extends Site {
     Datasource datasource = new Datasource(
         "org.h2.Driver", "jdbc:h2:./embedded_dbs/h2/hello", "sa", "", 5);
 
     public static void main(String[] args) {
-        new Server().start(new App());
+        new Server().start(new AppSite());
     }
 }
 ```
