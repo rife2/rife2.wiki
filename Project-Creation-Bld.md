@@ -27,6 +27,10 @@ instance:
 The project was successfully created at '/Users/youruser/myapp'.
 ```
 
+> **TIP:** `bld` automatically creates an IDEA project structure. Simply open
+> the newly created directory as a project in IntelliJ IDEA and you can build,
+> run and test your code.
+
 ## Project structure
 
 Let's take a look at the project structure:

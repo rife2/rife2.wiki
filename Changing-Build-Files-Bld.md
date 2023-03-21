@@ -1,9 +1,9 @@
 RIFE2's `bld` files are pure Java sources, you can edit them with any Java IDE
-and the RIFE2 jar and javadocs will provide all the assistance you may require.
+and the RIFE2's jar and javadocs will provide all the assistance you may require.
 
 ## Commands
 
-Your project's build files declares which commands are available to the build
+Your project's build file declares which commands are available to the build
 system. The standard `Project` and `WebProject` already declare the commands
 you've seen in the [previous overview](Standard-Commands-Bld).
 
@@ -32,6 +32,37 @@ public class MyappBuild extends WebProject {
 
     // public static void main ...
 }
+```
+
+You can your new command out:
+
+```shell
+./bld newcommand
+This is my new command
+```
+
+Or the modified test one:
+
+```shell
+./bld test
+Do something before testing
+╷
+└─ JUnit Jupiter ✔
+
+Test run finished after 23 ms
+[         1 containers found      ]
+[         0 containers skipped    ]
+[         1 containers started    ]
+[         0 containers aborted    ]
+[         1 containers successful ]
+[         0 containers failed     ]
+[         0 tests found           ]
+[         0 tests skipped         ]
+[         0 tests started         ]
+[         0 tests aborted         ]
+[         0 tests successful      ]
+[         0 tests failed          ]
+
 ```
 
 ## Operations
