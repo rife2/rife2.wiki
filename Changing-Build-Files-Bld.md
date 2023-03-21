@@ -65,6 +65,42 @@ Test run finished after 23 ms
 
 ```
 
+## Command lambdas and classes
+
+Another way to register new commands is to provide the logic for them in your
+constructor, for example:
+
+```java
+public class MyappBuild extends WebProject {
+    public MyappBuild() {
+        // ...
+        buildCommands().put("newcommand", () -> {
+            System.out.println("This is my new command");
+        });
+    }
+    // ...
+}
+```
+
+Alternatively, you can also implement a class that implements
+`CommandDefinition` if you want to further modularize your code:
+
+```java
+public class MyappBuild extends WebProject {
+    public static class NewCommand implements CommandDefinition {
+        public void execute()  {
+            System.out.println("This is my new command");
+        }
+    }
+    
+    public MyappBuild() {
+        // ...
+        buildCommands().put("newcommand", new NewCommand());
+    }
+    // ...
+}
+```
+
 ## Operations
 
 As you can see above, commands are just regular Java methods and can really do
