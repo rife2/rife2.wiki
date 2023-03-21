@@ -57,7 +57,7 @@ The following commands are supported.
   version       Outputs the version of the build system
 ```
 
-You're probably eager to get start, let's create a first project.
+You're probably eager to get started, let's create a first project.
 
 ---
 
