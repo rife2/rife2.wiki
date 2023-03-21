@@ -1,4 +1,4 @@
-With the [newly created project](Project-Creation-Bld) as your current
+With the [newly created project](Bld-Project-Creation) as your current
 directory, you can get its list of commands by using the project's `bld`
 instead of the global one:
 
@@ -7,7 +7,7 @@ instead of the global one:
 ```
 
 You'll see a similar output as you saw in the
-[installation section](Installation-Bld), but this time only the commands
+[installation section](Bld-Installation), but this time only the commands
 that your project supports are listed:
 
 ```
@@ -140,7 +140,7 @@ the build files and use `bld` to `download` and `purge`.
 ## War
 
 Creates a war archive that can be deployed in a Java servlet container. The
-[structure of your project](Project-Creation-Bld) dictates how the files in
+[structure of your project](Bld-Project-Creation) dictates how the files in
 your war archive are organized. When the command finishes, it lets you know
 where the archive is that was created:
 
@@ -150,4 +150,4 @@ The war archive was created at '/Users/youruser/myapp/build/dist/myapp-0.1.0.war
 
 ---
 
-*Next learn more about [Changing Build Files](Changing-Build-Files-Bld)*
+*Next learn more about [Changing Bld Files](Changing-Bld-Files)*

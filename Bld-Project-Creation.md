@@ -5,7 +5,7 @@ templates.
 
 ## Create a RIFE2 application
 
-Now that [`bld` is installed](Installation-Bld), let's start with a RIFE2
+Now that [`bld` is installed](Bld-Installation), let's start with a RIFE2
 project because a blank project is merely a subset of that.
 
 To create a RIFE2 web application with the package `com.example` and the name
@@ -80,4 +80,4 @@ Next, we'll take a look at the standard commands that are part of a `bld` web pr
 
 ---
 
-*Next learn more about the [Standard Commands](Standard-Commands-Bld)*
+*Next learn more about the [Standard Commands](Standard-Bld-Commands)*

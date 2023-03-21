@@ -71,10 +71,10 @@ documentation with many more details.**
 * [Resource Abstraction](Resource-Abstraction)
 * Build tool `bld`
   * [What is bld?](What-Is-Bld)
-  * [Installation](Installation-Bld)
-  * [Project Creation](Project-Creation-Bld)
-  * [Standard Commands](Standard-Commands-Bld)
-  * [Changing Build Files](Changing-Build-Files-Bld)
+  * [Installation](Bld-Installation)
+  * [Project Creation](Bld-Project-Creation)
+  * [Standard Commands](Standard-Bld-Commands)
+  * [Changing Bld Files](Changing-Bld-Files)
 * Miscellaneous
   * [Requirements](Requirements)
   * [Hosting](Hosting)
