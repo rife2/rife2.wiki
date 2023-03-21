@@ -7,7 +7,7 @@ in pure Java.
 
 * nothing happens without you telling it to happen
 * no implicit task dependencies that could turn into auto-magical behavior
-* locally managing libraries yourself is totally fine 
+* managing libs yourself is fine, having that automated also, or mix and match 
 * build logic is written in Java, with all the advantages of Java
 * `bld` is part of RIFE2, if you have the RIFE2 jar, you have the build system
 
