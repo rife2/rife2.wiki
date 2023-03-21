@@ -3,7 +3,7 @@
 RIFE2's `bld` is a new build system that allows you to write your build logic
 in pure Java.
 
-We created `bld` because we're not really not interested in build tools.
+We created `bld` because we're not really interested in build tools.
 We use them because we have to, but we'd rather just get on with coding
 the real stuff.
 
