@@ -104,7 +104,7 @@ public String render(Template t, String valueId, String differentiator) {
 ```
 
 Additionally, each template value tag has the ability to contain default
-content. Normally you'd use that to display default content when the value
+content. Normally you'd use that to display something when the value
 hasn't been set, but in this can you can also use it to provide richer data
 to the value renderer with the `getDefaultValue` method.
 
@@ -120,7 +120,7 @@ public String render(Template t, String valueId, String differentiator) {
 ```
 
 The `QrCode` renderer takes an interesting approach in that it interprets the
-default value as a standard Java properties to provide additional configuration.
+default value as standard Java properties to provide additional configuration.
 
 ```java
 public String render(Template t, String valueId, String differentiator) {
