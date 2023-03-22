@@ -224,11 +224,11 @@ Downloading finished successfully.
 
 > **NOTE**: this is very different from auto-dependency resolving in other build
 > tools, the resolution and downloading will only happen when you execute the
-> command. It's a convenience method to get all the jars your want where they
+> command. It's a convenience method to get all the jars you want where they
 > should be.
 
 With everything downloaded to the right location, you can now compile and
-run you test with JUnit 5:
+run your test with JUnit 5:
 
 ```shell
 ./bld compile test
