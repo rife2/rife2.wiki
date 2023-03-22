@@ -18,7 +18,7 @@ Then delete stuff to really strip it down to the bare-bones so that we can build
 it up piece-by-piece:
 
 ```shell
-rm -rf myapp/lib/compile/* myapp/lib/test/* myapp/src/test/java/com/example/*
+rm -rf myapp/lib/test/* myapp/src/test/java/com/example/*
 ```
 
 
