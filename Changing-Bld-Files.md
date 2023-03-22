@@ -29,7 +29,6 @@ public class MyappBuild extends WebProject {
         System.out.println("Do something before testing");
         super.test();
     }
-
     // public static void main ...
 }
 ```
@@ -110,7 +109,6 @@ code of the `Project` class:
 
 ```java
     // ...
-
     @BuildCommand(help = RunHelp.class)
     public void run()
     throws Exception {
@@ -122,7 +120,6 @@ code of the `Project` class:
     throws Exception {
         new TestOperation().fromProject(this).execute();
     }
-    
     // ...
 ```
 
@@ -136,7 +133,6 @@ appropriate:
 ```java
 public class MyappBuild extends WebProject {
     // ...
-
     @Override
     public void test()
     throws Exception {
@@ -146,7 +142,6 @@ public class MyappBuild extends WebProject {
             .mainClass("your.test.ToolExecutor")
             .execute();
     }
-
     // public static void main ...
 }
 ```
