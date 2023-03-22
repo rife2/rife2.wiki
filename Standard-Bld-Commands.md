@@ -150,4 +150,4 @@ The war archive was created at '/Users/youruser/myapp/build/dist/myapp-0.1.0.war
 
 ---
 
-*Next learn more about [Changing Bld Files](Changing-Bld-Files)*
+*Next learn more about [Custom Bld Commands](Custom-Bld-Commands)*
