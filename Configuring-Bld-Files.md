@@ -14,8 +14,8 @@ First create a blank `bld` project:
 bld create-blank com.example myapp
 ```
 
-Then delete stuff to really strip it down to the bare-bones and build it up
-piece-by-piece:
+Then delete stuff to really strip it down to the bare-bones so that we can build
+it up piece-by-piece:
 
 ```shell
 rm -rf myapp/lib/compile/* myapp/lib/test/* myapp/src/test/java/com/example/*
@@ -49,6 +49,9 @@ public class MyappBuild extends Project {
 The [project structure](Bld-Project-Creation) that `bld` creates is what
 `Project` is set up to use by default. Just by organizing your files in the
 appropriate locations, they can be compiled, packaged, ran, ...
+
+> **NOTE**: while the default works perfectly fine, you can also relocate any
+> directory if you prefer to do so, we'll get into that later.
 
 For instance, your main class in `src/main/java/com/example/MyappMain.java` could be:
 
@@ -259,6 +262,8 @@ Test run finished after 42 ms
 [         1 tests successful      ]
 [         0 tests failed          ]
 ```
+
+Beautiful!
 
 ** *WIP* **
 
