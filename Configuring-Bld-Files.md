@@ -48,12 +48,14 @@ public class MyappBuild extends Project {
 
 The [project structure](Bld-Project-Creation) that `bld` creates is what
 `Project` is set up to use by default. Just by organizing your files in the
-appropriate locations, they can be compiled, packaged, ran, ...
+appropriate locations, they can be compiled, tested, ran, packaged, ...
 
-> **NOTE**: while the default works perfectly fine, you can also relocate any
-> directory if you prefer to do so, we'll get into that later.
+> **NOTE**: while the default layout works perfectly fine, you can also
+> relocate almost every directory if you prefer to do so, we'll get into that
+> later.
 
-For instance, your main class in `src/main/java/com/example/MyappMain.java` could be:
+Your main class in `src/main/java/com/example/MyappMain.java` already looks like
+this, `bld` generated it to get you started:
 
 ```java
 package com.example;
@@ -69,7 +71,8 @@ public class MyappMain {
 }
 ```
 
-Now you can type:
+Now, make sure the `myapp` project folder is your current directory, and you can
+type:
 
 ```shell
 ./bld compile run
@@ -162,6 +165,8 @@ When you now compile, you'll get a bunch of compilation errors.
 
 ```shell
 ./bld compile
+```
+```
 /Users/gbevin/Desktop/myapp/src/test/java/com/example/MyappTest.java:3: error: package org.junit.jupiter.api does not exist
 import org.junit.jupiter.api.Test;
                             ^
@@ -189,7 +194,9 @@ endeavour because they're split up in small projects that depend on each-other.
 So, let's use `bld` to download them for us:
 
 ```java
-// ...
+package com.example;
+
+import rife.bld.Project;
 import java.util.List;
 import static rife.bld.dependencies.Repository.*;
 import static rife.bld.dependencies.Scope.*;
@@ -210,6 +217,8 @@ Now type:
 
 ```shell
 ./bld download
+```
+```
 Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter/5.9.2/junit-jupiter-5.9.2.jar ... done
 Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-api/5.9.2/junit-jupiter-api-5.9.2.jar ... done
 Downloading: https://repo1.maven.org/maven2/org/junit/jupiter/junit-jupiter-params/5.9.2/junit-jupiter-params-5.9.2.jar ... done
@@ -232,6 +241,8 @@ run your test with JUnit 5:
 
 ```shell
 ./bld compile test
+```
+```
 Compilation finished successfully.
 Test plan execution started. Number of static tests: 1
 ╷
