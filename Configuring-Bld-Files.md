@@ -278,8 +278,4 @@ Beautiful!
 
 ---
 
-** *WIP* **
-
----
-
-*Next learn more about [RIFE2 Requirements](Requirements)*
+*Next learn more about [Project Options](Bld-Project-Options)*

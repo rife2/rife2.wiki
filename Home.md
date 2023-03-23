@@ -75,8 +75,9 @@ documentation with many more details.**
   * [Installation](Bld-Installation)
   * [Project Creation](Bld-Project-Creation)
   * [Standard Commands](Standard-Bld-Commands)
-  * [Custom Bld Commands](Custom-Bld-Commands)
-  * [Configuring Bld Files](Configuring-Bld-Files)
+  * [Custom Commands](Custom-Bld-Commands)
+  * [Configuring Files](Configuring-Bld-Files)
+  * [Project Options](Bld-Project-Options)
 * Miscellaneous
   * [Requirements](Requirements)
   * [Hosting](Hosting)
