@@ -52,6 +52,8 @@ String archiveBaseName;                       // The base name that is used for 
 String jarFileName;                           // The filename to use for the main jar archive creation.
 String uberJarFileName;                       // The filename to use for the uber jar archive creation.
 String uberJarMainClass;                      // The main class to run the UberJar with.
+Boolean downloadSources;                      // Enable/disable sources artifact downloads.
+Boolean downloadJavadoc;                      // Enable/disable javadoc artifact downloads.
 
 File srcDirectory;                        // The source code directory.
 File srcBldDirectory;                     // The bld source code directory.

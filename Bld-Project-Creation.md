@@ -36,6 +36,8 @@ The project was successfully created at '/Users/youruser/myapp'.
 Let's take a look at the project structure:
 
 ```
+├── .idea                                  // generated IntelliJ IDEA project
+├── .vscode                                // generated Visual Studio Code project
 ├── bld                                    // the bld wrapper script for Unix
 ├── bld.bat                                // the bld wrapper script for Windows
 ├── lib                                    // library files creating classpaths for different scopes 
@@ -77,7 +79,24 @@ it's treated as any other sources and can be managed in a fully analogous way.
 > created by the mere presence of jar files in the `lib` directories. The files
 > can either be downloaded by the dependency system, or put there manually.
 
-Next, we'll take a look at the standard commands that are part of a `bld` web project.
+## IDE support
+
+The standard project structure that `bld` creates is designed to work well with
+IDEs. `bld` already comes with support for
+[IntelliJ IDEA](https://www.jetbrains.com/idea/) and
+[Visual Studio Code](https://code.visualstudio.com).
+
+When your project is created, minimal project structures are also created for
+the supported IDEs, for instance in the `.idea` and `.vscode` directories.
+These project structures are designed to pick up all your libraries, have been
+automatically adapted to your project package and project name, and have launch
+targets to run and test your application. If you want javadoc support in your
+IDE, please enable `downloadSources` in your `bld` project options. The
+download sources jars will be automatically picked up by IDEA and vscode, and
+provide a cleaner rendering than the javadoc artifacts that only contain HTML.
+
+When you upgrade your `bld` project with the `upgrade` command of the global
+execution mode, `bld` will also upgrade the IDE project files it created.
 
 ---
 
