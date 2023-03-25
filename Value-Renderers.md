@@ -105,7 +105,7 @@ public String render(Template t, String valueId, String differentiator) {
 
 Additionally, each template value tag has the ability to contain default
 content. Normally you'd use that to display something when the value
-hasn't been set, but in this can you can also use it to provide richer data
+hasn't been set, but in this you can also use it to provide richer data
 to the value renderer with the `getDefaultValue` method.
 
 For example:
