@@ -46,7 +46,7 @@ classpath.
 
 In Gradle:
 ```kotlin
-implementation("com.uwyn.rife2:rife2:1.5.5")
+implementation("com.uwyn.rife2:rife2:1.5.6")
 ```
 
 In Maven:
@@ -54,7 +54,7 @@ In Maven:
 <dependency>
   <groupId>com.uwyn.rife2</groupId>
   <artifactId>rife2</artifactId>
-  <version>1.5.5</version>
+  <version>1.5.6</version>
 </dependency>
 ```
 
@@ -75,7 +75,7 @@ by indicating which template types you want this to happen for. You can edit
 import com.uwyn.rife2.gradle.TemplateType.*
 //...
 rife2 {
-    version.set("1.5.5")
+    version.set("1.5.6")
     uberMainClass.set("hello.AppUber")
     useAgent.set(true)
     precompiledTemplateTypes.add(HTML)

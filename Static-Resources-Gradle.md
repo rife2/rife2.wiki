@@ -83,7 +83,7 @@ RIFE2 Gradle plugin about it by editing `app/build.gradle.kts` as such:
 ```kotlin
 // ...
 rife2 {
-    version.set("1.5.5")
+    version.set("1.5.6")
     uberMainClass.set("hello.AppSiteUber")
 }
 ```

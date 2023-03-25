@@ -56,6 +56,7 @@ String uberJarMainClass;                      // The main class to run the UberJ
 File srcDirectory;                        // The source code directory.
 File srcBldDirectory;                     // The bld source code directory.
 File srcBldJavaDirectory;                 // The bld java source code directory.
+File srcBldResourcesDirectory;            // The bld resources source code directory.
 File srcMainDirectory;                    // The main source code directory.
 File srcMainJavaDirectory;                // The main java source code directory.
 File srcMainResourcesDirectory;           // The main resources source code directory.

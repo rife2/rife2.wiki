@@ -11,7 +11,7 @@ You'll see a similar output as you saw in the
 that your project supports are listed:
 
 ```
-Welcome to RIFE2 bld v1.5.5.
+Welcome to RIFE2 bld v1.5.6.
 
 The RIFE2 CLI provides its features through a series of commands that
 perform specific tasks. The help command provides more information about
@@ -38,6 +38,10 @@ The following commands are supported.
 
 > **NOTE:** As your project's build logic evolves, it's entirely possible that
 > more commands get added, or that existing commands get changed.
+
+> **TIP:** `bld` searches for an existing command when there's no exact match,
+> meaning that `bld updates` can be `bld update`, or even `bld ud`. As long as
+> there's no ambiguity about which command to use, it will be executed.
 
 ## Compile and run
 
@@ -128,7 +132,7 @@ available, for example:
 ```
 The following dependency updates were found.
 compile:
-    com.uwyn.rife2:rife2:1.5.5
+    com.uwyn.rife2:rife2:1.5.6
 standalone:
     org.eclipse.jetty:jetty-server:12.0.0.beta0
     org.slf4j:slf4j-simple:2.0.7

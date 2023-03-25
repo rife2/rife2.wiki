@@ -46,10 +46,11 @@ Let's take a look at the project structure:
 │   └── test                               // libraries for testing your project
 └── src                                    // all your project sources
     ├── bld                                // the sources of your build logic
-    │   └── java
-    │       └── com
-    │           └── example
-    │               └── MyappBuild.java    // your project's build file
+    │   ├── java
+    │   │   └── com
+    │   │       └── example
+    │   │           └── MyappBuild.java    // your project's build file
+    │   └── resources                      // resources that are used by your build
     ├── main                               // the main sources of your project
     │   ├── java
     │   │   └── com
