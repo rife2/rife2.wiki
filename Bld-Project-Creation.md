@@ -61,7 +61,7 @@ Let's take a look at the project structure:
     │   │           └── MyappSiteUber.java // the example web site for UberJar packaging
     │   ├── resources                      // resources that are used by your project
     │   │   └── templates                  // the RIFE2 templates for your project
-    │   └── webapp                         // web application resources
+    │   └── webapp                         // web application file (HTML, CSS, images, ...)
     │       ├── WEB-INF                    // standard Java web deployment files
     │       └── css                        // stylesheets used by your web application 
     └── test                               // the test sources of your project
