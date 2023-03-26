@@ -51,7 +51,7 @@ Usage : help [command]
 The following commands are supported.
 
   create        Creates a new RIFE2 project
-  create-blank  Creates a new blank project
+  create-blank  Creates a new blank Java project
   help          Provides help about any of the other commands
   upgrade       Upgrades the bld wrapper to the latest version
   version       Outputs the version of the build system

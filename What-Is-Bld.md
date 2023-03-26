@@ -59,6 +59,7 @@ public class MyappBuild extends WebProject {
 
         precompiledTemplateTypes = List.of(HTML);
 
+        downloadSources = true;
         repositories = List.of(MAVEN_CENTRAL, SONATYPE_SNAPSHOTS);
         scope(compile)
             .include(dependency("com.uwyn.rife2", "rife2", version(1,5,2)));
