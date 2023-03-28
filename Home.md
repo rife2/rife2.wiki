@@ -78,6 +78,7 @@ documentation with many more details.**
   * [Custom Commands](Custom-Bld-Commands)
   * [Configuring Files](Configuring-Bld-Files)
   * [Project Options](Bld-Project-Options)
+  * [Team Setup](Bld-Team-Setup)
 * Miscellaneous
   * [Requirements](Requirements)
   * [Example Projects](Example-Projects)
