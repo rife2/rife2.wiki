@@ -11,7 +11,7 @@ You'll see a similar output as you saw in the
 that your project supports are listed:
 
 ```
-Welcome to RIFE2 bld v1.5.6.
+Welcome to RIFE2 bld v1.5.7.
 
 The RIFE2 CLI provides its features through a series of commands that
 perform specific tasks. The help command provides more information about
@@ -28,6 +28,7 @@ The following commands are supported.
   jar         Creates a jar archive for the project
   precompile  Compiles RIFE2 templates to class files
   purge       Purges all unused artifacts from the project
+  publish     Publishes the artifacts of your project
   run         Runs the project
   test        Tests the project
   uberjar     Creates an UberJar archive for the project
@@ -93,6 +94,15 @@ RIFE2's templates can be precompiled to Java classes for production deployment.
 This command looks at the templates in your main `resources` and precompiles
 the types that are added to the `precompiledTemplateTypes` of your project.
 
+## Publish
+
+Builds the 'jar' artifact of a project, and also the 'uberjar' and 'war'
+artifacts of a web project, publishing them to a Maven-compatible repository
+when successful. 
+
+> **NOTE:** This command is still experimental and needs more real-world testing
+> as well as artifact signing support.
+
 ## Purge
 
 Resolves all the dependencies in your project and deletes the `lib` files that
@@ -132,7 +142,7 @@ available, for example:
 ```
 The following dependency updates were found.
 compile:
-    com.uwyn.rife2:rife2:1.5.6
+    com.uwyn.rife2:rife2:1.5.7
 standalone:
     org.eclipse.jetty:jetty-server:12.0.0.beta0
     org.slf4j:slf4j-simple:2.0.7
