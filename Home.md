@@ -80,6 +80,7 @@ documentation with many more details.**
   * [Project Options](Bld-Project-Options)
 * Miscellaneous
   * [Requirements](Requirements)
+  * [Example Projects](Example-Projects.md)
   * [Hosting](Hosting)
   * [IntelliJ IDEA Plugin](IntelliJ-IDEA-Plugin)
   * [Why RIFE2?](Why-RIFE2)

@@ -17,4 +17,4 @@ No other dependencies are necessary except for specific situations:
 
 ---
 
-*Next learn more about [Hosting](Hosting)*
+*Next learn more about [Example Projects](Example-Projects)*
