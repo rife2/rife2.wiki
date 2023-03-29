@@ -1,4 +1,4 @@
-<p align="center"><img src="https://github.com/rife2/rife2/raw/main/bld_logo.png" height="60"></p>
+<p align="center"><img src="https://github.com/rife2/rife2/raw/main/images/bld_logo.png" height="60"></p>
 
 RIFE2's `bld` is a new build system that allows you to write your build logic
 in pure Java.
