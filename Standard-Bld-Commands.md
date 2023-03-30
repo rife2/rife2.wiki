@@ -100,8 +100,9 @@ Builds the 'jar' artifact of a project, and also the 'uberjar' and 'war'
 artifacts of a web project, publishing them to a Maven-compatible repository
 when successful. 
 
-> **NOTE:** This command is still experimental and needs more real-world testing
-> as well as artifact signing support.
+In order for publishing to succeed, you need to set the `publishRepository`.
+Some information can be inferred by `bld`, though it's recommended to configure
+the publishing metadata by also setting `publishInfo` in your project.
 
 ## Purge
 

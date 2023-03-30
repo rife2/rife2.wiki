@@ -40,6 +40,9 @@ String mainClass;       // The project's main class.
 List<Repository> repositories;  // The project's repositories for dependency resolution.
 DependencyScopes dependencies;  // The project's dependencies.
 
+Repository publishRepository;   // The project's default repository for publishing artifacts.
+PublishInfo publishInfo;        // The project's publishing information.
+
 List<TemplateType> precompiledTemplateTypes;  // The project's precompiled template types.
 Integer javaRelease;                          // The project's Java release version for compilation.
 List<String> compileJavacOptions;             // The project's javac options for compilation.
