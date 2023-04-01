@@ -11,7 +11,7 @@ You'll see a similar output as you saw in the
 that your project supports are listed:
 
 ```
-Welcome to RIFE2 bld v1.5.9.
+Welcome to RIFE2 bld v1.5.11.
 
 The RIFE2 CLI provides its features through a series of commands that
 perform specific tasks. The help command provides more information about
@@ -21,20 +21,23 @@ Usage : help [command]
 
 The following commands are supported.
 
-  clean       Cleans the build files
-  compile     Compiles the project
-  download    Downloads all dependencies of the project
-  help        Provides help about any of the other commands
-  jar         Creates a jar archive for the project
-  precompile  Compiles RIFE2 templates to class files
-  purge       Purges all unused artifacts from the project
-  publish     Publishes the artifacts of your project
-  run         Runs the project
-  test        Tests the project
-  uberjar     Creates an UberJar archive for the project
-  updates     Checks for updates of the project dependencies
-  version     Outputs the version of the build system
-  war         Creates a war archive for the project
+  clean        Cleans the build files
+  compile      Compiles the project
+  download     Downloads all dependencies of the project
+  help         Provides help about any of the other commands
+  jar          Creates a jar archive for the project
+  jar-javadoc  Creates a javadoc jar archive for the project
+  jar-sources  Creates a sources jar archive for the project
+  javadoc      Generates javadoc for the project
+  precompile   Pre-compiles RIFE2 templates to class files
+  publish      Publishes the artifacts of your web project
+  purge        Purges all unused artifacts from the project
+  run          Runs the project
+  test         Tests the project
+  uberjar      Creates an UberJar archive for the project
+  updates      Checks for updates of the project dependencies
+  version      Outputs the version of the build system
+  war          Creates a war archive for the project
 ```
 
 > **NOTE:** As your project's build logic evolves, it's entirely possible that
@@ -87,6 +90,28 @@ is that was created:
 ```
 The jar archive was created at '/Users/youruser/myapp/build/dist/myapp-0.1.0.jar'
 ```
+
+## Jar-javadoc
+
+This commands creates a javadoc archive of your main source files. When the
+command finishes, it lets you know where the archive is that was created:
+
+```
+The jar archive was created at '/Users/youruser/myapp/build/dist/myapp-0.1.0-javadoc.jar'
+```
+
+## Jar-sources
+
+This commands creates an archive of your main source files. When the
+command finishes, it lets you know where the archive is that was created:
+
+```
+The jar archive was created at '/Users/youruser/myapp/build/dist/myapp-0.1.0-sources.jar'
+```
+
+## Javadoc
+
+The command generate javadoc for the main source files of your project. 
 
 ## Precompile
 
@@ -143,7 +168,7 @@ available, for example:
 ```
 The following dependency updates were found.
 compile:
-    com.uwyn.rife2:rife2:1.5.9
+    com.uwyn.rife2:rife2:1.5.11
 standalone:
     org.eclipse.jetty:jetty-server:12.0.0.beta0
     org.slf4j:slf4j-simple:2.0.7

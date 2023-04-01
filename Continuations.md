@@ -153,7 +153,7 @@ The RIFE2 Gradle plugin has support for activating the agent, simply edit
 ```kotlin
 //...
 rife2 {
-    version.set("1.5.9")
+    version.set("1.5.11")
     uberMainClass.set("hello.AppUber")
     useAgent.set(true)
 }
