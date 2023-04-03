@@ -168,7 +168,7 @@ available, for example:
 ```
 The following dependency updates were found.
 compile:
-    com.uwyn.rife2:rife2:1.5.11
+    com.uwyn.rife2:rife2:1.5.15
 standalone:
     org.eclipse.jetty:jetty-server:12.0.0.beta0
     org.slf4j:slf4j-simple:2.0.7

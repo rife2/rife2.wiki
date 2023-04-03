@@ -3,7 +3,7 @@ It's not required to install `bld` because it can be launched by executing the
 RIFE2 jar as such:
 
 ```bash
-java -jar rife2-1.5.11.jar
+java -jar rife2-1.5.15.jar
 ```
 
 Alternatively, if you want to have `bld` easily accessible from your shell,
@@ -13,11 +13,11 @@ you can also install it with Homebrew:
 brew install rife2/tools/bld
 ```
 
-You can also download the `rife2-1.5.11-bld.zip` archive from the
+You can also download the `rife2-1.5.15-bld.zip` archive from the
 [latest RIFE2 release](https://github.com/rife2/rife2/releases/latest) and
 change your environment so that the `bin` directory is added to your `PATH`.
 
-Typing `java -jar rife2-1.5.11.jar` or `bld` is interchangeable, they
+Typing `java -jar rife2-1.5.15.jar` or `bld` is interchangeable, they
 take the same arguments. These instructions will focus on `bld` for
 convenience.
 
