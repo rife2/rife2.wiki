@@ -11,7 +11,7 @@ You'll see a similar output as you saw in the
 that your project supports are listed:
 
 ```
-Welcome to RIFE2 bld 1.5.16.
+Welcome to RIFE2 bld 1.5.17.
 
 The RIFE2 CLI provides its features through a series of commands that
 perform specific tasks. The help command provides more information about
@@ -172,7 +172,7 @@ available, for example:
 ```
 The following dependency updates were found.
 compile:
-    com.uwyn.rife2:rife2:1.5.16
+    com.uwyn.rife2:rife2:1.5.17
 standalone:
     org.eclipse.jetty:jetty-server:12.0.0.beta0
     org.slf4j:slf4j-simple:2.0.7

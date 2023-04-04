@@ -80,7 +80,7 @@ documentation with many more details.**
   * [Project Options](Bld-Project-Options)
   * [Team Setup](Bld-Team-Setup)
   * [Sensitive and Common Data](Bld-Sensitive-and-Common-Data)
-  * [Bld Extensions](Bld-Extensions.md)
+  * [Bld Extensions](Bld-Extensions)
 * Miscellaneous
   * [Requirements](Requirements)
   * [Example Projects](Example-Projects)

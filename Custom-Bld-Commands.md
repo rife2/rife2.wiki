@@ -211,7 +211,7 @@ Therefore, the real `run` command implementation is actually:
     @BuildCommand(help = RunHelp.class)
     public void run()
     throws Exception {
-        runOperation.executeOnce(o -> o.fromProject(this));
+        runOperation.executeOnce(() -> runOperation.fromProject(this));
     }
     // ...
 ```
