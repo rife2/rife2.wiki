@@ -158,7 +158,6 @@ public class MyappTest {
         assertEquals("Hello World!", new MyappMain().getMessage());
     }
 }
-
 ```
 
 When you now compile, you'll get a bunch of compilation errors.
@@ -170,15 +169,15 @@ When you now compile, you'll get a bunch of compilation errors.
 /Users/gbevin/Desktop/myapp/src/test/java/com/example/MyappTest.java:3: error: package org.junit.jupiter.api does not exist
 import org.junit.jupiter.api.Test;
                             ^
-/Users/gbevin/Desktop/myapp/src/test/java/com/example/MyappTest.java:5: error: package org.junit.jupiter.api does not exist
+/Users/gbevin/Desktop/myapp/src/test/java/com/example/MyappTest.java:4: error: package org.junit.jupiter.api does not exist
 import static org.junit.jupiter.api.Assertions.*;
                                    ^
-/Users/gbevin/Desktop/myapp/src/test/java/com/example/MyappTest.java:8: error: cannot find symbol
-    @Test
+/Users/gbevin/Desktop/myapp/src/test/java/com/example/MyappTest.java:7: error: cannot find symbol
+    @Test void verifyHello() {
      ^
   symbol:   class Test
   location: class com.example.MyappTest
-/Users/gbevin/Desktop/myapp/src/test/java/com/example/MyappTest.java:10: error: cannot find symbol
+/Users/gbevin/Desktop/myapp/src/test/java/com/example/MyappTest.java:8: error: cannot find symbol
         assertEquals("Hello World!", new MyappMain().getMessage());
         ^
   symbol:   method assertEquals(java.lang.String,java.lang.String)
@@ -255,11 +254,11 @@ Test plan execution started. Number of static tests: 1
 │  │  │     source: MethodSource [className = 'com.example.MyappTest', methodName = 'verifyHello', methodParameterTypes = '']
 │  │  │   duration: 11 ms
 │  │  │     status: ✔ SUCCESSFUL
-│  └─ MyappTest finished after 16 ms.
-└─ JUnit Jupiter finished after 24 ms.
+│  └─ MyappTest finished after 15 ms.
+└─ JUnit Jupiter finished after 23 ms.
 Test plan execution finished. Number of all tests: 1
 
-Test run finished after 42 ms
+Test run finished after 39 ms
 [         2 containers found      ]
 [         0 containers skipped    ]
 [         2 containers started    ]

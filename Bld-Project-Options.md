@@ -6,7 +6,7 @@ will give you an overview of all the project options that are available to you.
 Before you start customizing everything, it's worth going over a few design
 decisions.
 
-As you saw before, your build file extend the `Project` class, meaning that
+As you saw before, your build file extends the `Project` class, meaning that
 it's the only entity that has access to the `Project` fields, which are
 `protected`.
 
@@ -45,7 +45,8 @@ PublishInfo publishInfo;        // The project's publishing information.
 
 List<TemplateType> precompiledTemplateTypes;  // The project's precompiled template types.
 Integer javaRelease;                          // The project's Java release version for compilation.
-List<String> compileJavacOptions;             // The project's javac options for compilation.
+CompileOptions compileJavacOptions;           // The project's javac options for compilation.
+JavadocOptions javadocOptions;                // The project's javadoc options.
 String javaTool;                              // The tool that is used for running the java main class.
 List<String> runJavaOptions;                  // The project's java options for the run command.
 List<String> testJavaOptions;                 // The project's java options for the test command.
@@ -53,8 +54,11 @@ String testToolMainClass;                     // The project's test tool main cl
 List<String> testToolOptions;                 // The project's test tool options.
 String archiveBaseName;                       // The base name that is used for creating archives.
 String jarFileName;                           // The filename to use for the main jar archive creation.
+String sourcesJarFileName;                    // The filename to use for the sources jar archive creation.
+String javadocJarFileName;                    // The filename to use for the javadoc jar archive creation.
 String uberJarFileName;                       // The filename to use for the uber jar archive creation.
 String uberJarMainClass;                      // The main class to run the UberJar with.
+Boolean autoDownloadPurge;                    // Enable/disable auto dependency download and purge.
 Boolean downloadSources;                      // Enable/disable sources artifact downloads.
 Boolean downloadJavadoc;                      // Enable/disable javadoc artifact downloads.
 
@@ -76,6 +80,7 @@ File libTestDirectory;                    // The test scope lib directory.
 File buildDirectory;                      // The build directory.
 File buildBldDirectory;                   // The bld build directory.
 File buildDistDirectory;                  // The dist build directory.
+File buildJavadocDirectory;               // The javadoc build directory.    
 File buildMainDirectory;                  // The main build directory.
 File buildTemplatesDirectory;             // The templates build directory.
 File buildTestDirectory;                  // The test build directory.
@@ -87,7 +92,7 @@ there's identically named method. Anything from outside your project class will
 be using those methods to access these options, and if any of the optional ones
 aren't filled in, `bld` will provide a meaningful default value.
 
-The option methods for the directories are also using a smart hierarchical
+The optional methods for the directories are also using a smart hierarchical
 default behavior. For instance, if you set `srcDirectory()` to a particular
 path, then any of the sub-directories `srcBldDirector()`, `srcMainDirectory()`, ...
 will automatically adapt unless you provide a different option for those too.

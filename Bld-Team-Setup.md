@@ -59,6 +59,18 @@ That's it! The next time your team members perform the project's build, the
 symbolic  link will be created and from then onwards, the dependency jar files
 will always be kept in sync.
 
+## Enable `autoDownloadPurge`
+
+If you set `autoDownloadPurge` to `true` in your project, `bld` will automatically
+create a fingerprint of your dependency configuration. Whenever a change is detected
+to your dependencies, `bld` will automatically run the `download` and `purge`
+commands before any other commands, then update the fingerprint.
+
+This is a convenient way to automatically keep all your libraries in sync with your
+project dependencies, but any jar files that you put in your lib directories
+will be forcibly removed and each change to your dependencies (even repository
+changes), will trigger a download at the next build.
+
 ---
 
-*Next learn more about [RIFE2 Requirements](Requirements)*
+*Next learn more about [Sensitive and Common Data](Bld-Sensitive-and-Common-Data)*

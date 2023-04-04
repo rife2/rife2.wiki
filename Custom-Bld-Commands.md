@@ -1,4 +1,4 @@
-RIFE2's `bld` files are pure Java sources, you can edit them with any Java IDE
+RIFE2's `bld` files are pure Java source code, you can edit them with any Java IDE
 and the RIFE2's jar and javadocs will provide all the assistance you may require.
 
 ## Commands
@@ -13,6 +13,8 @@ create a method in your build file and to annotate it with `@BuildCommand`.
 For example:
 
 ```java
+import rife.bld.BuildCommand;
+
 public class MyappBuild extends WebProject {
     public MyappBuild() {
         // ...
@@ -33,7 +35,7 @@ public class MyappBuild extends WebProject {
 }
 ```
 
-You can your new command:
+You can try your new command:
 
 ```shell
 ./bld newcommand
@@ -85,6 +87,8 @@ Alternatively, you can also create a class that implements
 `CommandDefinition` if you want to further modularize your code:
 
 ```java
+import rife.bld.CommandDefinition;
+
 public class MyappBuild extends WebProject {
     public static class NewCommand implements CommandDefinition {
         public void execute()  {
@@ -168,6 +172,52 @@ public class TestHelp implements CommandHelp {
     }
 }
 ```
+
+Alternatively, you can also directly provide either the summary or the
+description as an annotation attribute.
+
+For example:
+
+```java
+public class MyappBuild extends WebProject {
+    // ...
+    @BuildCommand(summary = "Tests the project")
+    public void test()
+    throws Exception {
+        new TestOperation().fromProject(this).execute();
+    }
+    // public static void main ...
+}
+```
+
+## Run operations once
+
+The earlier paragraph showed how to directly `execute` operations. However,
+in reality `bld` uses an alternative way to ensure that a particular
+operation only executes once. This is especially useful for common commands
+like `jar`, that could be used by other commands like `war` and `uberjar`
+and be combined into a single series of build commands.
+
+In order to achieve this, all standard operations provide the `executeOnce`
+method that takes a lambda to perform their configuration the first and only
+time they're executed. 
+
+Therefore, the real `run` command implementation is actually:
+
+```java
+    // ...
+    private final RunOperation runOperation = new RunOperation();
+
+    @BuildCommand(help = RunHelp.class)
+    public void run()
+    throws Exception {
+        runOperation.executeOnce(o -> o.fromProject(this));
+    }
+    // ...
+```
+
+You can use a similar technique if you have operations that you never
+want to execute more once in a build.
 
 ---
 

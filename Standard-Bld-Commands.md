@@ -11,7 +11,7 @@ You'll see a similar output as you saw in the
 that your project supports are listed:
 
 ```
-Welcome to RIFE2 bld v1.5.11.
+Welcome to RIFE2 bld 1.5.16.
 
 The RIFE2 CLI provides its features through a series of commands that
 perform specific tasks. The help command provides more information about
@@ -81,6 +81,10 @@ Downloads all the files that are part of your project's dependencies. Any files
 that were already downloaded and that are identical, will not be downloaded
 again. This is an easy way to get new files when you update your dependencies.
 
+> **NOTE:** If you're fine with `bld` automatically managing your dependency
+> downloads, similarly to other build tools like Maven or Gradle, you can set
+> the `autoDownloadPurge` option in your project to `true`.
+
 ## Jar
 
 This commands creates a jar archive of the compiled classes from your main
@@ -117,7 +121,7 @@ The command generate javadoc for the main source files of your project.
 
 RIFE2's templates can be precompiled to Java classes for production deployment.
 This command looks at the templates in your main `resources` and precompiles
-the types that are added to the `precompiledTemplateTypes` of your project.
+the types that were added to the `precompiledTemplateTypes` of your project.
 
 ## Publish
 
@@ -168,7 +172,7 @@ available, for example:
 ```
 The following dependency updates were found.
 compile:
-    com.uwyn.rife2:rife2:1.5.15
+    com.uwyn.rife2:rife2:1.5.16
 standalone:
     org.eclipse.jetty:jetty-server:12.0.0.beta0
     org.slf4j:slf4j-simple:2.0.7

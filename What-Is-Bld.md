@@ -34,11 +34,11 @@ having to mentally construct a described plan, makes it easier to reason about
 your build.
 
 `bld` lets your build logic get out of the way so that you can focus on writing
-great applications.
+applications.
 
 ## Designed for modern Java
 
-`bld` relies on Java 17 and leverages many of the features that this modern
+`bld` relies on Java 17 and leverages many of the features that this
 version of Java provides. Thanks to the modern language constructs, your Java
 build logic ends up looking very concise, is easily readable and understood
 by any IDE. You automatically get support for auto-completion and javadoc
@@ -46,7 +46,7 @@ documentation, and you can split your build logic into multiple files and
 classes when you outgrow a single file.
 
 Here is a complete `bld` file for a RIFE2 web application, nothing else is
-needed to be able to run it, test it and distribute it:
+needed to be able to run it, test it and deploy it:
 
 ```java
 public class MyappBuild extends WebProject {
@@ -60,9 +60,9 @@ public class MyappBuild extends WebProject {
         precompiledTemplateTypes = List.of(HTML);
 
         downloadSources = true;
-        repositories = List.of(MAVEN_CENTRAL, SONATYPE_SNAPSHOTS);
+        repositories = List.of(MAVEN_CENTRAL, RIFE2);
         scope(compile)
-            .include(dependency("com.uwyn.rife2", "rife2", version(1,5,7)));
+            .include(dependency("com.uwyn.rife2", "rife2", version(1,5,16)));
         scope(test)
             .include(dependency("org.jsoup", "jsoup", version(1,15,4)))
             .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,9,2)))
@@ -70,7 +70,7 @@ public class MyappBuild extends WebProject {
         scope(standalone)
             .include(dependency("org.eclipse.jetty", "jetty-server", version(11,0,14)))
             .include(dependency("org.eclipse.jetty", "jetty-servlet", version(11,0,14)))
-            .include(dependency("org.slf4j", "slf4j-simple", version(2,0,5)));
+            .include(dependency("org.slf4j", "slf4j-simple", version(2,0,7)));
     }
 
     public static void main(String[] args) {
