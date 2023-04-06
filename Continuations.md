@@ -85,7 +85,7 @@ public class Form implements Element {
 
 Some template engine features are used in the example above that are
 [explained later](Bidirectional-Templates), but I hope it will bring the concept
-of continuations across. You can find the [full example](https://github.com/rife2/rife2/blob/main/app/src/main/java/rife/HelloFormContinuations.java) in the RIFE2 repository.
+of continuations across. You can find the [full example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloFormContinuations.java) in the RIFE2 repository.
 
 > **IMPORTANT** : Continuations are only available in element classes and not
 > in element lambdas since RIFE2 needs to be able to create new instances of the
@@ -116,7 +116,7 @@ public class Counter implements Element {
 }
 ```
 
-The RIFE2 source repository also provides a [more involved example](https://github.com/rife2/rife2/blob/main/app/src/main/java/rife/HelloContinuations.java),
+The RIFE2 source repository also provides a [more involved example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloContinuations.java),
 that implements a number guessing game with continuations in a single element.
 
 > **NOTE** : Continuations have a limited lifespan, when it takes too long to
