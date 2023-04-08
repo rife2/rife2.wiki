@@ -222,11 +222,10 @@ want to execute more once in a build.
 
 ## Configuring standard operations
 
-The standard `Project` and `WebProject` classes expose the standard
-operation instances that are used by the commands. You can retrieve them
-and change their options to change how the standard commands operate.
-Please refer to the [javadocs of the operations](https://rife2.github.io/rife2/rife/bld/operations/package-summary.html)
-for more details.
+The `Project` and `WebProject` classes expose the standard operation instances
+that are used by the commands. You can retrieve them and change their options to
+change how the standard commands operate. Please refer to the [javadocs of the operations](https://rife2.github.io/rife2/rife/bld/operations/package-summary.html)
+for more details about these options.
 
 The following methods are available for the standard operations:
 

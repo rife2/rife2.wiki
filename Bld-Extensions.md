@@ -43,7 +43,8 @@ Let's go over the properties:
 The `rife2.version` is critical, it tells `bld` which version of RIFE2 to
 use. That version will be automatically downloaded from Maven central but by
 specifying a `rife2.downloadLocation` you can provide a path where the jar file
-will be downloaded from instead.
+will be downloaded from instead. You should never have to change this, it's
+mainly used to test pre-release artifacts amongst all the RIFE2 projects.
 
 ### Extension dependencies
 

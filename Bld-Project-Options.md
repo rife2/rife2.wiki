@@ -62,6 +62,7 @@ File srcMainResourcesDirectory;           // The main resources source code dire
 File srcMainResourcesTemplatesDirectory;  // The main template resources source code directory.
 File srcTestDirectory;                    // The test source code directory.
 File srcTestJavaDirectory;                // The test java source code directory.
+File srcTestResourcesDirectory;           // The test resources source code directory.
 File libDirectory;                        // The lib directory.
 File libCompileDirectory;                 // The compile scope lib directory.
 File libRuntimeDirectory;                 // The runtime scope lib directory.
