@@ -81,9 +81,10 @@ documentation with many more details.**
   * [Team Setup](Bld-Team-Setup)
   * [Sensitive and Common Data](Bld-Sensitive-and-Common-Data)
   * [Bld Extensions](Bld-Extensions)
+  * [Bld Examples](Bld-Examples)
 * Miscellaneous
   * [Requirements](Requirements)
-  * [Example Projects](Example-Projects)
+  * [Example RIFE2 Projects](Example-Projects)
   * [Hosting](Hosting)
   * [IntelliJ IDEA Plugin](IntelliJ-IDEA-Plugin)
   * [Why RIFE2?](Why-RIFE2)
