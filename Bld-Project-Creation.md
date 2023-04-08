@@ -36,6 +36,7 @@ The project was successfully created at '/Users/youruser/myapp'.
 Let's take a look at the project structure:
 
 ```
+├── .gitignore                             // standard git ignore setup
 ├── .idea                                  // generated IntelliJ IDEA project
 ├── .vscode                                // generated Visual Studio Code project
 ├── bld                                    // the bld wrapper script for Unix
@@ -52,7 +53,7 @@ Let's take a look at the project structure:
     │   │   └── com
     │   │       └── example
     │   │           └── MyappBuild.java    // your project's build file
-    │   └── resources                      // resources that are used by your build
+    │   └── resources                      // resources that are used by your main build
     ├── main                               // the main sources of your project
     │   ├── java
     │   │   └── com
@@ -65,10 +66,11 @@ Let's take a look at the project structure:
     │       ├── WEB-INF                    // standard Java web deployment files
     │       └── css                        // stylesheets used by your web application 
     └── test                               // the test sources of your project
-        └── java
-            └── com
-                └── example
-                    └── MyappTest.java     // the example tests that were generated
+        ├── java
+        │   └── com
+        │       └── example
+        │           └── MyappTest.java     // the example tests that were generated
+        └── resources                      // resources that are used by your test build
 ```
 
 Most of this is standard and common practice amongst Java projects, except for

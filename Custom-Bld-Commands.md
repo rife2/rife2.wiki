@@ -108,8 +108,9 @@ public class MyappBuild extends WebProject {
 
 As you can see above, commands are just regular Java methods and can really do
 anything you want. `bld` implements a series of operations that are called by
-most of the standard commands. For example. these are directly from the source
-code of the `Project` class:
+most of the standard commands.
+
+For example:
 
 ```java
     // ...
@@ -218,6 +219,35 @@ Therefore, the real `run` command implementation is actually:
 
 You can use a similar technique if you have operations that you never
 want to execute more once in a build.
+
+## Configuring standard operations
+
+The standard `Project` and `WebProject` classes expose the standard
+operation instances that are used by the commands. You can retrieve them
+and change their options to change how the standard commands operate.
+Please refer to the [javadocs of the operations](https://rife2.github.io/rife2/rife/bld/operations/package-summary.html)
+for more details.
+
+The following methods are available for the standard operations:
+
+```java
+cleanOperation();       // returns the standard instance of CleanOperation
+compileOperation();     // returns the standard instance of CompileOperation
+downloadOperation();    // returns the standard instance of DownloadOperation
+javadocOperation();     // returns the standard instance of JavadocOperation
+precompileOperation();  // returns the standard instance of PrecompileOperation
+jarOperation();         // returns the standard compiled instance of JarOperation
+jarSourcesOperation();  // returns the standard sources instance of JarOperation
+jarJavadocOperation();  // returns the standard javadoc instance of JarOperation
+purgeOperation();       // returns the standard instance of PurgeOperation
+runOperation();         // returns the standard instance of RunOperation
+testOperation();        // returns the standard instance of TestOperation
+uberJarOperation();     // returns the standard instance of UberJarOperation
+updatesOperation();     // returns the standard instance of UpdatesOperation
+publishOperation();     // returns the standard instance of PublishOperation
+versionOperation();     // returns the standard instance of VersionOperation
+warOperation()          // returns the standard instance of WarOperation
+```
 
 ---
 

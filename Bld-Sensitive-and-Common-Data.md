@@ -50,12 +50,12 @@ For example:
 public class MyappBuild extends WebProject {
     public MyappBuild() {
         // ...
-        publishRepository = repository("https://repo.rife2.com/releases",
-            property("rife2.username"),
-            property("rife2.password"));
-        publishInfo = new PublishInfo()
-            .groupId("com.uwyn")
-            .artifactId("testsbadge")
+        publishOperation()
+            .repository(
+                repository("https://repo.rife2.com/releases",
+                    property("rife2.username"),
+                    property("rife2.password")))
+            .info()
             .signKey(property("sign.key"))
             .signPassphrase(property("sign.passphrase"));
         // ...

@@ -30,10 +30,10 @@ For example:
 ```properties
 bld.downloadExtensionSources=true
 bld.downloadExtensionJavadoc=false
-bld.extensions=com.uwyn.rife2:bld-antlr4:0.9.2
-bld.repositories=MAVEN_CENTRAL,RIFE2
+bld.extensions=com.uwyn.rife2:bld-antlr4:1.0.0
+bld.repositories=MAVEN_CENTRAL,RIFE2_RELEASES
 rife2.downloadLocation=
-rife2.version=1.5.15
+rife2.version=1.5.18
 ```
 
 Let's go over the properties:
@@ -57,8 +57,8 @@ The property `bld.repositories` contains a comma separated list of Maven
 repositories. You have three ways to specify a repository:
 
 * Use one of standard repositories are available as shortcuts:
-`APACHE`, `MAVEN_CENTRAL`, `MAVEN_LOCAL`, `RIFE2`, `SONATYPE_RELEASES`,
-and `SONATYPE_SNAPSHOTS`.
+`APACHE`, `MAVEN_CENTRAL`, `MAVEN_LOCAL`, `RIFE2_RELEASES`, `RIFE2_SNAPSHOT`,
+`SONATYPE_RELEASES`, and `SONATYPE_SNAPSHOTS`.
 * Type in the complete location, for instance: `https://repo1.maven.org/maven2/`
 * Use a repository name that will be resolved through the
   [hierarchical properties](Bld-Sensitive-and-Common-Data.md)

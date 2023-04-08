@@ -116,7 +116,7 @@ case:
 public class MyappBuild extends Project {
     public MyappBuild() {
         // ...
-        testToolMainClass = "com.example.MyappTest";  // the main class of your test tool
+        testOperation().mainClass("com.example.MyappTest");  // the main class of your test tool
     }
     // public static void main ...
 }
@@ -133,13 +133,13 @@ Now you can type:
 In order to make that test more informative, we could expand the Java code
 and add progress reporting, but we could also use a testing framework.
 `bld` is by default set up to use the JUnit 5 test tool, so let's go with that,
-which mains we can delete the `testToolMainClass` line we just added.
+which mains we can delete the `testOperation().mainClass()` line we just added.
 
 ```java
 // ...
 public class MyappBuild extends Project {
     public MyappBuild() {
-        // testToolMainClass = "com.example.MyappTest";
+        // testOperation().mainClass("com.example.MyappTest");
     }
     // public static void main ...
 }
@@ -166,18 +166,18 @@ When you now compile, you'll get a bunch of compilation errors.
 ./bld compile
 ```
 ```
-/Users/gbevin/Desktop/myapp/src/test/java/com/example/MyappTest.java:3: error: package org.junit.jupiter.api does not exist
+/Users/youruser/myapp/src/test/java/com/example/MyappTest.java:3: error: package org.junit.jupiter.api does not exist
 import org.junit.jupiter.api.Test;
                             ^
-/Users/gbevin/Desktop/myapp/src/test/java/com/example/MyappTest.java:4: error: package org.junit.jupiter.api does not exist
+/Users/youruser/myapp/src/test/java/com/example/MyappTest.java:4: error: package org.junit.jupiter.api does not exist
 import static org.junit.jupiter.api.Assertions.*;
                                    ^
-/Users/gbevin/Desktop/myapp/src/test/java/com/example/MyappTest.java:7: error: cannot find symbol
+/Users/youruser/myapp/src/test/java/com/example/MyappTest.java:7: error: cannot find symbol
     @Test void verifyHello() {
      ^
   symbol:   class Test
   location: class com.example.MyappTest
-/Users/gbevin/Desktop/myapp/src/test/java/com/example/MyappTest.java:8: error: cannot find symbol
+/Users/youruser/myapp/src/test/java/com/example/MyappTest.java:8: error: cannot find symbol
         assertEquals("Hello World!", new MyappMain().getMessage());
         ^
   symbol:   method assertEquals(java.lang.String,java.lang.String)
@@ -252,13 +252,13 @@ Test plan execution started. Number of static tests: 1
 │  │  │   uniqueId: [engine:junit-jupiter]/[class:com.example.MyappTest]/[method:verifyHello()]
 │  │  │     parent: [engine:junit-jupiter]/[class:com.example.MyappTest]
 │  │  │     source: MethodSource [className = 'com.example.MyappTest', methodName = 'verifyHello', methodParameterTypes = '']
-│  │  │   duration: 11 ms
+│  │  │   duration: 9 ms
 │  │  │     status: ✔ SUCCESSFUL
-│  └─ MyappTest finished after 15 ms.
-└─ JUnit Jupiter finished after 23 ms.
+│  └─ MyappTest finished after 14 ms.
+└─ JUnit Jupiter finished after 21 ms.
 Test plan execution finished. Number of all tests: 1
 
-Test run finished after 39 ms
+Test run finished after 36 ms
 [         2 containers found      ]
 [         0 containers skipped    ]
 [         2 containers started    ]

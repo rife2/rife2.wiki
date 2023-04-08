@@ -40,27 +40,17 @@ String mainClass;       // The project's main class.
 List<Repository> repositories;  // The project's repositories for dependency resolution.
 DependencyScopes dependencies;  // The project's dependencies.
 
-Repository publishRepository;   // The project's default repository for publishing artifacts.
-PublishInfo publishInfo;        // The project's publishing information.
-
-List<TemplateType> precompiledTemplateTypes;  // The project's precompiled template types.
-Integer javaRelease;                          // The project's Java release version for compilation.
-CompileOptions compileJavacOptions;           // The project's javac options for compilation.
-JavadocOptions javadocOptions;                // The project's javadoc options.
-String javaTool;                              // The tool that is used for running the java main class.
-List<String> runJavaOptions;                  // The project's java options for the run command.
-List<String> testJavaOptions;                 // The project's java options for the test command.
-String testToolMainClass;                     // The project's test tool main class.
-List<String> testToolOptions;                 // The project's test tool options.
-String archiveBaseName;                       // The base name that is used for creating archives.
-String jarFileName;                           // The filename to use for the main jar archive creation.
-String sourcesJarFileName;                    // The filename to use for the sources jar archive creation.
-String javadocJarFileName;                    // The filename to use for the javadoc jar archive creation.
-String uberJarFileName;                       // The filename to use for the uber jar archive creation.
-String uberJarMainClass;                      // The main class to run the UberJar with.
-Boolean autoDownloadPurge;                    // Enable/disable auto dependency download and purge.
-Boolean downloadSources;                      // Enable/disable sources artifact downloads.
-Boolean downloadJavadoc;                      // Enable/disable javadoc artifact downloads.
+Integer javaRelease;        // The project's Java release version for compilation.
+String javaTool;            // The tool that is used for running the java main class.
+String archiveBaseName;     // The base name that is used for creating archives.
+String jarFileName;         // The filename to use for the main jar archive creation.
+String sourcesJarFileName;  // The filename to use for the sources jar archive creation.
+String javadocJarFileName;  // The filename to use for the javadoc jar archive creation.
+String uberJarFileName;     // The filename to use for the uber jar archive creation.
+String uberJarMainClass;    // The main class to run the UberJar with.
+Boolean autoDownloadPurge;  // Enable/disable auto dependency download and purge.
+Boolean downloadSources;    // Enable/disable sources artifact downloads.
+Boolean downloadJavadoc;    // Enable/disable javadoc artifact downloads.
 
 File srcDirectory;                        // The source code directory.
 File srcBldDirectory;                     // The bld source code directory.
