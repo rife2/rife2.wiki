@@ -15,27 +15,6 @@ the real stuff.
 * build logic is written in Java, with all the advantages of Java
 * `bld` is part of RIFE2, if you have the RIFE2 jar, you have the build system
 
-## Where does `bld` fit?
-
-From a very high level, build tools can be organized in a matrix:
-* either your tool is declarative or in code
-* either your tool first describes a plan or immediately executes a plan
-
-
-|        | Declarative | Code | Describes | Immediate |
-|--------|-------------|------|-----------|-----------|
-| Maven  | X           |      | X         |           |
-| Gradle |             | X    | X         |           |
-| `bld`  |             | X    |           | X         |
-
-Writing your build logic in the same language as your application (Java),
-significantly reduces the cognitive load, and taking actions immediately without
-having to mentally construct a described plan, makes it easier to reason about
-your build.
-
-`bld` lets your build logic get out of the way so that you can focus on writing
-applications.
-
 ## Designed for modern Java
 
 `bld` relies on Java 17 and leverages many of the features that this
@@ -79,6 +58,27 @@ public class MyappBuild extends WebProject {
     }
 }
 ```
+
+## Where does `bld` fit?
+
+From a very high level, build tools can be organized in a matrix:
+* either your tool is declarative or in code
+* either your tool first describes a plan or immediately executes a plan
+
+
+|        | Declarative | Code | Describes | Immediate |
+|--------|-------------|------|-----------|-----------|
+| Maven  | X           |      | X         |           |
+| Gradle |             | X    | X         |           |
+| `bld`  |             | X    |           | X         |
+
+Writing your build logic in the same language as your application (Java),
+significantly reduces the cognitive load, and taking actions immediately without
+having to mentally construct a described plan, makes it easier to reason about
+your build.
+
+`bld` lets your build logic get out of the way so that you can focus on writing
+applications.
 
 Let's take a look at how to install `bld`.
 
