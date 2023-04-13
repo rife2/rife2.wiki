@@ -13,7 +13,7 @@ the real stuff.
 * no auto-magical behavior, task behavior is explicit and API-defined
 * managing libs yourself is fine, having that automated also, or mix and match 
 * build logic is written in Java, with all the advantages of Java
-* standard collection of Java-centric tasks for most common operations
+* standard collection of Java-centric tasks for common operations
 * `bld` is part of RIFE2, if you have the RIFE2 jar, you have the build system
 
 ## Designed for modern Java
