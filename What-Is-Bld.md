@@ -9,10 +9,11 @@ the real stuff.
 
 `bld` is designed with the following principles in mind:
 
-* nothing happens without you telling it to happen
-* no implicit task dependencies that could turn into auto-magical behavior
+* tasks don't happen without you telling them to happen
+* no auto-magical behavior, task behavior is explicit and API-defined
 * managing libs yourself is fine, having that automated also, or mix and match 
 * build logic is written in Java, with all the advantages of Java
+* standard collection of Java-centric tasks for most common operations
 * `bld` is part of RIFE2, if you have the RIFE2 jar, you have the build system
 
 ## Designed for modern Java
