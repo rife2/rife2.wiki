@@ -4,8 +4,8 @@ and the RIFE2's jar and javadocs will provide all the assistance you may require
 ## Commands
 
 Your project's build file declares which commands are available to the build
-system. The standard `Project` and `WebProject` already declare the commands
-you've seen in the [previous overview](Standard-Bld-Commands).
+system. The standard `Project`, `WebProject` and `BaseProject` already declare the
+commands you've seen in the [previous overview](Standard-Bld-Commands).
 
 The easiest way to create a new command, or to override an existing one, is to
 create a method in your build file and to annotate it with `@BuildCommand`.

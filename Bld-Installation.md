@@ -3,7 +3,7 @@ It's not required to install `bld` because it can be launched by executing the
 RIFE2 jar as such:
 
 ```bash
-java -jar rife2-1.5.19.jar
+java -jar rife2-1.5.20.jar
 ```
 
 Alternatively, if you want to have `bld` easily accessible from your shell,
@@ -13,11 +13,11 @@ you can also install it with Homebrew:
 brew install rife2/tools/bld
 ```
 
-You can also download the `rife2-1.5.19-bld.zip` archive from the
+You can also download the `rife2-1.5.20-bld.zip` archive from the
 [latest RIFE2 release](https://github.com/rife2/rife2/releases/latest) and
 change your environment so that the `bin` directory is added to your `PATH`.
 
-Typing `java -jar rife2-1.5.19.jar` or `bld` is interchangeable, they
+Typing `java -jar rife2-1.5.20.jar` or `bld` is interchangeable, they
 take the same arguments. These instructions will focus on `bld` for
 convenience.
 
@@ -40,7 +40,7 @@ You'll see the welcome message with a list of commands that are supported, for
 instance:
 
 ```
-Welcome to RIFE2 bld 1.5.19.
+Welcome to RIFE2 bld 1.5.20.
 
 The RIFE2 CLI provides its features through a series of commands that
 perform specific tasks. The help command provides more information about
@@ -51,10 +51,15 @@ Usage : help [command]
 The following commands are supported.
 
   create        Creates a new RIFE2 project
+  create-base   Creates a new Java project with minimal commands
   create-blank  Creates a new blank Java project
   help          Provides help about any of the other commands
   upgrade       Upgrades the bld wrapper to the latest version
   version       Outputs the version of the build system
+
+  -?, -h, --help    Shows this help message
+  -D<name>=<value>  Set a JVM system property
+  -s, --stacktrace  Print out the stacktrace for exceptions
 ```
 
 You're probably eager to get started, let's create a first project.

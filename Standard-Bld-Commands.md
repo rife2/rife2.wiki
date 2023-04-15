@@ -11,7 +11,7 @@ You'll see a similar output as you saw in the
 that your project supports are listed:
 
 ```
-Welcome to RIFE2 bld 1.5.19.
+Welcome to RIFE2 bld 1.5.20.
 
 The RIFE2 CLI provides its features through a series of commands that
 perform specific tasks. The help command provides more information about
@@ -33,11 +33,15 @@ The following commands are supported.
   publish      Publishes the artifacts of your web project
   purge        Purges all unused artifacts from the project
   run          Runs the project
-  test         Tests the project
+  test         Tests the project with JUnit (takes options)
   uberjar      Creates an UberJar archive for the project
   updates      Checks for updates of the project dependencies
   version      Outputs the version of the build system
   war          Creates a war archive for the project
+
+  -?, -h, --help    Shows this help message
+  -D<name>=<value>  Set a JVM system property
+  -s, --stacktrace  Print out the stacktrace for exceptions
 ```
 
 > **NOTE:** As your project's build logic evolves, it's entirely possible that
@@ -142,10 +146,43 @@ and to have nothing lingering in your classpath.
 
 ## Test
 
-Runs the tests that are available in your project. By default, JUnit 5 and its
-execution tool is used. This can be changed by customizing your project.
+Runs the tests that are available in your project.
+
+The blank and RIFE2 projects use JUnit 5 and its execution tool by default,
+the base project uses your main file in the test sources as the tool.
+This behavior can be changed by customizing your project.
+
 Don't forget to compile your sources before running the tests, or the execution
 will fail.
+
+The blank and RIFE2 projects JUnit 5 command has a default configuration set
+that can be customized either in your build project, or through the commandline.
+The [JUnitOptions](https://rife2.github.io/rife2/rife/bld/operations/JUnitOptions.html)
+javadocs provide information on how to change your build, and typing
+`./bld help test` will give you additional command line information:
+
+```
+./bld help test
+Welcome to RIFE2 bld 1.5.20.
+
+Tests the project with JUnit.
+
+Additional JUnit console launcher options can be
+provided after the command.
+
+These commandline options are provided by this command:
+--junit-help   see the full list of JUnit launcher options
+--junit-clear  clear the JUnit launcher options the build uses
+               (needs to be provided before other options)
+
+Usage : test [OPTIONS]
+```
+
+If you for instance only want to test a particular package, you could type:
+
+```
+./bld test --select-package=package.to.test
+```
 
 ## Uberjar
 
@@ -172,7 +209,7 @@ available, for example:
 ```
 The following dependency updates were found.
 compile:
-    com.uwyn.rife2:rife2:1.5.19
+    com.uwyn.rife2:rife2:1.5.20
 standalone:
     org.eclipse.jetty:jetty-server:12.0.0.beta0
     org.slf4j:slf4j-simple:2.0.7
