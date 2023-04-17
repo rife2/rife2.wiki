@@ -158,6 +158,12 @@ server {
 }
 ```
 
+> **NOTE:** When your configuration evolves, you might need to use name-based virtual
+> hosts to pass the requests on to. If you then also use services like CloudFlare
+> that proxy the requests for caching and change the DNS, you need to add your
+> virtual hostname to your local machine's /etc/hosts file. Failing to do so will
+> create an infinite request loop that could be really confusing to track down.
+
 Press `ctrl+x` to exit the `nano` editor and press `y` to confirm that you want
 to save your changes.
 
