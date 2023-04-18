@@ -84,7 +84,7 @@ gradle run
 
 Open [http://localhost:8080/hello](http://localhost:8080/hello) in your browser.
 
-> **NOTE:** The RIFE2 [GitHub template repository](https://github.com/rife2/rife2-hello)
+> **NOTE:** The RIFE2 [GitHub template repository](https://github.com/rife2/rife2-gradle-hello)
 > already has everything set up to a Hello World application with Gradle.
 
 ---

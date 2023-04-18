@@ -113,7 +113,7 @@ java -jar app/build/libs/hello-uber-1.0.jar
 ```
 
 > **NOTE:** You can find these deployment strategies already set up in the RIFE2
-> [GitHub template repository](https://github.com/rife2/rife2-hello).
+> [GitHub template repository](https://github.com/rife2/rife2-gradle-hello).
 
 ---
 

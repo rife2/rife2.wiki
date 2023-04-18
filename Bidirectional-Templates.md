@@ -299,9 +299,6 @@ All that's necessary is to ensure that the templates are accessible through your
 runtime classpath. When you use the RIFE2 Gradle plugin, this is automatically
 set up for you.
 
-> **NOTE:** Template reloading, pre-compilation and packaging is already set up
-> in the RIFE2 [GitHub template repository](https://github.com/rife2/rife2-hello).
-
 ---
 
 *Next learn more about [Filtered Template Tags](Filtered-Template-Tags)*
