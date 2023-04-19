@@ -8,6 +8,14 @@ SQL knowledge you have will directly apply. If you have little SQL experience,
 it's recommended to first get familiar with how SQL works before using the
 RIFE2 query builders.
 
+> **TIP:** The database engine is very deep and complete, allowing for most SQL
+> and RDBMS operations. A good source of documentation are the tests that cover
+> each aspect of the database engine in detail, as well as the javadocs.
+> 
+> If you get stuck wondering how to achieve a certain operation, please make
+> sure to take a look at https://github.com/rife2/rife2/tree/main/src/test/java/rife/database and
+> https://rife2.github.io/rife2/rife/database/package-summary.html
+
 ## Create the database structure
 
 You can create a new database table by using the `CreateTable` class, for example:
