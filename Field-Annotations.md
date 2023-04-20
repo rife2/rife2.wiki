@@ -94,27 +94,51 @@ public class HelloWorld implements Element {
 ## Data in/out flow
 
 By default, all field annotations are set up for state flowing into your element
-from the request. Most of the annotations, except for `FileUpload` and
-`PathInfo`, support a `flow` parameter that allows state to also flow out from
-your element fields into the response, or to be bidirectional and flow both in
-and out.
+from the request. Some of the annotations support a `flow` parameter that allows
+state to also flow out from your element fields into the response, or to be
+bidirectional and flow both in and out.
+
+### Cookie data flow
 
 For example, you could add a `counter` cookie to the `HelloWorld` element class
 that will increase every time the element is processed:
 
 ```java
 public class HelloWorld implements Element {
-    @Parameter
-    String name = "Unknown";
-    
     @Cookie(flow = FlowDirection.IN_OUT)
     int counter = 1;
-    
+
     public void process(Context c) {
-        c.print((counter++) + " : Hello World, " + name);
+        c.print("counter " + (counter++));
     }
 }
 ```
+
+In the example above, the `counter` cookie field will be filled in when a
+cookie of that name was sent with the request
+
+Let's step through what happens in the example above when you visit the
+element:
+
+* the first request will not have a cookie of name `counter`, so the field
+  will have the default value of `1`
+* the `counter` value `1` is printed to the output and then the counter
+  is incremented
+* the element processing finishes, RIFE2 detects that `counter` is a `Cookie`
+  with an `OUT` flow, making it automatically add a cookie with the name
+  `counter` and setting it to the value `2` (the incremented value)
+* the browser renders the page and receives the cookie `counter` with value `2`
+* when this route is accessed again, the `counter` cookie will be present,
+  RIFE2 will fetch its value and inject it into the `counter` field with the
+  value `2`
+* the `counter` value `2` is printed to the output and the value is incremented
+* RIFE2 detects that it's an `OUT` flow `cookie` again, updating the cookie to
+  `3` now
+* ... and so on
+
+### Parameter data flow
+
+Let's take a look at how an outward flow can be used for parameter annotations.
 
 Parameters can also have outwards flow annotations, these will be detected by
 the `URLBuilder` in `c.urlFor(route)`, and your template `{{v route:/}}` tags.
@@ -127,6 +151,87 @@ added to the generated URL with the value they currently hold.
 RIFE2 is smart enough to figure out which input parameters are used by the path
 info mapping of your target route, and which ones are used by the parameter
 annotations, and will take those into account for the URLs that are built.
+
+Let's take a look at an example with two elements that provide counter logic
+by linking towards each-other and themselves:
+
+```java
+public class HelloParameterFlow extends Site {
+    public static class StartCounter implements Element {
+        @ActiveSite HelloParameterFlow site;
+        
+        @Parameter(flow = FlowDirection.OUT)
+        int counter;
+
+        public StartCounter(int counter) { this.counter = counter; }
+
+        public void process(Context c) {
+            c.print("<a href='" + c.urlFor(site.count) + "'>start " + counter + "</a>");
+        }
+    }
+
+    public static class Counter implements Element {
+        @ActiveSite HelloParameterFlow site;
+        
+        @Parameter(flow = FlowDirection.IN_OUT)
+        int counter;
+
+        public void process(Context c) {
+            c.print("counter " + (counter++) + "<br>");
+            c.print("<a href='" + c.urlFor(site.count) + "'>add</a><br>");
+            c.print("<a href='" + c.urlFor(site.start) + "'>restart 1</a><br>");
+            c.print("<a href='" + c.urlFor(site.start10) + "'>restart 10</a>");
+        }
+    }
+
+    Route start = get("/start", () -> new StartCounter(1));
+    Route start10 = get("/start10", () -> new StartCounter(10));
+    Route count = get("/count", Counter.class);
+    
+    // public static void main ...
+}
+```
+
+Let's step through what happens in the example above:
+
+* the `/start` route is set up to with an `Element` supplier that initializes
+  the counter field to `1` in the constructor
+* when that `/start` route is visited, it generates a URL towards the `count`
+  route of the site
+* since the `counter` field is annotated with the `OUT` flow direction, RIFE2
+  looks at the `count` route's element `Counter` and detects that it also
+  has a `counter` parameter and that it's annotated with an `IN` flow
+* since the parameter names match and `OUT` connects to `IN`, RIFE2 will
+  automatically include the value of the `counter` field as a query parameter
+  when it generates the URL with `c.urlFor(site.count)`, if you look at the
+  actual URL, it will be `http://localhost:8080/count?counter=1`
+* when that link is followed, the `Counter` element's `counter` field that's
+  annotated as a parameter with an `IN` flow (`IN_OUT` includes `IN`), will
+  be automatically populated with the value of the parameter, which is `1` in
+  this case
+* now `Counter` prints the current counter and increments its value afterward,
+  becoming `2`
+* then it generates three links:
+  * `site.count` which links to itself:  
+    RIFE2 again detects that `counter` has an `OUT` flow that it can connect to
+    the same parameter in the destination route having an `IN` flow (which is
+    `IN_OUT` on the same field in this case), the query parameter with value
+    `2` will be added (`http://localhost:8080/count?counter=2`)
+  * `site.start` which starts the count over from `1`:  
+    RIFE2 sees there's a `counter` parameter field with an `OUT` flow, but the
+    destination route has no `IN` flow on that parameter, so the URL is
+    generated without the query parameter (`http://localhost:8080/start`)
+  * `site.start10` which starts the count over from `10`:  
+    the same rules apply as for the previous link, but the `start10` route
+    instead uses an element supplier that initializes the `counter` field
+    to the value `10`, the start link that's generated will now include
+    a query parameter with value `10` (`http://localhost:8080/count?counter=10`)
+* when you continue clicking the `add` link in the `Counter` element, the
+  `counter` parameter keeps getting incremented and automatically added as
+  a query parameter to the query string
+
+Using field annotations dataflow makes passing state between the elements of
+your site very intuitive.
 
 ---
 
