@@ -8,17 +8,25 @@ java -jar rife2-1.6.0.jar
 
 ### JBang
 
-If you're using [jbang](https://www.jbang.dev), this can even be done without
+If you're using [JBang](https://www.jbang.dev), this can even be done without
 manually downloading the jar, for instance:
 
 ```java
 jbang com.uwyn.rife2:rife2:1.6.0
 ```
 
-### Homebrew
+### SDKMAN!
 
 Alternatively, if you want to have `bld` easily accessible from your shell,
-you can also install it with Homebrew:
+you can also install it with [SDKMAN!](https://sdkman.io):
+
+```bash
+sdk install bld
+```
+
+### Homebrew
+
+You can also install it with [Homebrew](https://brew.sh):
 
 ```bash
 brew install rife2/tools/bld
@@ -30,7 +38,7 @@ You can also download the `rife2-1.6.0-bld.zip` archive from the
 [latest RIFE2 release](https://github.com/rife2/rife2/releases/latest) and
 change your environment so that the `bin` directory is added to your `PATH`.
 
-### Summary
+### Running `bld`
 
 Typing `java -jar rife2-1.6.0.jar` or `bld` is interchangeable, they
 take the same arguments.
