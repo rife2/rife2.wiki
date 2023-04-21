@@ -3,7 +3,7 @@ It's not required to install `bld` because it can be launched by executing the
 RIFE2 jar as such:
 
 ```bash
-java -jar rife2-1.5.22.jar
+java -jar rife2-1.6.0.jar
 ```
 
 ### JBang
@@ -12,7 +12,7 @@ If you're using [jbang](https://www.jbang.dev), this can even be done without
 manually downloading the jar, for instance:
 
 ```java
-jbang com.uwyn.rife2:rife2:1.5.22
+jbang com.uwyn.rife2:rife2:1.6.0
 ```
 
 ### Homebrew
@@ -26,13 +26,13 @@ brew install rife2/tools/bld
 
 ### Zip Archive
 
-You can also download the `rife2-1.5.22-bld.zip` archive from the
+You can also download the `rife2-1.6.0-bld.zip` archive from the
 [latest RIFE2 release](https://github.com/rife2/rife2/releases/latest) and
 change your environment so that the `bin` directory is added to your `PATH`.
 
 ### Summary
 
-Typing `java -jar rife2-1.5.22.jar` or `bld` is interchangeable, they
+Typing `java -jar rife2-1.6.0.jar` or `bld` is interchangeable, they
 take the same arguments.
 
 These instructions will focus on `bld` for convenience.
@@ -56,7 +56,7 @@ You'll see the welcome message with a list of commands that are supported, for
 instance:
 
 ```
-Welcome to RIFE2 bld 1.5.22.
+Welcome to RIFE2 bld 1.6.0.
 
 The RIFE2 CLI provides its features through a series of commands that
 perform specific tasks. The help command provides more information about
@@ -67,8 +67,9 @@ Usage : help [command]
 The following commands are supported.
 
   create        Creates a new RIFE2 project
-  create-base   Creates a new Java project with minimal commands
-  create-blank  Creates a new blank Java project
+  create-base   Creates a new baseline Java project with minimal commands
+  create-blank  Creates a new blank Java project with standard commands
+  create-lib    Creates a new Java library with minimal commands
   help          Provides help about any of the other commands
   upgrade       Upgrades the bld wrapper to the latest version
   version       Outputs the version of the build system
