@@ -49,8 +49,9 @@ The following commands are supported.
 > more commands get added, or that existing commands get changed.
 
 > **TIP:** `bld` searches for an existing command when there's no exact match,
-> meaning that `bld updates` can be `bld update`, or even `bld ud`. As long as
-> there's no ambiguity about which command to use, it will be executed.
+> meaning that `bld updates` could be `bld update`, or even `bld ud`, or
+> `bld download purge` could be `bld do pur`. As long as there's no ambiguity
+> about which command to use, it will be executed.
 
 ## Compile and run
 
