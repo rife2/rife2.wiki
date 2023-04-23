@@ -56,10 +56,10 @@ not successful, then the scheduler automatically reschedules it so that it
 can be tried again. The re-schedule delay is by default 1 second, but by
 overriding the `getRescheduleDelay` method, each executor can change this.
 
-Now, let's register the executor with the scheduler:
+Now, let's register the executor with a scheduler:
 
 ```java
-var scheduler = scheduling.getScheduler();
+var scheduler = scheduling.createScheduler();
 var executor = new CounterExecutor();
 scheduler.addExecutor(executor);
 ```

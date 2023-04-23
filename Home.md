@@ -68,6 +68,7 @@ documentation with many more details.**
 * Workflow Engine
   * [Workflow Continuations](Workflow-Continuations) 
   * [Work Coordination](Work-Coordination)
+* [Config](Config.md)
 * [Scheduler](Scheduler)
 * [Resource Abstraction](Resource-Abstraction)
 * Build tool `bld`

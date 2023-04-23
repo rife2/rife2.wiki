@@ -9,6 +9,8 @@ Context](Elements), the following annotations are available:
 ```java
 @ActiveSite                // sets active site
 @Body                      // sets request body
+@Config                    // sets a config parameter or list with field name
+@Config("foo")             // sets a config parameter or list with provided name
 @Cookie                    // sets value of cookie with field name
 @Cookie("foo")             // sets value of cookie with provided name
 @FileUpload                // sets uploaded file with field name

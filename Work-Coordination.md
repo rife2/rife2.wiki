@@ -116,4 +116,4 @@ in the RIFE2 GitHub repository.
 
 ---
 
-*Next learn more about [Scheduler](Scheduler)*
+*Next learn more about [Config](Config)*

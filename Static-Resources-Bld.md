@@ -61,8 +61,9 @@ and automatically passes through any request that matches a collection of
 suffixes.
 
 This is the default list: 
-> arj, avi, bmp, class, css, gif, gz, htc, htm, html, ico, jar, jpeg, jpg, js, 
-> m4a, mp3, mp4, mpg, ogg, png, swf, ttf, otf, txt, wav, wma, z, zip
+> aac, arj, avi, bmp, class, css, flac, gif, gz, htc, htm, html, ico, jar, jpeg,
+> jpg, js, m4a, mov, mp3, mp4, mpg, ogg, otf, png, svg, swf, ttf, txt, wav, wma, z,
+> zip
 
 If you need to add more types or remove some, you can tweak this list yourself
 by using `RifeConfig.engine().setPassThroughSuffixes()`

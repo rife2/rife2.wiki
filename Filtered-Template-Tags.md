@@ -14,6 +14,7 @@ These are the filtered value tags that are supported by the RIFE2 web engine:
 ```html
 <!--v webapp:rootUrl/-->            // the root URL of your web app deployment
 <!--v server:rootUrl/-->            // the root URL of your servlet container
+<!--v config:[name]/-->             // value of config parameter [name]
 <!--v context:pathInfo/-->          // the path info of the request
 <!--v context:paramRandom/-->       // a random query parameter for the deployment
 <!--v context:paramContId/-->       // query parameter with active continuation ID
