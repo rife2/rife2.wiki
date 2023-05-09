@@ -33,7 +33,7 @@ bld.downloadExtensionJavadoc=false
 bld.extensions=com.uwyn.rife2:bld-antlr4:1.0.0
 bld.repositories=MAVEN_CENTRAL,RIFE2_RELEASES
 rife2.downloadLocation=
-rife2.version=1.6.2
+rife2.version=1.6.3
 ```
 
 Let's go over the properties:

@@ -40,11 +40,11 @@ public class MyappBuild extends WebProject {
         downloadSources = true;
         repositories = List.of(MAVEN_CENTRAL, RIFE2_RELEASES);
         scope(compile)
-            .include(dependency("com.uwyn.rife2", "rife2", version(1,6,2)));
+            .include(dependency("com.uwyn.rife2", "rife2", version(1,6,3)));
         scope(test)
-            .include(dependency("org.jsoup", "jsoup", version(1,15,4)))
-            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,9,2)))
-            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,9,2)));
+            .include(dependency("org.jsoup", "jsoup", version(1,16,1)))
+            .include(dependency("org.junit.jupiter", "junit-jupiter", version(5,9,3)))
+            .include(dependency("org.junit.platform", "junit-platform-console-standalone", version(1,9,3)));
         scope(standalone)
             .include(dependency("org.eclipse.jetty", "jetty-server", version(11,0,15)))
             .include(dependency("org.eclipse.jetty", "jetty-servlet", version(11,0,15)))
@@ -61,8 +61,8 @@ public class MyappBuild extends WebProject {
 ```
 
 > **NOTE:** `bld` supports different ways to describe dependencies,
-> `dependency("com.uwyn.rife2", "rife2", version(1,6,2))` can for instance also
-> be written as `dependency("com.uwyn.rife2:rife2:1.6.2")`. Which format you use,
+> `dependency("com.uwyn.rife2", "rife2", version(1,6,3))` can for instance also
+> be written as `dependency("com.uwyn.rife2:rife2:1.6.3")`. Which format you use,
 > is a matter of personal taste.
 
 ## Where does `bld` fit?
