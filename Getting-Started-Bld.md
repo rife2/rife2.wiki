@@ -1,11 +1,12 @@
 ## Install bld
 
-RIFE2's build tool `bld` is integrated into the RIFE2 jar.  
+RIFE2's build tool `bld` is fully self-contained in its own jar.
+
 It's not required to install `bld` because it can be launched by executing the
-RIFE2 jar as such:
+bld jar as such:
 
 ```bash
-java -jar rife2-1.6.3.jar
+java -jar bld-1.7.0.jar
 ```
 
 Alternatively, if you want to have `bld` easily accessible from your shell,
@@ -15,13 +16,18 @@ you can also install it with Homebrew:
 brew install rife2/tools/bld
 ```
 
-You can also download the `rife2-1.6.3-bld.zip` archive from the
-[latest RIFE2 release](https://github.com/rife2/rife2/releases/latest) and
+Or with SDKMAN!:
+
+```bash
+sdk install bld
+```
+
+You can also download the `bld-1.7.0.zip` archive from the
+[latest release](https://github.com/rife2/bld/releases/latest) and
 change your environment so that the `bin` directory is added to your `PATH`.
 
-Typing `java -jar rife2-1.6.3.jar` or `bld` is interchangeable, they
-take the same arguments. These instructions will focus on `bld` for
-convenience.
+Typing `java -jar bld-1.7.0.jar` or `bld` is interchangeable, they
+take the same arguments. These instructions will focus on `bld` for convenience.
 
 ## Create your application
 
@@ -29,7 +35,7 @@ To create a new application with the package `hello` and the name `app`,
 simply type:
 
 ```shell
-bld create hello app
+bld create-rife2 hello app
 ```
 
 Everything required to run and test your RIFE2 application was already
