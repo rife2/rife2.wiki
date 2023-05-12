@@ -1,6 +1,6 @@
 ## Install bld
 
-RIFE2's build tool `bld` is fully self-contained in its own jar.
+RIFE2's [build tool `bld`](https://github.com/rife2) is fully self-contained in its own jar.
 
 It's not required to install `bld` because it can be launched by executing the
 bld jar as such:
