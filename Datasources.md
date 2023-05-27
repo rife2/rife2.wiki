@@ -72,6 +72,31 @@ The initial database connection will only be made and the pool will only be
 initialized when a connection is obtained for the first time. The `Datasource`
 instantiation only stores the connection parameters.
 
+## Using a JNDI Datasource
+
+Using JNDI, a RIFE2 web application can access a JDBC connection pool.
+
+For example, to access a JNDI global resource in [Tomcat](https://tomcat.apache.org/tomcat-10.1-doc/jndi-resources-howto.html), add the following to `src/main/java/hello/AppSite.java`:
+
+```java
+var initContext = new InitialContext();
+var envContext = (javax.naming.Context) initContext.lookup("java:/comp/env");
+var ds = (javax.sql.DataSource) envContext.lookup("jdbc/myJdbc");
+Datasource datasource = new Datasource(ds, 0);
+```
+
+Then add the following to: `src/main/webapp/WEB-INF/web.xml`
+
+```xml
+<resource-ref>
+    <description>JDBC Connection Pool</description>
+    <res-ref-name>jdbc/nyJdbc</res-ref-name>
+    <res-type>javax.sql.DataSource</res-type>
+    <res-auth>Container</res-auth>
+</resource-ref>
+```
+
+
 ## Supported databases
 
 RIFE2 supports several databases. Here's an overview of them with their
