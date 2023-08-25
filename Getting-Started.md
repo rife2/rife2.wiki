@@ -27,7 +27,7 @@ Bld works with auto-completion in your IDE and gives you full control over your
 build process without having to learn an enterprise-level tool or a new
 programming language. 
 
-[Get started with Bld](Getting-Started-Bld)
+[Get started with bld](Getting-Started-Bld)
 
 ### Gradle build tool
 
