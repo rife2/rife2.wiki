@@ -296,8 +296,8 @@ checked for changes and be automatically parsed again and reloaded while your ap
 is running.
 
 All that's necessary is to ensure that the templates are accessible through your
-runtime classpath. When you use the RIFE2 Gradle plugin, this is automatically
-set up for you.
+runtime classpath. When you use the RIFE2 Gradle plugin or a
+[bld](https://rife2.com/bld) created project, this is automatically set up for you.
 
 ---
 
