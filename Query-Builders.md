@@ -75,12 +75,18 @@ again, an exception will trigger because the structure already exists. You'll
 notice that RIFE2 provides an easy-to-read default error page that makes it
 convenient to debug during development.
 
-Try it out by starting the app with Gradle and visiting
+Try it out by starting the app with Gradle or [bld](https://rife2.com/bld) and visiting
 [http://localhost:8080/install](http://localhost:8080/install) in your browser.
 
 
 ```shell
-gradle run
+./gradlew run
+```
+
+or
+
+```shell
+./bld run
 ```
 
 ## Remove the database structure
