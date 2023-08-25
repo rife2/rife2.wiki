@@ -3,10 +3,12 @@ offers much more flexibility and makes it possible to assert conditions based
 on the site structure, routing and the templates that have been used.
 To provide HTML parsing and DOM manipulation, RIFE2 relies on [jsoup](https://jsoup.org).
 
-## Update your Gradle project for testing
+## Update your Gradle or bld project for testing
 
 In order to use all the RIFE2 testing features, you might want to add jsoup as
 a test dependency to your project.
+
+### Gradle
 
 Edit `app/build.gradle.kts` and add the jsoup dependency:
 
@@ -14,9 +16,19 @@ Edit `app/build.gradle.kts` and add the jsoup dependency:
 ```kotlin
 dependencies {
     // ...
-    testImplementation("org.jsoup:jsoup:1.15.3")
+    testImplementation("org.jsoup:jsoup:1.16.1")
     // ...
 }
+```
+
+### bld
+
+Edit `src/bld/java/hello/AppBuild.java` and add the jsoup dependency:
+
+```java
+scope(provided)
+    .include(dependency("org.jsoup", "jsoup", version(1,16,1)))
+
 ```
 
 To test your web application, you need to have an instance of a `Site` that
@@ -46,9 +58,13 @@ class HelloTest {
 
 Now run the test with Gradle:
 
-`gradle clean test`
+`./gradlew clean test`
 
-You'll see:
+or bld:
+
+`./bld clean test`
+
+You'll see something like:
 
 ```
 > Task :app:test FAILED
@@ -71,9 +87,13 @@ It turns out we had a typo in the test assertion, let's fix that:
 
 Now when you run your testsuite again:
 
-`gradle clean test`
+`./gradlew clean test`
 
-You'll see:
+or
+
+`./bld clean test`
+
+You'll see something like:
 
 ```
 BUILD SUCCESSFUL
