@@ -21,7 +21,7 @@ dependencies {
 }
 ```
 
-### bld
+### Bld
 
 - Edit `src/bld/java/hello/AppBuild.java` and add the jsoup dependency:
 
