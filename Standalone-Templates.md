@@ -78,7 +78,9 @@ template classes.
 
 ### [Bld](https://rife2.com/bld)
 
-`./bld precompile`
+```shell
+./bld precompile
+```
 
 ### Gradle
 
