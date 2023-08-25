@@ -32,7 +32,7 @@ Time moves quickly in the hosting world, but today (01/01/2023) Hetzner's
 solution has my preference. Below is a concise write-up with how you can get
 from zero to a deployed SSL protected site running RIFE2. I'm taking a few
 shortcuts, as it's not really recommended to run in production straight from
-Gradle. However, installing a dedicated servlet container and deploying war
+Gradle or [bld](https://rife2.com/bld). However, installing a dedicated servlet container and deploying war
 files is currently out of scope of this document.
 
 Let's get started!
@@ -80,7 +80,7 @@ apt -y install openjdk-17-jdk-headless nginx snapd
 
 This will update all the packages your server knows about, install the Java JDK,
 nginx that we'll use as a remote proxy and snapd that we'll use to install
-cerbot for a free SSL certificate.
+certbot for a free SSL certificate.
 
 ### Create a new user account and start the server
 
@@ -101,7 +101,7 @@ Let's check out the RIFE2 sources and start the built-in examples:
 ```shell
 git clone https://github.com/rife2/rife2.git
 cd rife2
-./gradlew run
+./bld run
 ```
 
 Now open a web browser and point it to the IP address of your server and port
@@ -111,20 +111,20 @@ You should see the index page of all RIFE2 examples and be able to click through
 them to try them out.
 
 You'll notice that your console is currently stalled and that you don't see the
-regular prompt, that's because Gradle is running the embedded RIFE2 server as
+regular prompt, that's because [bld](https://rife2.com/bld) is running the embedded RIFE2 server as
 a foreground process. Press `ctrl+c` to stop the foreground process, and type in
 the following to start the same thing in the background:
 
 ```shell
-nohup ./gradlew run > build.log 2>&1 < /dev/null &
+nohup ./bld run > build.log 2>&1 < /dev/null &
 ```
 
 > **NOTE:** This is not the recommended way to run a production web server, but
 > it will do for this example. Instead of running the web application with
-> gradle, you might want to look into installing Jetty or Tomcat, and deploying
-> the web application's war archive to that servlet container. Most servlet
-> containers also default to port 8080, so all the other instructions here
-> should apply.
+> [bld](https://rife2.com/bld), you might want to look into installing Jetty 
+> or Tomcat, and deploying the web application's war archive to that servlet
+> container. Most servlet containers also default to port 8080, so all the other
+> instructions here should apply.
 
 ### Configure nginx as a reverse proxy
 
@@ -132,7 +132,7 @@ Your web server is now running on port 8080, but you'll want your visitors to
 be able to access your website without adding that port number. There are
 several solutions to handle this, I tend to gravitate towards setting up a
 reverse proxy that passes on the requests. This can for instance come in handy
-later if you have other web servers running on the same machine with other port
+later, if you have other web servers running on the same machine with other port
 numbers.
 
 Log out of the `jetty` user and go back to the `root` using by pressing `ctrl+d`.
