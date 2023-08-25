@@ -44,6 +44,15 @@ Hello World
 All that's needed for this to work is to include the RIFE2 jar on the
 classpath.
 
+In [bld](https://rife2.com/bld):
+
+If the project was created by bld, the dependency is already included, otherwise:
+
+```java
+scope(compile)
+    .include(dependency("com.uwyn.rife2", "rife2", "1.7.0"));
+```
+
 In Gradle:
 ```kotlin
 implementation("com.uwyn.rife2:rife2:1.7.0")
@@ -66,6 +75,12 @@ When you package your application, you'll probably want to include the template
 This can be easily done by excluding the template files from your jar package
 creation and using the RIFE2's `TemplateDeployer` class to generate all the
 template classes.
+
+### [Bld](https://rife2.com/bld)
+
+`./bld precompile`
+
+### Gradle
 
 If you're using the RIFE2 Gradle plugin, you can enable template pre-compilation
 by indicating which template types you want this to happen for. You can edit
