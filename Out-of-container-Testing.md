@@ -10,7 +10,7 @@ a test dependency to your project.
 
 ### Gradle
 
-Edit `app/build.gradle.kts` and add the jsoup dependency:
+- Edit `app/build.gradle.kts` and add the jsoup dependency:
 
 
 ```kotlin
@@ -23,7 +23,7 @@ dependencies {
 
 ### bld
 
-Edit `src/bld/java/hello/AppBuild.java` and add the jsoup dependency:
+- Edit `src/bld/java/hello/AppBuild.java` and add the jsoup dependency:
 
 ```java
 scope(provided)
