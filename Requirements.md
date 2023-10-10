@@ -2,7 +2,7 @@ RIFE2 requires Java JDK and JRE 17.
 
 No other dependencies are necessary except for specific situations:
 
-* Running standalone without servlet container requires Jetty 11.x
+* Running standalone without servlet container requires Jetty 11.x or Tomcat 10.1.x
 * HTML parsing support for the out-of-container testing framework requires
   JSoup 1.15.x
 * TIFF image support in the content management framework requires ImageJ v1.15.x

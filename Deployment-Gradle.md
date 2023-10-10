@@ -1,6 +1,6 @@
-While it's possible to run a RIFE2 application with the embedded Jetty server
-in production, it's quite likely that you might want to create a standard `war`
-archive and deploy your application to another servlet container.
+While it's possible to run a RIFE2 application with the embedded Jetty (or Tomcat)
+server in production, it's quite likely that you might want to create a standard
+`war`archive and deploy your application to another servlet container.
 
 The good news is that you don't need to change anything to your code at all!
 
