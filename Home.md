@@ -13,7 +13,7 @@ of the footprint and with even greater developer productivity than before.
 RIFE2 is created by Geert Bevin, one of the first Java Champions and speaker at
 many Java conferences.
  
-**You can find a [collection of concise examples](https://github.com/rife2/rife2/tree/main/app/src/main)
+**You can find a [collection of concise examples](https://github.com/rife2/rife2/tree/main/examples/main)
  in the RIFE2 GitHub repository.**  
 **The RIFE2 [Javadocs](https://rife2.github.io/rife2/) complement this
 documentation with many more details.**

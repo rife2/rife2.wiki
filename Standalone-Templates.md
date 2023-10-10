@@ -50,12 +50,12 @@ If the project was created by bld, the dependency is already included, otherwise
 
 ```java
 scope(compile)
-    .include(dependency("com.uwyn.rife2", "rife2", "1.7.0"));
+    .include(dependency("com.uwyn.rife2", "rife2", "1.7.2"));
 ```
 
 In Gradle:
 ```kotlin
-implementation("com.uwyn.rife2:rife2:1.7.0")
+implementation("com.uwyn.rife2:rife2:1.7.2")
 ```
 
 In Maven:
@@ -63,7 +63,7 @@ In Maven:
 <dependency>
   <groupId>com.uwyn.rife2</groupId>
   <artifactId>rife2</artifactId>
-  <version>1.7.0</version>
+  <version>1.7.2</version>
 </dependency>
 ```
 
@@ -92,7 +92,7 @@ by indicating which template types you want this to happen for. You can edit
 import com.uwyn.rife2.gradle.TemplateType.*
 //...
 rife2 {
-    version.set("1.7.0")
+    version.set("1.7.2")
     uberMainClass.set("hello.AppUber")
     useAgent.set(true)
     precompiledTemplateTypes.add(HTML)

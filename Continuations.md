@@ -147,13 +147,25 @@ to enable continuations support, it's necessary to launch your JVM with the
 RIFE2 agent jar. This is distributed with the regular Maven artifact and uses
 the `agent` classifier.
 
-The RIFE2 Gradle plugin has support for activating the agent, simply edit
+If you use `bld`, activating the agent is easy, just call `useRife2Agent(version)` in
+your project file:
+
+```java
+public class MyappBuild extends WebProject {
+    public MyappBuild() {
+        useRife2Agent(version(1,7,2));
+        //...
+    }
+}
+```
+
+The RIFE2 Gradle plugin also has support for activating the agent, simply edit
 `app/build.gradle.kts` and enable the option:
 
 ```kotlin
 //...
 rife2 {
-    version.set("1.7.0")
+    version.set("1.7.2")
     uberMainClass.set("hello.AppUber")
     useAgent.set(true)
 }

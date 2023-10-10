@@ -12,7 +12,7 @@ GitHub status badge that reports the number of passed and failed tests in your p
 **Pokemon Search**: https://github.com/bowbahdoe/rife2-pokemon  
 *Topics*: custom bld commands, tailwind, htmx, testing, json, ajax
 
-**RIFE2 examples**: https://github.com/rife2/rife2/tree/main/app/src  
+**RIFE2 examples**: https://github.com/rife2/rife2/tree/main/examples/main  
 *Topics*: most RIFE2 topics in this manual
 
 ---
