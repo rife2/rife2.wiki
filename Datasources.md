@@ -115,28 +115,28 @@ dependency and datasource details:
 
 * **PostgreSQL** ([Website](https://www.postgresql.org))  
   Dependency:  
-  `runtimeOnly("org.postgresql:postgresql:42.5.4")`  
+  `runtimeOnly("org.postgresql:postgresql:42.6.0")`  
   Datasource:  
   `("org.postgresql.Driver", "jdbc:postgresql://localhost:5432/db", "user", "pw", 5)`
 
 
 * **MariaDB** ([Website](https://mariadb.org))  
   Dependency:  
-  `runtimeOnly("org.mariadb.jdbc:mariadb-java-client:3.1.2")`  
+  `runtimeOnly("org.mariadb.jdbc:mariadb-java-client:3.2.0")`  
   Datasource:  
   `(org.mariadb.jdbc.Driver", "jdbc:mariadb://localhost:3306/db", "user", "pw"", 5)`
 
 
 * **MySQL** ([Website](https://www.mysql.com))  
   Dependency:  
-  `runtimeOnly("mysql:mysql-connector-java:8.0.32")`  
+  `runtimeOnly("mysql:mysql-connector-java:8.1.0")`  
   Datasource:  
   `(com.mysql.cj.jdbc.Driver", "jdbc:mysql://localhost:3306/db", "user", "pw"", 5)`
 
 
 * **Oracle** ([Website](https://www.oracle.com/database/technologies/))  
   Dependency:  
-  `runtimeOnly("com.oracle.database.jdbc:ojdbc11:21.9.0.0")`  
+  `runtimeOnly("com.oracle.database.jdbc:ojdbc11:23.3.0.23.09")`  
   Datasource:  
   `("oracle.jdbc.OracleDriver", "jdbc:oracle:thin:@localhost:1521/XEPDB1", "user", "pw", 5)`
 
@@ -151,14 +151,14 @@ dependency and datasource details:
 
 * **H2 Database** ([Website](http://h2database.com/html/main.html))  
   Dependency:  
-  `runtimeOnly("com.h2database:h2:2.1.214")`  
+  `runtimeOnly("com.h2database:h2:2.2.224")`  
   Datasource:  
   `("org.h2.Driver", "jdbc:h2:./embedded_dbs/h2/hello", "sa", "", 5)`
 
 
 * **HSQLDB** ([Website](http://hsqldb.org))  
   Dependency:  
-  `runtimeOnly("org.hsqldb:hsqldb:2.7.1")`  
+  `runtimeOnly("org.hsqldb:hsqldb:2.7.2")`  
   Datasource:  
   `("org.hsqldb.jdbcDriver", "jdbc:hsqldb:.", "sa", "", 5)`
 
