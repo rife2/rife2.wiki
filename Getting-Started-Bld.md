@@ -1,12 +1,12 @@
 ## Install bld
 
-RIFE2's [build tool `bld`](https://github.com/rife2) is fully self-contained in its own jar.
+RIFE2's [build tool `bld`](https://rife2.com/bld) is fully self-contained in its own jar.
 
 It's not required to install `bld` because it can be launched by executing the
 bld jar as such:
 
 ```bash
-java -jar bld-1.7.4.jar
+java -jar bld-1.7.5.jar
 ```
 
 Alternatively, if you want to have `bld` easily accessible from your shell,
@@ -22,11 +22,11 @@ Or with SDKMAN!:
 sdk install bld
 ```
 
-You can also download the `bld-1.7.4.zip` archive from the
+You can also download the `bld-1.7.5.zip` archive from the
 [latest release](https://github.com/rife2/bld/releases/latest) and
 change your environment so that the `bin` directory is added to your `PATH`.
 
-Typing `java -jar bld-1.7.4.jar` or `bld` is interchangeable, they
+Typing `java -jar bld-1.7.5.jar` or `bld` is interchangeable, they
 take the same arguments. These instructions will focus on `bld` for convenience.
 
 ## Create your application
@@ -50,7 +50,7 @@ cd app
 ## Take a look at the build file
 
 RIFE2's `bld` fully leverages Java for your build process, you can read about it
-in more detail in the [dedicated section](What-Is-Bld) about `bld`. For now,
+in more detail in the [dedicated `bld` manual](https://github.com/rife2/bld/wiki). For now,
 please note that your build logic is located at `src/bld/java/hello/AppBuild.java`.
 
 ## A RIFE2 Hello World web application
@@ -93,7 +93,7 @@ Compile the project and start the server:
 
 ## Visit your web application
 
-Open [http://localhost:8080](http://localhost:8080) in your browser.
+Open [http://localhost:8080/hello](http://localhost:8080/hello) in your browser.
 
 ---
 *Next learn about [Deployment](Deployment-Bld)*

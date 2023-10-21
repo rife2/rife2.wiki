@@ -90,7 +90,7 @@ public class AppBuild extends WebProject {
 ```
 
 The dedicated main class allows you to continue to run your application in
-development mode with Gradle and also have the embedded Jetty container find the
+development mode with `bld` and also have the embedded Jetty container find the
 static resources when they're included in a jar, you'll just have to tell RIFE2
 that the static resource base is different.
 

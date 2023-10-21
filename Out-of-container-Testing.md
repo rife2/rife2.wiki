@@ -3,32 +3,31 @@ offers much more flexibility and makes it possible to assert conditions based
 on the site structure, routing and the templates that have been used.
 To provide HTML parsing and DOM manipulation, RIFE2 relies on [jsoup](https://jsoup.org).
 
-## Update your Gradle or [bld](https://rife2.com/bld) project for testing
+## Update your [bld](https://rife2.com/bld) or gradle project for testing
 
 In order to use all the RIFE2 testing features, you might want to add jsoup as
 a test dependency to your project.
-
-### Gradle
-
-- Edit `app/build.gradle.kts` and add the jsoup dependency:
-
-
-```kotlin
-dependencies {
-    // ...
-    testImplementation("org.jsoup:jsoup:1.16.1")
-    // ...
-}
-```
 
 ### Bld
 
 - Edit `src/bld/java/hello/AppBuild.java` and add the jsoup dependency:
 
 ```java
-scope(provided)
-    .include(dependency("org.jsoup", "jsoup", version(1,16,1)))
+scope(test)
+    .include(dependency("org.jsoup", "jsoup", version(1,16,2)))
 
+```
+
+### Gradle
+
+- Edit `app/build.gradle.kts` and add the jsoup dependency:
+
+```kotlin
+dependencies {
+    // ...
+    testImplementation("org.jsoup:jsoup:1.16.2")
+    // ...
+}
 ```
 
 To test your web application, you need to have an instance of a `Site` that
@@ -56,25 +55,58 @@ class HelloTest {
 }
 ```
 
-Now run the test with Gradle:
+> **TIP** : You can find many more [testing examples](https://github.com/rife2/rife2/blob/main/examples/test/java/rife/HelloTest.java) in the RIFE2 GitHub repository.
 
-`./gradlew clean test`
-
-or bld:
+Now run the test with `bld`:
 
 `./bld clean test`
+
+or gradle:
+
+`./gradlew clean test`
 
 You'll see something like:
 
 ```
-> Task :app:test FAILED
+Test plan execution started. Number of static tests: 1
+╷
+├─ JUnit Jupiter
+│  ├─ AppTest
+│  │  ├─ verifyHelloWorld()
+│  │  │       tags: []
+│  │  │   uniqueId: [engine:junit-jupiter]/[class:hello.AppTest]/[method:verifyHelloWorld()]
+│  │  │     parent: [engine:junit-jupiter]/[class:hello.AppTest]
+│  │  │     source: MethodSource [className = 'hello.AppTest', methodName = 'verifyHelloWorld', methodParameterTypes = '']
+│  │  │     caught: org.opentest4j.AssertionFailedError: expected: <Hello Wold> but was: <Hello World>
+│  │  │                 at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+│  │  │                 at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+│  │  │                 at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+│  │  │                 at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+│  │  │                 at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+│  │  │                 at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1141)
+│  │  │                 at hello.AppTest.verifyHelloWorld(AppTest.java:11)
+│  │  │                 at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+│  │  │                 at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+│  │  │                 at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+│  │  │   duration: 33 ms
+│  │  │     status: ✘ FAILED
+│  └─ AppTest finished after 42 ms.
+└─ JUnit Jupiter finished after 51 ms.
+Test plan execution finished. Number of all tests: 1
 
-HelloTest > verifyHelloWorld() FAILED
-    org.opentest4j.AssertionFailedError at AppTest.java:11
-
-1 test completed, 1 failed
-
-FAILURE: Build failed with an exception.
+Test run finished after 64 ms
+[         2 containers found      ]
+[         0 containers skipped    ]
+[         2 containers started    ]
+[         0 containers aborted    ]
+[         2 containers successful ]
+[         0 containers failed     ]
+[         1 tests found           ]
+[         0 tests skipped         ]
+[         1 tests started         ]
+[         0 tests aborted         ]
+[         0 tests successful      ]
+[         1 tests failed          ]
 ```
 
 It turns out we had a typo in the test assertion, let's fix that:
@@ -87,16 +119,43 @@ It turns out we had a typo in the test assertion, let's fix that:
 
 Now when you run your testsuite again:
 
-`./gradlew clean test`
+`./bld clean test`
 
 or
 
-`./bld clean test`
+`./gradlew clean test`
 
 You'll see something like:
 
 ```
-BUILD SUCCESSFUL
+Test plan execution started. Number of static tests: 1
+╷
+├─ JUnit Jupiter
+│  ├─ AppTest
+│  │  ├─ verifyHelloWorld()
+│  │  │       tags: []
+│  │  │   uniqueId: [engine:junit-jupiter]/[class:hello.AppTest]/[method:verifyHelloWorld()]
+│  │  │     parent: [engine:junit-jupiter]/[class:hello.AppTest]
+│  │  │     source: MethodSource [className = 'hello.AppTest', methodName = 'verifyHelloWorld', methodParameterTypes = '']
+│  │  │   duration: 29 ms
+│  │  │     status: ✔ SUCCESSFUL
+│  └─ AppTest finished after 38 ms.
+└─ JUnit Jupiter finished after 46 ms.
+Test plan execution finished. Number of all tests: 1
+
+Test run finished after 60 ms
+[         2 containers found      ]
+[         0 containers skipped    ]
+[         2 containers started    ]
+[         0 containers aborted    ]
+[         2 containers successful ]
+[         0 containers failed     ]
+[         1 tests found           ]
+[         0 tests skipped         ]
+[         1 tests started         ]
+[         0 tests aborted         ]
+[         1 tests successful      ]
+[         0 tests failed          ]
 ```
 
 Hurray!!!

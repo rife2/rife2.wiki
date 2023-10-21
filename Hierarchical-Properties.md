@@ -89,7 +89,7 @@ public class AppSite extends Site {
 This can allow you to for instance switch between different setups without
 having to maintain separate configuration files, but as you can see it also
 allows your `Site` (and any other `Router`), to set their own properties. In
-the example about, the site sets a property that indicates whether logging
+the example above, the site sets a property that indicates whether logging
 should be activated or not.
 
 ## Properties when not deployed
@@ -102,7 +102,7 @@ just transparently work with whatever hierarchy that is provided to them.
 
 ### Embedded server
 
-When you're running standalone with the embedded Jetty server:
+When you're running standalone with the embedded Jetty or Tomcat server:
 
 ```
     Element Router

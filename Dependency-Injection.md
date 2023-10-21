@@ -91,8 +91,8 @@ the root of the hierarchy of elements, routers, ... That usually makes the
 `Site` a perfect candidate to contain application-wide services.
 
 Elements can use the `@ActivateSite` field annotation to have the site instance
-injected, and the field can use any class that is extended or interface that is
-implemented by your site.
+injected, and the annotated field can use any class that is extended or interface
+that is implemented by your site.
 
 For example, consider these service and service provider interfaces:
 
@@ -263,8 +263,7 @@ public class HelloDependencyInjection extends Site {
 }
 ```
 
-
-You can find a [complete example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloDependencyInjection.java)
+> **TIP** : You can find a [complete example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloDependencyInjection.java)
 of these dependency injection techniques in the RIFE2 GitHub repository.
 
 ---

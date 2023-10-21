@@ -53,7 +53,7 @@ Hello World, Unknown
 ```
 
 Now, pass in a value through a query parameter:
-[http://localhost:8080/hello?Joe](http://localhost:8080/hello?Joe).
+[http://localhost:8080/hello?name=Joe](http://localhost:8080/hello?name=Joe).
 
 As expected, you'll see:
 
@@ -100,6 +100,10 @@ from the request. Some of the annotations support a `flow` parameter that allows
 state to also flow out from your element fields into the response, or to be
 bidirectional and flow both in and out.
 
+> **NOTE** : the RIFE2 element data flow is described from the perspective of the
+> web application running on the server, not from the perspective of the web browser
+> or the visitor.
+
 ### Cookie data flow
 
 For example, you could add a `counter` cookie to the `HelloWorld` element class
@@ -116,8 +120,14 @@ public class HelloWorld implements Element {
 }
 ```
 
+> **TIP** : You can find this [cookie flow example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloCookieFlow.java) in the RIFE2 GitHub repository.
+
 In the example above, the `counter` cookie field will be filled in when a
-cookie of that name was sent with the request
+cookie of that name was sent with the request.
+
+> **NOTE** : If you're following along with the example code, make sure to
+> remove the path info mapping from the route and restore it to a regular
+> get request: `get("/hello", HelloWorld.class);`
 
 Let's step through what happens in the example above when you visit the
 element:
@@ -193,6 +203,8 @@ public class HelloParameterFlow extends Site {
     // public static void main ...
 }
 ```
+
+> **TIP** : You can find this [parameter flow example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloParameterFlow.java) in the RIFE2 GitHub repository.
 
 Let's step through what happens in the example above:
 

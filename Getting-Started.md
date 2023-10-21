@@ -22,7 +22,7 @@ You have several options to start a new project:
 ### RIFE2's bld tool
 
 Get the complete RIFE2 experience by using `bld`.  
-Bld is an integrated pure-Java build system that's easy to understand.  
+Bld is a pure-Java build system that's easy to understand.  
 Bld works with auto-completion in your IDE and gives you full control over your
 build process without having to learn an enterprise-level tool or a new
 programming language. 

@@ -20,7 +20,7 @@ public class AppSite extends Site {
 ```
 
 The `setup()` method is called immediately after your site is being registered,
-you can think of it as equivalent to a being constructor, with the advantage
+you can think of it as being equivalent to a constructor, with the advantage
 that `setup()` can be implemented in an anonymous inner class when nesting
 routers.  This means that you can create your routes in a constructor but also
 as fields.
@@ -49,6 +49,8 @@ public class AppSite extends Site {
 }
 ```
 
+> **TIP** : You can find this [link example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloLink.java) in the RIFE2 GitHub repository.
+
 The `c.urlFor(hello)` call takes the `hello` route field and generates an
 absolute URL towards it, using the active context.
 
@@ -72,6 +74,7 @@ One of the most brittle aspects of web application development is typing links
 and URLs as text literals, without anything guaranteeing that they remain
 correct when your routes change or when you deploy your application in different
 web application contexts.
+
 RIFE2's routing API allows all your application links to be generated correctly
 without any effort on your behalf.
 
@@ -99,6 +102,8 @@ public class AppSite extends Site {
     // public static void main ...
 }
 ```
+
+> **TIP** : You can find this [route group example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloGroup.java) in the RIFE2 GitHub repository.
 
 When you visit [http://localhost:8080/group/hello](http://localhost:8080/group/hello),
 in your browser you'll see:
@@ -159,6 +164,8 @@ public class AppSite extends Site {
     // public static void main ...
 }
 ```
+
+> **TIP** : You can find this [error handling example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloErrors.java) in the RIFE2 GitHub repository.
 
 Try to visit [http://localhost:8080/treasure](http://localhost:8080/treasure),
 and you'll see:

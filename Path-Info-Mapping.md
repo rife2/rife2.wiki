@@ -79,6 +79,8 @@ public class AppSite extends Site {
 }
 ```
 
+> **TIP** : You can find this [path info example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloPathInfoMapping.java) in the RIFE2 GitHub repository.
+
 Both the URLs [http://localhost:8080/hello/Jimmy](http://localhost:8080/hello/Jimmy)
 and [http://localhost:8080/hello/Jimmy/John](http://localhost:8080/hello/Jimmy/John)
 will now work.

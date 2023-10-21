@@ -9,12 +9,13 @@ gradle init
 # choose the following options:
 #   2. application
 #   3. java
-#   1. no - only one
-#   2. Kotlin DSL
-#   no new APIs
+#   no - only one
+#   1. Kotlin DSL
 #   4. JUnit Jupiter
 #   default project name
-#   default package name
+#   default package 
+#   target java - minimum 17
+#   new apis - no
 ```
 
 Edit `app/build.gradle.kts`, name your app's archive, version it and set up the
@@ -23,11 +24,11 @@ RIFE2 Gradle plugin:
 ```kotlin
 plugins {
     application
-    id("com.uwyn.rife2") version "1.0.8"
+    id("com.uwyn.rife2") version "1.1.0"
 }
 
 rife2 {
-    version.set("1.7.2")
+    version.set("1.7.3")
 }
 
 version = 1.0
@@ -38,7 +39,7 @@ base {
 // ...
 
 dependencies {
-    testImplementation("org.junit.jupiter:junit-jupiter:5.9.1")
+    testImplementation("org.junit.jupiter:junit-jupiter:5.10.0")
     // I removed the com.google.guava:guava dependency that Gradle added
 }
 
@@ -54,7 +55,7 @@ application {
 
 ## Create a RIFE2 Hello World web application
 
-Change the file `app/src/main/java/hello/AppSite.java` into:
+Create the file `app/src/main/java/hello/AppSite.java` with:
 
 ```java
 package hello;

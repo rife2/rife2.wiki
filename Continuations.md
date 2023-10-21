@@ -58,7 +58,7 @@ handle form
 ## The `pause()` method
 
 Whenever you want your element's execution to pause, you can use the `c.pause()`
-method. This will stop your element processing and send the HTTP response back.
+method. This will stop the processing of your element and send the HTTP response back.
 
 For example:
 
@@ -116,13 +116,15 @@ public class Counter implements Element {
 }
 ```
 
+> **TIP** : You can find this [counter example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloCounterContinuations.java) in the RIFE2 GitHub repository.
+
 The RIFE2 source repository also provides a [more involved example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloContinuations.java),
 that implements a number guessing game with continuations in a single element.
 
 > **NOTE** : Continuations have a limited lifespan, when it takes too long to
 > resume them, RIFE2 will automatically purge them. A continuation's maximum
 > duration and the purge task frequency can be configured through
-> `RifeConfig.engine()`
+> `RifeConfig.engine()`.
 
 ## The continuation lifecycle
 
@@ -148,12 +150,12 @@ RIFE2 agent jar. This is distributed with the regular Maven artifact and uses
 the `agent` classifier.
 
 If you use `bld`, activating the agent is easy, just call `useRife2Agent(version)` in
-your project file:
+your project“ file:
 
 ```java
 public class MyappBuild extends WebProject {
     public MyappBuild() {
-        useRife2Agent(version(1,7,2));
+        useRife2Agent(version(1,7,3));
         //...
     }
 }
@@ -165,7 +167,7 @@ The RIFE2 Gradle plugin also has support for activating the agent, simply edit
 ```kotlin
 //...
 rife2 {
-    version.set("1.7.2")
+    version.set("1.7.3")
     uberMainClass.set("hello.AppUber")
     useAgent.set(true)
 }
