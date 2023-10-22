@@ -3,7 +3,7 @@ offers much more flexibility and makes it possible to assert conditions based
 on the site structure, routing and the templates that have been used.
 To provide HTML parsing and DOM manipulation, RIFE2 relies on [jsoup](https://jsoup.org).
 
-## Update your [bld](https://rife2.com/bld) or gradle project for testing
+## Update your [bld](https://rife2.com/bld) or Gradle project for testing
 
 In order to use all the RIFE2 testing features, you might want to add jsoup as
 a test dependency to your project.

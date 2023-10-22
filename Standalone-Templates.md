@@ -78,6 +78,9 @@ template classes.
 
 ### [Bld](https://rife2.com/bld)
 
+If you're using `bld`, the standard `precompile` command does all the heavy lifting
+to generate the template classes into your target build directory:
+
 ```shell
 ./bld precompile
 ```

@@ -52,7 +52,7 @@ already cached it.
 
 You've already encountered the `route:` filtered value tag [previously](Bidirectional-Templates).
 
-When the `[field path]` is empty, it will generate the route towards the
+When the `[field path]` is empty, it will generate the URL towards the
 currently active route. This makes it very convenient to for instance specify
 HTML form `action` URLs.
 

@@ -88,7 +88,7 @@ both `get` and `post` requests.
 
 ```java
 public class AppSite extends Site {
-    Route hello = route("/hello", c -> {
+    Route hello = getPost("/hello", c -> {
         var t = c.template("HelloForm");
         switch (c.method()) {
             case GET -> t.setBlock("content", "form");
@@ -233,7 +233,7 @@ and block append tags that are explained below.
 ## Block value and block append tags
 
 You might have noticed that having `Hello World` in the `title` tag above might
-suitable for reuse across many pages, however the `title` tag itself is.
+not be suitable for reuse across many pages, however the `title` tag itself is.
 
 Let's change `common.html` to make that changeable:
 
@@ -296,8 +296,8 @@ checked for changes and be automatically parsed again and reloaded while your ap
 is running.
 
 All that's necessary is to ensure that the templates are accessible through your
-runtime classpath. When you use the RIFE2 Gradle plugin or a
-[bld](https://rife2.com/bld) created project, this is automatically set up for you.
+runtime classpath. When you use a [bld](https://rife2.com/bld) created project
+or the RIFE2 Gradle plugin, this is automatically set up for you.
 
 ---
 
