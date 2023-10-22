@@ -28,6 +28,15 @@ Java's JDBC API requires each database to be accessed through a dedicated driver
 The H2 Database is convenient in that the database itself is also written in
 Java and that a single dependency provides both the database and the driver.
 
+### `bld`
+
+- Edit `src/bld/java/hello/AppBuild.java` and add the H2 dependency:
+
+```java
+scope(provided)
+    .include(dependency("com.h2database", "h2", version(2,2,220)))
+```
+
 ### Gradle
 
 - Edit `app/build.gradle.kts` and add the H2 dependency:
@@ -38,15 +47,6 @@ dependencies {
     runtimeOnly("com.h2database:h2:2.2.220")
     // ...
 }
-```
-
-### [bld](https://rife2.com/bld)
-
-- Edit `src/bld/java/hello/AppBuild.java` and add the HD dependency:
-
-```java
-scope(provided)
-    .include(dependency("com.h2database", "h2", version(2,2,220)))
 ```
 
 Now edit `src/main/java/hello/AppSite.java` and create a RIFE2 `Datasource` to

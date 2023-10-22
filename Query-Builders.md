@@ -39,8 +39,8 @@ For example:
 new DbQueryManager(datasource).executeUpdate(createQuery);
 ```
 
-Let's now update our [name database example](Datasources) to have an element
-that allow you to create the database structure from a browser.
+Let's now update our [datasource example](Datasources) to have an element
+that allows you to create the database structure from a browser.
 
 Edit `src/main/java/hello/AppSite.java` and add in the new pieces:
 
@@ -68,6 +68,7 @@ public class AppSite extends Site {
     }
 }
 ```
+> **TIP** : You can find the full [database example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloDatabase.java) in the RIFE2 GitHub repository.
 
 The `install` route listens to the `/install` path, executes the `createQuery`
 to create the database table and prints out a success message. If you visit it
@@ -78,15 +79,14 @@ convenient to debug during development.
 Try it out by starting the app with Gradle or [bld](https://rife2.com/bld) and visiting
 [http://localhost:8080/install](http://localhost:8080/install) in your browser.
 
-
 ```shell
-./gradlew run
+./bld run
 ```
 
 or
 
 ```shell
-./bld run
+./gradlew run
 ```
 
 ## Remove the database structure
@@ -163,6 +163,9 @@ When the form is submitted, you'll need a route that handles the `post` request:
         c.print("<a href='" + c.urlFor(addForm) + "'>Add more</a><br>");
     });
 ```
+
+> **NOTE** : In order to simplify the example, the HTML construction is done with
+> strings. In reality you will likely use [templates](Bidirectional-Templates) instead.
 
 The `executeUpdate` method takes `insertQuery` as the first argument, and an
 instance of `PreparedStatementHandler` as the second. Most often, this can be

@@ -96,7 +96,7 @@ example:
 The rollback method of the `DbTransactionUserWithoutResult` class backs out of
 the transaction and undoes all the changes that were made.
 
-> **NOTE** : Be care to not use the regular JDBC rollback method. You might be
+> **NOTE** : Be careful to not use the regular JDBC rollback method. You might be
 > inside a nested RIFE2 transaction that has other logic executing after the
 > rollback. Using DbTransactionUser.rollback(), stops the execution of the
 > active DbTransactionUser and breaks out of any number of them nesting.
@@ -114,7 +114,7 @@ other transactional code. Correctly using the regular JDBC transaction-related
 methods requires great care and planning and often results in error-prone code
 that is not reusable.
 
-> **NOTE** : RIFE2's nested transactions rely on custom exceptions to cleanly
+> **IMPORTANT** : RIFE2's nested transactions rely on custom exceptions to cleanly
 > roll back transactions in the case of other exceptions. It's strongly
 > discouraged to have catch-all exception statements inside a RIFE2 
 > `DbTransactionUser` since you might prevent transactions from properly rolling

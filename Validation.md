@@ -14,7 +14,7 @@ at how that works.
 ## Adding validation rules
 
 We'll take a step back and not use constraints for the `Person` class in our
-ongoing example.
+[ongoing example](Constraints).
 
 Just adding validation rules could then look like this:
 
@@ -64,6 +64,9 @@ demonstrating this, here are the extracted relevant lines:
         // person is valid
     }
 ```
+
+> **TIP** : You can find a [complete example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloValidation.java)
+of how to use validation in the RIFE2 GitHub repository.
 
 You can also perform any validation logic of your own and add custom validation
 errors through `addValidationError(ValidationError)`. This allows all the

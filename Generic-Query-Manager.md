@@ -65,6 +65,8 @@ Finally, listing all the names can now be done like this:
     manager.restore(person -> c.print(person.getName() + "<br>"));
 ```
 
+> **TIP** : You can find this [generic query manager example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloGenericQueryManager.java) in the RIFE2 GitHub repository.
+
 ## Customize queries
 
 When you restore the person entries like above, you'll notice that they're
@@ -171,7 +173,7 @@ friends.restore(friend -> {
 });
 ```
 
-You can find a [complete example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloValidation.java)
+> **TIP** : You can find a [complete example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloValidation.java)
 of how to use database relationships with the `GenericQueryManager` in the RIFE2
 GitHub repository.
 

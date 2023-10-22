@@ -19,6 +19,9 @@ handling:
     }
 ```
 
+> **TIP** : You can find a [complete example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloValidation.java)
+of how to use error reporting in the RIFE2 GitHub repository.
+
 The validation builder relies on a series of template value and block tags
 to automatically display validation errors in a fully customizable way.
 
@@ -101,7 +104,7 @@ The error messages could for example be as follows:
   <!--b invalid:email-->The email has the wrong format.<!--/b-->
 ```
 
-You can find the [complete source code](https://github.com/rife2/rife2/blob/main/examples/main/resources/templates/HelloValidation.html)
+You can find the [complete template code](https://github.com/rife2/rife2/blob/main/examples/main/resources/templates/HelloValidation.html)
 of this example in the RIFE2 GitHub repository.
 
 > **NOTE:** All the other template engine features continue to be supported,
