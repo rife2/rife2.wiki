@@ -131,8 +131,8 @@ result into the following generated form:
 </form>
 ```
 
-You can find this as a [complete example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloFormGeneration.java)
-in the RIFE2 repository.
+> **TIP** : You can find a [complete example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloValidation.java)
+of how to use form generation in the RIFE2 GitHub repository.
 
 ## Displaying values
 

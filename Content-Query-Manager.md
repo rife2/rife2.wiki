@@ -20,6 +20,9 @@ is `23`, then the full path that is generated for a property named `text` is
 Note that this always specifies the most recent version of the property, but
 that older versions are also available from the `ContentStore`.
 
+> **TIP** : You can find a [content query manager example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloContentManagement.java)
+in the RIFE2 GitHub repository. This is the [source code](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/models/NewsItem.java) of the associated bean. 
+
 ## Ordinal management
 
 Apart from the handling of content, the `ContentQueryManager` also integrates
