@@ -1,4 +1,4 @@
-BRIFE2 is using Jetty as its default embedded server, switching to Tomcat is pretty easy.
+RIFE2 is using Jetty as its default embedded server, switching to Tomcat is pretty easy.
 
 ### Web Application with Jetty
 
