@@ -37,3 +37,6 @@ To switch to Tomcat, change the main method as follows:
 
 Tomcat will now start by default.
 
+---
+
+*Next learn more about [Hosting](Hosting)*
