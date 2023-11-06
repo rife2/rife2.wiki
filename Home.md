@@ -75,6 +75,7 @@ documentation with many more details.**
 * Miscellaneous
   * [Requirements](Requirements)
   * [Example RIFE2 Projects](Example-Projects)
+  * [Tomcat Configuration](Tomcat-Configuration)
   * [Hosting](Hosting)
   * [IntelliJ IDEA Plugin](IntelliJ-IDEA-Plugin)
   * [Why RIFE2?](Why-RIFE2)
