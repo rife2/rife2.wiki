@@ -17,4 +17,4 @@ GitHub status badge that reports the number of passed and failed tests in your p
 
 ---
 
-*Next learn more about [Tomcat Configuration](Tomcat-Configuration)*
+*Next learn more about [Kotlin Support](Kotlin-Support)*
