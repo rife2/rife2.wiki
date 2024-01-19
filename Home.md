@@ -75,7 +75,6 @@ documentation with many more details.**
 * Miscellaneous
   * [Requirements](Requirements)
   * [Example RIFE2 Projects](Example-Projects)
-  * [Kotlin Support](Kotlin-Support)
   * [Tomcat Configuration](Tomcat-Configuration)
   * [Hosting](Hosting)
   * [IntelliJ IDEA Plugin](IntelliJ-IDEA-Plugin)
