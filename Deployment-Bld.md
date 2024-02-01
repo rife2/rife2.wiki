@@ -44,7 +44,7 @@ You already have this file in your generated application, it's located at
 
 To create the war archive for deployment, all you have to do is type:
 
-```shell
+```console
 ./bld war
 ```
 
@@ -60,14 +60,14 @@ necessary to run your application, including the dependencies and resources.
 
 Simply use the following `bld` command:
 
-```bash
+```console
 ./bld uberjar
 ```
 
 You'll find the UberJar at `build/dist/app-0.1.0-uber.jar` and to run it,
 type the following:
 
-```bash
+```console
 java -jar build/dist/app-0.1.0-uber.jar
 ```
 

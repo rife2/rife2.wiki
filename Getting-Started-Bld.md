@@ -5,28 +5,28 @@ RIFE2's [build tool `bld`](https://rife2.com/bld) is fully self-contained in its
 It's not required to install `bld` because it can be launched by executing the
 bld jar as such:
 
-```bash
-java -jar bld-1.7.5.jar
+```console
+java -jar bld-1.8.0.jar
 ```
 
 Alternatively, if you want to have `bld` easily accessible from your shell,
 you can also install it with Homebrew:
 
-```bash
+```console
 brew install rife2/tools/bld
 ```
 
 Or with SDKMAN!:
 
-```bash
+```console
 sdk install bld
 ```
 
-You can also download the `bld-1.7.5.zip` archive from the
+You can also download the `bld-1.8.0.zip` archive from the
 [latest release](https://github.com/rife2/bld/releases/latest) and
 change your environment so that the `bin` directory is added to your `PATH`.
 
-Typing `java -jar bld-1.7.5.jar` or `bld` is interchangeable, they
+Typing `java -jar bld-1.8.0.jar` or `bld` is interchangeable, they
 take the same arguments. These instructions will focus on `bld` for convenience.
 
 ## Create your application
@@ -34,7 +34,7 @@ take the same arguments. These instructions will focus on `bld` for convenience.
 To create a new application with the package `hello` and the name `app`,
 simply type:
 
-```shell
+```console
 bld create-rife2 hello app
 ```
 
@@ -43,7 +43,7 @@ configured by `bld` and the necessary jar files were automatically downloaded.
 
 Change into your newly created application directory by typing:
 
-```shell
+```console
 cd app
 ```
 
@@ -87,7 +87,7 @@ public class AppSite extends Site {
 
 Compile the project and start the server:
 
-```shell
+```console
 ./bld compile run
 ```
 

@@ -81,7 +81,7 @@ In our example, each element will send a dedicated event with the value of the
 `account` query string parameter.
 
 For instance when you type this in your console 
-```bash
+```console
 curl "http://localhost:8080/notification?account=test"
 ```
 
@@ -91,7 +91,7 @@ Sending notification email test
 ```
 
 Typing this:
-```bash
+```console
 curl "http://localhost:8080/payment?account=test"
 ```
 
@@ -102,7 +102,7 @@ Sending notification email test
 ```
 
 And finally typing this:
-```bash
+```console
 curl "http://localhost:8080/confirm?account=test"
 ```
 

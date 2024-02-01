@@ -62,7 +62,7 @@ create one.
 * Once your server is created, click on it in the cloud console
 * At the top you'll see it's IP address, for instance `5.161.98.146`
 * Open a terminal and type:
-```bash
+```console
 ssh root@5.161.98.146
 ```
 * If you set up your SSH keys correctly, you'll now be connected to your VPS's
@@ -72,7 +72,7 @@ ssh root@5.161.98.146
 
 Type the following in the console:
 
-```shell
+```console
 apt update
 apt -y upgrade
 apt -y install openjdk-17-jdk-headless nginx snapd
@@ -89,7 +89,7 @@ account for security reasons.
 
 Let's do that on the console:
 
-```shell
+```console
 useradd -m -d /opt/jetty-base -s /bin/bash jetty
 su - jetty
 ```
@@ -98,7 +98,7 @@ The last command changed the active user to being `jetty`.
 
 Let's check out the RIFE2 sources and start the built-in examples:
 
-```shell
+```console
 git clone https://github.com/rife2/rife2.git
 cd rife2
 ./bld run
@@ -115,7 +115,7 @@ regular prompt, that's because [bld](https://rife2.com/bld) is running the embed
 a foreground process. Press `ctrl+c` to stop the foreground process, and type in
 the following to start the same thing in the background:
 
-```shell
+```console
 nohup ./bld run > build.log 2>&1 < /dev/null &
 ```
 
@@ -139,7 +139,7 @@ Log out of the `jetty` user and go back to the `root` using by pressing `ctrl+d`
 
 Now edit the configuration of the nginx reverse proxy for jetty:
 
-```shell
+```console
 nano /etc/nginx/sites-available/jetty
 ```
 
@@ -169,7 +169,7 @@ to save your changes.
 
 Now activate the site you created, remove the default site, and restart nginx:
 
-```shell
+```console
 rm /etc/nginx/sites-enabled/default
 ln -s /etc/nginx/sites-available/jetty  /etc/nginx/sites-enabled/jetty
 service nginx restart
@@ -199,7 +199,7 @@ name in your browser instead of your IP address at this point:
 To use a free Let's Encrypt SSL certificate, you have to install their `certbot`
 tool as such:
 
-```shell
+```console
 snap install core
 snap install --classic certbot
 ```
@@ -207,7 +207,7 @@ snap install --classic certbot
 Once that is done, you can configure nginx to use an SSL certificate for your
 hostname in once command:
 
-```shell
+```console
 /snap/bin/certbot --nginx -d rife2.hopto.org
 ```
 

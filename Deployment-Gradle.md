@@ -41,7 +41,7 @@ deployed.
 
 Create the `war` subproject:
 
-```shell
+```console
 mkdir -p war/src
 ```
 
@@ -84,7 +84,7 @@ tasks.war {
 
 Now you can use Gradle to build the archive:
 
-```shell
+```console
 gradle war
 ```
 
@@ -101,14 +101,14 @@ for creating an UberJar built .
 
 Simply use the following Gradle command:
 
-```bash
+```console
 gradle uberjar
 ```
 
 You'll find the UberJar at `app/build/libs/hello-uber-1.0.jar` and to run it,
 type the following:
 
-```bash
+```console
 java -jar app/build/libs/hello-uber-1.0.jar
 ```
 

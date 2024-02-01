@@ -79,13 +79,13 @@ convenient to debug during development.
 Try it out by starting the app with Gradle or [bld](https://rife2.com/bld) and visiting
 [http://localhost:8080/install](http://localhost:8080/install) in your browser.
 
-```shell
+```console
 ./bld run
 ```
 
 or
 
-```shell
+```console
 ./gradlew run
 ```
 

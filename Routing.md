@@ -89,7 +89,7 @@ a `HelloWorld` element class.
 
 Create an `elements` package for organization:
 
-```shell
+```console
 mkdir src/main/java/hello/elements
 ```
 

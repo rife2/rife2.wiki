@@ -2,7 +2,7 @@
 
 To start with Gradle, create a new directory and initialize a project.
 
-```shell
+```console
 mkdir hello
 cd hello
 gradle init
@@ -77,7 +77,7 @@ public class AppSite extends Site {
 
 Compile the project and start the server:
 
-```shell
+```console
 gradle run
 ```
 
