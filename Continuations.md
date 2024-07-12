@@ -155,7 +155,7 @@ your project“ file:
 ```java
 public class MyappBuild extends WebProject {
     public MyappBuild() {
-        useRife2Agent(version(1,7,3));
+        useRife2Agent(version(1,8,0));
         //...
     }
 }
@@ -167,7 +167,7 @@ The RIFE2 Gradle plugin also has support for activating the agent, simply edit
 ```kotlin
 //...
 rife2 {
-    version.set("1.7.3")
+    version.set("1.8.0")
     uberMainClass.set("hello.AppUber")
     useAgent.set(true)
 }

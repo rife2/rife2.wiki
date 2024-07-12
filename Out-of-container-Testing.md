@@ -14,7 +14,7 @@ a test dependency to your project.
 
 ```java
 scope(test)
-    .include(dependency("org.jsoup", "jsoup", version(1,16,2)))
+    .include(dependency("org.jsoup", "jsoup", version(1,17,2)))
 
 ```
 
@@ -25,7 +25,7 @@ scope(test)
 ```kotlin
 dependencies {
     // ...
-    testImplementation("org.jsoup:jsoup:1.16.2")
+    testImplementation("org.jsoup:jsoup:1.17.2")
     // ...
 }
 ```

@@ -68,7 +68,7 @@ documentation with many more details.**
 * Workflow Engine
   * [Workflow Continuations](Workflow-Continuations) 
   * [Work Coordination](Work-Coordination)
-* [Config](Config.md)
+* [Config](Config)
 * [Scheduler](Scheduler)
 * [Resource Abstraction](Resource-Abstraction)
 * [`bld` tool documentation](https://github.com/rife2/bld/wiki)

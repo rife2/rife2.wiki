@@ -34,7 +34,7 @@ Java and that a single dependency provides both the database and the driver.
 
 ```java
 scope(provided)
-    .include(dependency("com.h2database", "h2", version(2,2,220)))
+    .include(dependency("com.h2database", "h2", version(2,2,224)))
 ```
 
 ### Gradle
@@ -44,7 +44,7 @@ scope(provided)
 ```kotlin
 dependencies {
     // ...
-    runtimeOnly("com.h2database:h2:2.2.220")
+    runtimeOnly("com.h2database:h2:2.2.224")
     // ...
 }
 ```
@@ -115,28 +115,28 @@ dependency and datasource details:
 
 * **PostgreSQL** ([Website](https://www.postgresql.org))  
   Dependency:  
-  `runtimeOnly("org.postgresql:postgresql:42.6.0")`  
+  `runtimeOnly("org.postgresql:postgresql:42.7.3")`  
   Datasource:  
   `("org.postgresql.Driver", "jdbc:postgresql://localhost:5432/db", "user", "pw", 5)`
 
 
 * **MariaDB** ([Website](https://mariadb.org))  
   Dependency:  
-  `runtimeOnly("org.mariadb.jdbc:mariadb-java-client:3.2.0")`  
+  `runtimeOnly("org.mariadb.jdbc:mariadb-java-client:3.4.0")`  
   Datasource:  
   `(org.mariadb.jdbc.Driver", "jdbc:mariadb://localhost:3306/db", "user", "pw"", 5)`
 
 
 * **MySQL** ([Website](https://www.mysql.com))  
   Dependency:  
-  `runtimeOnly("mysql:mysql-connector-java:8.1.0")`  
+  `runtimeOnly("mysql:mysql-connector-java:9.0.0")`  
   Datasource:  
   `(com.mysql.cj.jdbc.Driver", "jdbc:mysql://localhost:3306/db", "user", "pw"", 5)`
 
 
 * **Oracle** ([Website](https://www.oracle.com/database/technologies/))  
   Dependency:  
-  `runtimeOnly("com.oracle.database.jdbc:ojdbc11:23.3.0.23.09")`  
+  `runtimeOnly("com.oracle.database.jdbc:ojdbc11:23.4.0.24.05")`  
   Datasource:  
   `("oracle.jdbc.OracleDriver", "jdbc:oracle:thin:@localhost:1521/XEPDB1", "user", "pw", 5)`
 
@@ -158,7 +158,7 @@ dependency and datasource details:
 
 * **HSQLDB** ([Website](http://hsqldb.org))  
   Dependency:  
-  `runtimeOnly("org.hsqldb:hsqldb:2.7.2")`  
+  `runtimeOnly("org.hsqldb:hsqldb:2.7.3")`  
   Datasource:  
   `("org.hsqldb.jdbcDriver", "jdbc:hsqldb:.", "sa", "", 5)`
 
