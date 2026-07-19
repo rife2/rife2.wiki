@@ -5,8 +5,9 @@ to be able to freely change where resources are coming from.
 The `ResourceFinder` and `ResourceWriter` interfaces handle searching,
 retrieving and writing resources. RIFE2 provides a number of classes that have
 already implemented these interfaces: `DatabaseResources`, `MemoryResources`,
-`ResourceFinderDirectories` and even a `ResourceFinderGroup` that can combine a
-collection of different resource finders into one group.
+`DirectoryResources`, `ResourceFinderDirectories` and even a
+`ResourceFinderGroup` that can combine a collection of different resource
+finders into one group.
 
 ## Resource finders for flexibility
 
@@ -31,9 +32,9 @@ custom classloader that you slot into the classloader hierarchical, you can't
 really change which resources are available.
 
 RIFE2 provides a `ResourceWriter` interface that complements the
-`ResourceFinder` interface. The `DatabaseResources` and `MemoryResources`
-classes implement both of these interfaces and thus allow the resources to be
-changes at runtime.
+`ResourceFinder` interface. The `DatabaseResources`, `MemoryResources` and
+`DirectoryResources` classes implement both of these interfaces and thus allow
+the resources to be changes at runtime.
 
 Here are some of the methods that are available through a `ResourceWriter`:
 
@@ -44,6 +45,23 @@ removeResource(String name);                 // remove a resource
 ```
 
 Pretty straightforward!
+
+## Directory resources
+
+`DirectoryResources` stores resources as plain files in a directory on the
+file system:
+
+```java
+var resources = new DirectoryResources(new File("data/resources"));
+resources.addResource("templates/hello.html", "Hello <em><!--v name/--></em>");
+```
+
+Resource names are relative paths inside the directory, a `/` separator maps
+to a sub-directory. The directory is created when it doesn't exist yet and
+the content is stored as UTF-8. This is handy when the resources should be
+visible and editable as regular files, for instance
+[database migrations](Database-Migrations) can use it to store their version
+state as a plain file next to your application's data.
 
 ## Template resources
 

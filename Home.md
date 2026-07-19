@@ -50,6 +50,7 @@ documentation with many more details.**
   * [Query Builders](Query-Builders)
   * [Transactions](Transactions)
   * [Generic Query Manager](Generic-Query-Manager)
+  * [Database Migrations](Database-Migrations)
 * Metadata
   * [Constraints](Constraints)
   * [Metadata Merging](Metadata-Merging)
