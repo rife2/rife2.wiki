@@ -122,3 +122,7 @@ System.out.println(migrations.preview());
 Migrations are meant to be run as an explicit operation from a single
 place, concurrent `migrate` calls from several application instances
 against the same database aren't coordinated.
+
+---
+
+*Next learn more about [Constraints](Constraints)*
