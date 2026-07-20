@@ -249,4 +249,4 @@ public class HelloAll extends Site {
 
 ---
 
-*Next learn more about [IntelliJ IDEA Plugin](IntelliJ-IDEA-Plugin)*
+*Next learn more about [GraalVM Native Image](GraalVM-Native-Image)*

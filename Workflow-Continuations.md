@@ -35,12 +35,14 @@ exactly where it left off and run it inside a new thread.
 
 > **NOTE:** the RIFE2 agent needs to be active for the workflow engine to work,
 > you can find instructions in the [continuations section](Continuations).
+> If the agent is missing, work that pauses for events will fail with an
+> error that explains how to resolve it, reported through the
+> [error handling](Work-Coordination#handling-work-errors) of the workflow.
 
-> **WARNING:** RIFE2's workflow engine is still in an alpha experimental stage.
-> As I discover more about its nature while using it in real world
-> applications, I most certainly will evolve the current features,
-> implementation and API. I can't guarantee that existing code will continue to
-> work without code changes in future versions of RIFE2.
+> **WARNING:** RIFE2's workflow engine is in a beta stage. The features and
+> API have settled, but they might still evolve based on real world usage.
+> I'll avoid breaking changes where possible, but can't fully exclude them
+> yet in future versions of RIFE2.
 
 ## Work example
 

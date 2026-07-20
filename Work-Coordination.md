@@ -34,7 +34,7 @@ public class HelloWorkflow extends Site {
 > **NOTE:** when integrating workflows with the web engine, it's recommended
 > to use the `Site`'s `createWorkflow()` method in order to properly slot the
 > workflow into the [hierarchical properties](Hierarchical-Properties). When
-> running standalone, you can simply use `new Workflow()` to create a new
+> running standalone, you can use `new Workflow()` to create a new
 > instance.
 
 ## Send events from elements
@@ -75,6 +75,12 @@ confirmation will not be queued but be discarded instead. `ConfirmationWork`
 will then not resume immediately but pause until the confirmation comes through
 afterwards.
 
+Events are delivered to the registered listeners before any work that is
+paused for them is resumed. Events that work triggers after being woken up
+are therefore always delivered to listeners after the event that woke the
+work up. Note that no ordering is guaranteed between events that are
+triggered concurrently from independent threads.
+
 ## Test the example
 
 In our example, each element will send a dedicated event with the value of the
@@ -113,6 +119,47 @@ Sending payment test
 
 You can find the [full example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloWorkflow.java)
 in the RIFE2 GitHub repository.
+
+## Handling work errors
+
+When work throws an exception, the workflow treats it as finished work, so
+`waitForNoWork()` and `waitForPausedWork()` return normally. Failures are
+logged to the `rife.workflow` logger, unless you register your own error
+listeners:
+
+```java
+workflow.addErrorListener(error -> {
+    // error is a WorkErrorException, its message describes which work
+    // failed and getCause() holds the original exception
+});
+```
+
+Error listeners are called on the thread that was executing the work, and
+registering at least one listener replaces the default logging. This is
+the mechanism to detect failures when coordinating work: after
+`waitForNoWork()` returns, your error listener will have received an
+error for every work instance that didn't complete successfully.
+
+`waitForPausedWork()` returns a boolean to distinguish the two reasons it
+can return: `true` when work is actually paused for events, and `false`
+when no active work remains that could still pause, for instance because
+all work has finished or has failed:
+
+```java
+workflow.start(new PaymentWork());
+if (workflow.waitForPausedWork()) {
+    workflow.trigger(PAYMENT, account);
+}
+```
+
+> **NOTE:** a common cause of work failure is missing continuations
+> instrumentation, for instance when the RIFE2 agent isn't active. The
+> workflow engine detects this situation and reports it with instructions
+> in the error message.
+
+> **TIP:** workflow events can also be sent to browsers as
+> [server-sent events](Server-Sent-Events#broadcasting-workflow-events)
+> by registering an `SseWorkflowBridge` as a workflow listener.
 
 ---
 

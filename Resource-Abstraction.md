@@ -140,4 +140,4 @@ affecting anything else, if that is more appropriate for your use-case.
 
 ---
 
-*Next learn more about [What is bld?](https://github.com/rife2/bld/wiki)*
+*Next learn more about [JSON](JSON)*
