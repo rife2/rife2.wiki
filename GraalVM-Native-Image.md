@@ -54,23 +54,43 @@ native-image --no-fallback -cp "rife2.jar:jakarta.servlet-api.jar:jetty jars:cla
 The resulting executable is self-contained and starts the embedded
 server directly.
 
+## Ahead-of-time instrumentation
+
+[Continuations](Continuations), the
+[workflow engine](Workflow-Continuations), meta-data merging and
+lazy-loading normally rely on the java agent instrumenting classes while
+they are being loaded, which isn't possible in a native image. The same
+transformations can be applied ahead of time to the compiled classes:
+
+```console
+java -cp "rife2.jar:classes" rife.instrument.InstrumentationDeployer -verbose -d classes classes
+```
+
+The deployer applies the same transformations in the same order as the
+agent, leaves classes that don't use any of these capabilities untouched,
+and writes the GraalVM reflection configuration for the continuation
+entry methods next to the instrumented classes. Instrumenting already
+instrumented classes makes no changes, so the agent can still be active
+at run time, for instance during development, and ahead-of-time
+instrumented classes also make the agent unnecessary for regular JVM
+deployments.
+
 ## What is supported
 
 Routing, bidirectional templates with their filtered tags, the embedded
-Jetty and Tomcat servers, server-sent events, JSON, and out-of-container
-tested application logic all work in a native image. Template content is
-fixed at build time: the modification checks that reload changed
-templates during development are inactive.
+Jetty and Tomcat servers, server-sent events, JSON, out-of-container
+tested application logic, and — with ahead-of-time instrumentation —
+web engine continuations, the workflow engine, meta-data merging and
+lazy-loading all work in a native image. Template content is fixed at
+build time: the modification checks that reload changed templates during
+development are inactive.
 
-[Continuations](Continuations) and the
-[workflow engine](Workflow-Continuations) are not supported in native
-images, since they instrument bytecode at run time. Templates that are
-supplied at run time — through a memory or database
+Templates that are supplied at run time — through a memory or database
 [resource store](Resource-Abstraction) configured as the template
-resource finder — aren't supported either, since compiling them would
-also define classes at run time. Database-backed features load their
-per-database driver classes reflectively; the tracing agent run captures
-the ones the application uses.
+resource finder — aren't supported, since compiling them would define
+classes at run time. Database-backed features load their per-database
+driver classes reflectively; the tracing agent run captures the ones the
+application uses.
 
 ---
 

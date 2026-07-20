@@ -179,6 +179,12 @@ rife2 {
 > call as expected, it will trigger an exception that indicates instrumentation
 > is missing.
 
+As an alternative to the agent, the same instrumentation can be applied
+ahead of time to the compiled classes with
+`rife.instrument.InstrumentationDeployer`, which makes the agent
+unnecessary at run time and enables continuations inside a
+[GraalVM native image](GraalVM-Native-Image).
+
 ---
 
 *Next learn more about [Server-Sent Events](Server-Sent-Events)*
