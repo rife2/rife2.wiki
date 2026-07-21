@@ -7,10 +7,32 @@ no classpath scanning, no automatic execution at startup, and no diffing.
 
 ## Writing a migration
 
-A migration extends `DbMigration` and declares its steps in `up()`. A
-migration that can be reversed extends `ReversibleDbMigration` instead
-and also declares the reverse steps in `down()`. Steps are query
-builders, literal SQL statements, or Java logic:
+A migration extends `DbMigration` and declares its steps in `up()`. Steps
+are query builders, literal SQL statements, or Java logic:
+
+```java
+public class CreateArticles extends DbMigration {
+    public void up() {
+        add(createTable("articles")
+            .column("id", int.class, CreateTable.NOTNULL)
+            .column("title", String.class, 150)
+            .primaryKey("id"));
+        add(createIndex("idx_articles_title").table("articles").column("title"));
+    }
+}
+```
+
+The protected factory methods like `createTable` and `createIndex` create
+regular [query builders](Query-Builders) that are bound to the datasource
+that is being migrated. Creating a builder doesn't add a step, every step
+is explicitly added with `add`.
+
+## Making a migration reversible
+
+A migration that extends `DbMigration` directly is irreversible, rolling
+it back raises `IrreversibleMigrationException`. To make a migration
+reversible, extend `ReversibleDbMigration` instead and also declare the
+reverse steps in `down()`:
 
 ```java
 public class CreateArticles extends ReversibleDbMigration {
@@ -29,14 +51,8 @@ public class CreateArticles extends ReversibleDbMigration {
 }
 ```
 
-The protected factory methods like `createTable` and `createIndex` create
-regular [query builders](Query-Builders) that are bound to the datasource
-that is being migrated. Creating a builder doesn't add a step, every step
-is explicitly added with `add`.
-
-A migration that extends `DbMigration` directly is irreversible, rolling
-it back raises `IrreversibleMigrationException`. The base class you pick
-declares the reversibility, it's visible right in the class declaration.
+The base class you pick declares the reversibility, it's visible right in
+the class declaration.
 
 ## Registering and running
 
