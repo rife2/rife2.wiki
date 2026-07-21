@@ -7,12 +7,13 @@ no classpath scanning, no automatic execution at startup, and no diffing.
 
 ## Writing a migration
 
-A migration extends `DbMigration` and declares its steps in `up()`,
-optionally with the reverse steps in `down()`. Steps are query builders,
-literal SQL statements, or Java logic:
+A migration extends `DbMigration` and declares its steps in `up()`. A
+migration that can be reversed extends `ReversibleDbMigration` instead
+and also declares the reverse steps in `down()`. Steps are query
+builders, literal SQL statements, or Java logic:
 
 ```java
-public class CreateArticles extends DbMigration {
+public class CreateArticles extends ReversibleDbMigration {
     public void up() {
         add(createTable("articles")
             .column("id", int.class, CreateTable.NOTNULL)
@@ -33,8 +34,9 @@ regular [query builders](Query-Builders) that are bound to the datasource
 that is being migrated. Creating a builder doesn't add a step, every step
 is explicitly added with `add`.
 
-A migration that doesn't implement `down()` is irreversible, rolling it
-back raises `IrreversibleMigrationException`.
+A migration that extends `DbMigration` directly is irreversible, rolling
+it back raises `IrreversibleMigrationException`. The base class you pick
+declares the reversibility, it's visible right in the class declaration.
 
 ## Registering and running
 
