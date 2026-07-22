@@ -66,6 +66,7 @@ documentation with many more details.**
 * Authentication
   * [Credentials](Credentials)
   * [Authentication Sessions](Authentication-Sessions)
+  * [CSRF Protection](CSRF-Protection)
   * [Protected Routes](Protected-Routes)
 * Workflow Engine
   * [Workflow Continuations](Workflow-Continuations) 

@@ -203,6 +203,34 @@ Since RIFE2's templates can be used for [other text content](Template-Types),
 like JSON and XML, being able to access the template instance directly in a
 test, can make it very easy to test REST service APIs.
 
+## Tearing down the site
+
+Sites that hold on to resources — a [scheduler](Scheduler), an executor, an
+[SSE broadcaster](Server-Sent-Events) — release them in the `destroy()`
+method of their router, which RIFE2 calls when the web application tears
+down. A conversation can perform that teardown too, which both releases
+those resources between tests and makes the teardown itself testable:
+
+```java
+class HelloTest {
+    @Test void verifyClock() {
+        try (var m = new MockConversation(new ClockSite())) {
+            assertTrue(m.doRequest("/").getText().contains("<svg"));
+        }
+    }
+}
+```
+
+`MockConversation` is `AutoCloseable`, so a try-with-resources block calls
+`destroy()` on the site and on all its grouped routers when it ends,
+`destroy()` can also be called directly. Destroying a conversation more
+than once has no additional effect.
+
+The active `Datasource` and `Scheduler` instances are deliberately not
+closed and stopped, unlike the teardown of a web application in a servlet
+container, since those are shared by the whole JVM and other tests can
+still be using them.
+
 ---
 
 *Next learn more about [Hierarchical Properties](Hierarchical-Properties)*

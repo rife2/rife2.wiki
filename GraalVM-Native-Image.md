@@ -45,6 +45,18 @@ RIFE2's own:
 cp config/* classes/META-INF/native-image/my-app/
 ```
 
+Templates that generate a URL, a form action or form inputs for a route
+by name — the `{{v route:events/}}`, `{{v route:action:save/}}` and
+`{{v route:inputs:save/}}` [filtered tags](Filtered-Template-Tags) — look
+the route up by reflecting on the field of that name in your site, so that
+field access has to be registered for the native image. The tracing agent
+records it as long as the page that uses the tag is rendered during the
+run, which is another reason to exercise every route. A named route tag on
+a page that the agent run never renders is missed, and resolving it in the
+native image then fails at run time. Tags that target the current route,
+like `{{v route:inputs:/}}` with an empty name, don't reflect and always
+work.
+
 ## Building the executable
 
 ```console

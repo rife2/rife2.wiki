@@ -101,4 +101,4 @@ and how to login users.
 
 ---
 
-*Next learn more about [Protected Routes](Protected-Routes)*
+*Next learn more about [CSRF Protection](CSRF-Protection)*
