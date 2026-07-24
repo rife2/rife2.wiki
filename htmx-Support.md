@@ -91,6 +91,7 @@ reading the `HX-Request` header that htmx sets on every request:
 get("/search", c -> {
     var t = c.template("search");
     // ... fill it ...
+    c.varyOn("HX-Request");            // the response depends on this header
     if (c.isHxRequest()) c.printBlock(t, "results");
     else                 c.print(t);
 });
@@ -108,10 +109,11 @@ The rest of htmx's request headers are available the same way:
 | `hxCurrentUrl()` | `HX-Current-URL` | the browser's current URL |
 | `hxPrompt()` | `HX-Prompt` | the visitor's answer to an `hx-prompt` |
 
-Consulting `isHxRequest()`, `isHxBoosted()` or
-`isHxHistoryRestoreRequest()` also adds the header it reads to the
-response's `Vary` header, so a cache keeps the full-page and fragment
-variants of the same URL apart instead of serving one for the other.
+These are plain reads with no side effects. When you branch on one of them
+to shape the response, declare that dependency with `c.varyOn("HX-Request")`,
+so a shared cache keeps the full-page and fragment variants of the same URL
+apart instead of serving one for the other. `printHtmxFragment` (below) does
+this for you; you only need `varyOn` when you do the branching yourself.
 
 ## Steering the browser from the response
 
@@ -258,9 +260,11 @@ Other `HX-*` request headers chain from there, for example
 Two details are handled for you so back and forward navigation and
 caching stay correct.
 
-`Vary` is set automatically. Every predicate that shapes the response by
-reading an `HX-*` header adds that header to `Vary`, so a shared cache
-never hands a fragment to a request expecting a full page.
+`Vary` is declared where the response diverges. `printHtmxFragment` adds
+`HX-Request` and `HX-History-Restore-Request` to the response's `Vary`
+header, so a shared cache never hands a fragment to a request expecting a
+full page. The `HX-*` predicates themselves are plain reads; when you branch
+on one by hand, call `c.varyOn(...)` to declare the same thing.
 
 History restoration is served the full page. When htmx restores a page
 from its history after a cache miss, it sends both `HX-Request` and
