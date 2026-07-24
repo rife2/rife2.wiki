@@ -37,6 +37,7 @@ documentation with many more details.**
   * [Path Info Mapping](Path-Info-Mapping)
   * [Continuations](Continuations)
   * [Server-Sent Events (SSE)](Server-Sent-Events)
+  * [htmx Support](htmx-Support)
   * [Out-of-container Testing](Out-of-container-Testing)
   * [Hierarchical Properties](Hierarchical-Properties)
   * [Dependency Injection](Dependency-Injection)
