@@ -142,11 +142,26 @@ Route books = get("/books", ...);
 c.hxPushUrl(books);   // pushes the route's own URL
 ```
 
+`hxNoPushUrl()` and `hxNoReplaceUrl()` send `false` instead of a URL,
+which suppresses the history update that an `hx-push-url` or
+`hx-replace-url` attribute would otherwise perform.
+
+A client-side navigation can carry context — the target to swap into,
+the swap style, values or headers for the request — through `HxLocation`,
+which renders the header's JSON form:
+
+```java
+c.hxLocation(new HxLocation(books).target("#main").swap("outerHTML"));
+```
+
+An `HxLocation` without any context is sent as the plain path, the same
+as `hxLocation(String)`.
+
 ## Triggering client-side events
 
-`hxTrigger` sets the `HX-Trigger` response header, which fires a custom
-event in the browser as soon as the response arrives. A common use is to
-tell an unrelated part of the page that something changed, without an
+`hxTrigger` adds an event to the `HX-Trigger` response header, which fires
+a custom event in the browser as soon as the response arrives. A common use
+is to tell an unrelated part of the page that something changed, without an
 extra request:
 
 ```java
@@ -173,8 +188,14 @@ The client receives it as the event detail:
 </script>
 ```
 
-`hxTriggerAfterSettle` and `hxTriggerAfterSwap` set the matching headers
-for events that should fire later in htmx's swap cycle.
+Calls accumulate: independent pieces of code can each trigger their own
+event and they all travel in the same header, in htmx's JSON object form
+when more than one event or a payload is involved. Triggering the same
+event again replaces its payload.
+
+`hxTriggerAfterSettle` and `hxTriggerAfterSwap` do the same for the
+matching headers, for events that should fire later in htmx's swap cycle;
+each header accumulates separately.
 
 ## Out-of-band updates
 
