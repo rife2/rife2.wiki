@@ -15,7 +15,8 @@ RIFE2 has features that after 20 years still can't be found elsewhere:
 dependencies, metadata-driven [SQL query builders](Query-Builders), 
 [content management framework](Content-Management-Framework),
 [full localization support](Filtered-Template-Tags), [resource abstraction](Resource-Abstraction),
-persisted cron-like [scheduler](Scheduler).
+persisted cron-like [scheduler](Scheduler), continuations-based
+[workflow engine](Work-Coordination).
 
 Most of these features have stood the test of time and after 20 years still
 prove to be great choices for web application development. RIFE2 has learned
@@ -32,6 +33,17 @@ the full-stack and seamlessly integrates into your web application,
 of becoming stale, the logic-less templates are really purely content driven and
 can generate [any text-based format](Template-Types) (JSON, XML, HTML, SVG,
 SQL), ... and much more.
+
+RIFE2 keeps pace with modern Java too. On Java 21 and later, the embedded server
+runs every request on its own virtual thread, so you write ordinary blocking,
+sequential code with no reactive API or async plumbing to learn, and
+[continuations](Continuations) and the [workflow engine](Work-Coordination)
+extend that same sequential model across requests. Because everything is plain,
+type-safe Java with no hidden XML, YAML or reflection, RIFE2 is a comfortable fit
+for AI coding assistants: the compiler and the agent both read your
+application's structure straight from the source, and its companion build tool,
+[bld](https://rife2.com/bld), can expose your build commands to agents over the
+[Model Context Protocol](https://modelcontextprotocol.io).
 
 *RIFE2 is the red pill*, ready to show you how deep the rabbit hole can go, if
 you're up for it!
