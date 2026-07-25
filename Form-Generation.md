@@ -256,9 +256,11 @@ generated checkbox field is therefore accompanied by a hidden marker that
 travels with the form:
 
 ```html
-<input type="checkbox" name="active" />
-<input type="hidden" name="submitted:active" value="1" />
+<input type="hidden" name="submitted:active" value="1" /><input type="checkbox" name="active" />
 ```
+
+The marker is generated in front of the checkbox, so the checkbox keeps its
+adjacency with whatever follows it in your template, like a label.
 
 When `parametersBean` fills an existing bean and receives the marker without
 its parameter, the property is reset from a pristine bean instance, making
@@ -268,7 +270,8 @@ behavior where absent parameters leave the properties untouched.
 The `submitted:` parameter prefix is reserved for these markers, it can
 never collide with your own properties since colons can't appear in Java
 property names. Custom field layouts that don't render the actual checkbox
-inputs don't get a marker.
+inputs don't get a marker, and neither do disabled checkboxes since
+browsers don't submit those.
 
 ---
 
