@@ -18,7 +18,9 @@ speaker at many Java conferences.
 **You can find a [collection of concise examples](https://github.com/rife2/rife2/tree/main/examples/main)
  in the RIFE2 GitHub repository.**  
 **The RIFE2 [Javadocs](https://rife2.github.io/rife2/) complement this
-documentation with many more details.**
+documentation with many more details.**  
+**See RIFE2 in action on [rife2.com](https://rife2.com), with minimal
+interactive examples that each link to their own source.**
 
 * Web Engine
   * [Getting Started](Getting-Started)
@@ -56,6 +58,7 @@ documentation with many more details.**
   * [Generic Query Manager](Generic-Query-Manager)
   * [Database Migrations](Database-Migrations)
 * Metadata
+  * [Optional Bean Properties](Optional-Bean-Properties)
   * [Constraints](Constraints)
   * [Metadata Merging](Metadata-Merging)
   * [Validation](Validation)
