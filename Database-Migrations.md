@@ -1,6 +1,8 @@
 RIFE2 provides declarative database migrations that evolve your schema
 with explicitly registered version steps.
 
+> **NOTE:** database migrations are available as of RIFE2 v1.10.
+
 Nothing is discovered or executed implicitly: you register each migration
 by hand with a version number, and you decide when migrations run. There's
 no classpath scanning, no automatic execution at startup, and no diffing.

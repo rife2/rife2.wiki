@@ -86,6 +86,34 @@ For instance:
 You can find the [complete example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloGenericQueryManager.java)
 in the RIFE2 GitHub repository.
 
+## Parameterized queries
+
+> **NOTE:** parameterized restore and count queries are available as of RIFE2 v1.10.
+
+The customized queries above inline their values into the SQL. When the
+values come from user input, or when the same query runs repeatedly with
+different values, you can use where parameters instead and provide the
+values through a prepared statement handler:
+
+```java
+var query = manager.getRestoreQuery()
+    .whereParameter("lastname", "=")
+    .orderBy("firstname");
+
+var smiths = manager.restore(query, new DbPreparedStatementHandler<>() {
+    public void setParameters(DbPreparedStatement statement) {
+        statement.setString("lastname", "Smith");
+    }
+});
+```
+
+The values are bound by the database driver and the same query instance can
+be executed over and over with different values. `whereParameterAnd` and
+`whereParameterOr` chain additional parameters, and `whereParameters(Class)`
+generates a parameter for each property of a bean class, named after the
+property. Matching handler variants exist for `restoreFirst`, `count`, and
+the `DbRowProcessor` and `BeanFetcher` overloads of `restore`.
+
 In the next section you'll learn how to add constraints to your JavaBean to
 customize and enhance the behavior of the `GenericQueryManager`.
 

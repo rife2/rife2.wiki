@@ -50,6 +50,16 @@ public class Person extends MetaData {
 }
 ```
 
+As of RIFE2 v1.10, a constrained property can also map to a database column
+with a different name than the property, through `columnName`:
+
+```java
+        addConstraint(new ConstrainedProperty("name")
+            .columnName("full_name")
+            .maxLength(20)
+            .notNull(true));
+```
+
 The constraints are added in an `activateMetaData()` method, which will be lazily
 called at most once when RIFE2 queries for a bean's constraints. You can also
 add the constraints in the class' constructor, but you'll have to pay the

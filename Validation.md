@@ -119,9 +119,12 @@ Note that you can also use constraints this way:
 // ...
 ```
 
-Groups are currently only used for validation, and you have two options:
+Groups are used for validation in two ways:
 * either you only validate the rules for a specific group
 * or you focus on the errors that only apply to a specific group
+
+They can also declare the scope of a form when populating a bean from
+request parameters, this is explained below.
 
 For example, validating a group could look like this:
 
@@ -148,6 +151,26 @@ And focusing on the errors of a particular group could look like this:
     person.focusGroup("step2");
     // do something if errors occurred
 ```
+
+## Populating a group from parameters
+
+> **NOTE:** group-scoped bean population is available as of RIFE2 v1.10.
+
+Besides validating in steps, a group can declare exactly which properties a
+form contains. The `parametersBean` variants that take a group name populate
+only the group's properties from the request parameters:
+
+```java
+    var person = restorePerson();
+    c.parametersBean(person, null, "step2");
+    person.validateGroup("step2");
+```
+
+The group is authoritative for what the form submitted: a property of the
+group whose parameter is absent is reset from a pristine bean instance, so
+unchecked checkboxes and cleared fields come through correctly. Properties
+outside the group keep their current values, and file-backed properties are
+only assigned when an upload actually arrived.
 
 ---
 

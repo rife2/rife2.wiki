@@ -245,6 +245,31 @@ the `ListResourceBundle` to the template before you add the field with the
 `FormBuilder`. So that the `FormBuilder` can use the `ListResourceBundle` to
 generate the correct option values.
 
+## Checkbox submitted markers
+
+> **NOTE:** submitted markers are generated as of RIFE2 v1.10.
+
+Browsers don't send any parameter for an unchecked checkbox, so when an
+existing bean is filled with `parametersBean`, an absent checkbox parameter
+can't be distinguished from a field that was never part of the form. Every
+generated checkbox field is therefore accompanied by a hidden marker that
+travels with the form:
+
+```html
+<input type="checkbox" name="active" />
+<input type="hidden" name="submitted:active" value="1" />
+```
+
+When `parametersBean` fills an existing bean and receives the marker without
+its parameter, the property is reset from a pristine bean instance, making
+the unchecked state come through. Forms without markers keep the existing
+behavior where absent parameters leave the properties untouched.
+
+The `submitted:` parameter prefix is reserved for these markers, it can
+never collide with your own properties since colons can't appear in Java
+property names. Custom field layouts that don't render the actual checkbox
+inputs don't get a marker.
+
 ---
 
 *Next learn more about [Content Management Framework](Content-Management-Framework)*

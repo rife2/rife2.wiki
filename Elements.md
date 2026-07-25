@@ -106,6 +106,12 @@ c.parameter(String name);                  // the first value of a named request
 c.parameterValues(String name);            // the value array of a named request parameter
 c.parametersBean(Class klass);             // new bean instance with properties filled from parameters
 c.parametersBean(Object bean);             // existing bean with properties filled from parameters
+c.parametersBean(Class klass,
+                 String prefix,
+                 String group);            // new bean instance with a validation group's properties filled (v1.10)
+c.parametersBean(Object bean,
+                 String prefix,
+                 String group);            // existing bean with a validation group's properties filled (v1.10)
 c.body();                                  // the request body as a string
 c.contentType();                           // the request content type
 c.locale();                                // the request Locale
