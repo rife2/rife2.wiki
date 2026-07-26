@@ -266,8 +266,11 @@ next to the input, so it shares the fate of whatever wraps it, like a
 disabled fieldset.
 
 When `parametersBean` fills an existing bean and receives the marker without
-its parameter, the property is reset from a pristine bean instance, making
-the unchecked state come through. Forms without markers keep the existing
+its parameter, the property is reset, making the unchecked state come
+through: a boolean property becomes `false`, since that's what an unchecked
+checkbox means, and the other properties are reset from a new bean instance.
+Note that a checkbox that is disabled through JavaScript still submits its
+marker, remove the marker along with the input if you disable one that way. Forms without markers keep the existing
 behavior where absent parameters leave the properties untouched.
 
 The `submitted:` parameter prefix is reserved for these markers, it can
