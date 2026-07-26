@@ -245,40 +245,6 @@ the `ListResourceBundle` to the template before you add the field with the
 `FormBuilder`. So that the `FormBuilder` can use the `ListResourceBundle` to
 generate the correct option values.
 
-## Checkbox submitted markers
-
-> **NOTE:** submitted markers are generated as of RIFE2 v1.10.
-
-Browsers don't send any parameter for an unchecked checkbox, so when an
-existing bean is filled with `parametersBean`, an absent checkbox parameter
-can't be distinguished from a field that was never part of the form. Every
-generated checkbox field is therefore accompanied by a hidden marker that
-travels with the form:
-
-```html
-<input type="hidden" name="submitted:active" value="1" /><input type="checkbox" name="active" />
-```
-
-The marker is generated right in front of the first enabled checkbox, so
-the checkbox keeps its adjacency with whatever follows it in your template,
-like a label. In a custom field layout the marker stays inside the layout
-next to the input, so it shares the fate of whatever wraps it, like a
-disabled fieldset.
-
-When `parametersBean` fills an existing bean and receives the marker without
-its parameter, the property is reset, making the unchecked state come
-through: a boolean property becomes `false`, since that's what an unchecked
-checkbox means, and the other properties are reset from a new bean instance.
-Note that a checkbox that is disabled through JavaScript still submits its
-marker, remove the marker along with the input if you disable one that way. Forms without markers keep the existing
-behavior where absent parameters leave the properties untouched.
-
-The `submitted:` parameter prefix is reserved for these markers, it can
-never collide with your own properties since colons can't appear in Java
-property names. Custom field layouts that don't render the actual checkbox
-inputs don't get a marker, and neither do disabled checkboxes since
-browsers don't submit those.
-
 ---
 
 *Next learn more about [Content Management Framework](Content-Management-Framework)*

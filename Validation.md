@@ -168,10 +168,11 @@ only the group's properties from the request parameters:
 
 The group declares exactly what the form submitted: a property of the group
 whose parameter is absent will be reset, so unchecked checkboxes and cleared
-fields come through correctly: a boolean property becomes `false`, the other
-properties are reset to the value of a new bean instance. Only put the
-properties that the form actually submits in the group, since anything that
-doesn't arrive is reset, including controls that browsers don't send. Properties
+fields come through correctly: a boolean property becomes `false`, since
+browsers don't send checkboxes that aren't checked, the other properties are
+reset to the value of a new bean instance. Only put the properties that the
+form actually submits in the group, since anything that doesn't arrive is
+reset, including controls that browsers don't send. Properties
 outside of the group keep their current values. Each property is populated
 through a single transport: a property with a `file` constraint is only
 assigned from file uploads and keeps its stored content when no upload
