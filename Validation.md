@@ -169,9 +169,11 @@ only the group's properties from the request parameters:
 The group declares exactly what the form submitted: a property of the group
 whose parameter is absent will be reset to the value of a new bean instance,
 so unchecked checkboxes and cleared fields come through correctly. Properties
-outside of the group keep their current values, and properties with a
-`file` constraint keep their stored content when no upload arrived for
-them.
+outside of the group keep their current values. Each property is populated
+through a single transport: a property with a `file` constraint is only
+assigned from file uploads and keeps its stored content when no upload
+arrived, while the other properties are only assigned from regular
+parameter values.
 
 ---
 

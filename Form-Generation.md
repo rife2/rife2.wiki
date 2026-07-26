@@ -259,8 +259,11 @@ travels with the form:
 <input type="hidden" name="submitted:active" value="1" /><input type="checkbox" name="active" />
 ```
 
-The marker is generated in front of the checkbox, so the checkbox keeps its
-adjacency with whatever follows it in your template, like a label.
+The marker is generated right in front of the first enabled checkbox, so
+the checkbox keeps its adjacency with whatever follows it in your template,
+like a label. In a custom field layout the marker stays inside the layout
+next to the input, so it shares the fate of whatever wraps it, like a
+disabled fieldset.
 
 When `parametersBean` fills an existing bean and receives the marker without
 its parameter, the property is reset from a pristine bean instance, making
