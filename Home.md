@@ -69,6 +69,9 @@ interactive examples that each link to their own source.**
   * [Content Query Manager](Content-Query-Manager)
   * [Serving Content](Serving-Content)
   * [CMF Example](CMF-Example)
+* CRUD Administration
+  * [Generated Admin Interface](CRUD-Administration)
+  * [Hooks and Bean Callbacks](CRUD-Hooks)
 * Authentication
   * [Credentials](Credentials)
   * [Authentication Sessions](Authentication-Sessions)
