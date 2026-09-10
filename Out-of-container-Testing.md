@@ -35,7 +35,7 @@ contains the routes that you want to test. Typically, this will be exactly the
 same site as the one that is set up for your real web application. All you need
 to do is to pass it into a `MockConversation`.
 
-Let's test our first Hello World [example](Getting-Started) with JUnit 5.
+Let's test our first Hello World [example](Getting-Started) with JUnit.
 
 Edit `src/test/java/hello/AppTest.java` and replace it with:
 
