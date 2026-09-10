@@ -189,10 +189,10 @@ also pass their names directly:
 These properties are populated and reset in exactly the same way as the
 properties of a group.
 
-> **NOTE:** since both the group name and the property collection can be
-> `null`, calling `parametersBean` with a `null` literal as the third argument
-> doesn't compile anymore as of RIFE2 v1.10. Use the variant without a third
-> argument instead, or cast the `null` to `String`.
+> **NOTE:** a `null` literal as the third argument doesn't compile, since it
+> matches both the group name and the property collection. Neither of them
+> accepts `null` anyway, so use the variant without a third argument to fill
+> in every property.
 
 ---
 

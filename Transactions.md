@@ -116,7 +116,7 @@ The name is stored and the browser goes to the list page. If the commit
 fails, the failure is reported instead of the redirect, otherwise the list
 page would show a list that the new name never reached.
 
-Continuations work the same way, pausing or calling inside a transaction
+Continuations work the same way: pausing or calling inside a transaction
 keeps what was done before it.
 
 ## Rolling back

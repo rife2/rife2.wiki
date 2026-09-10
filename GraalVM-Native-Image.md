@@ -28,8 +28,8 @@ these automatically for the templates the application actually uses.
 
 ## Capturing the application's configuration
 
-The application's own reflective usage, which are its precompiled templates
-and the beans that are filled from parameters or serialized to JSON, is captured
+The application's own reflective usage, its precompiled templates and the
+beans that are filled from parameters or serialized to JSON, is captured
 with GraalVM's tracing agent by running the application on the JVM and
 exercising its routes:
 

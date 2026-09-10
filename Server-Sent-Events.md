@@ -147,7 +147,7 @@ broadcaster.send(new ServerSentEvent().name("alert").data("admins only"),
 
 A connection's context is the request that established it, so the
 authentication state and the parameters that a filter sees are those from
-the moment the client connected, a stream isn't automatically ended by a
+the moment the client connected. A stream isn't automatically ended by a
 logout. Connections whose context is no longer appropriate can be
 terminated with the same kind of filter:
 
@@ -162,7 +162,7 @@ broadcaster.close(connection -> {
 
 For clients that consume the stream with JavaScript instead of htmx,
 events can carry JSON data. The `json()` builder method serializes any
-value with [RIFE2's JSON support](JSON), beans and records are
+value with [RIFE2's JSON support](JSON); beans and records are
 converted to JSON objects of their properties:
 
 ```java
@@ -319,13 +319,13 @@ products.addListener(new SseGqmBridge<Product>(broadcaster)
 With this in place, saving a bean anywhere in the application updates the
 list in every connected browser. Restoring beans doesn't broadcast events,
 and the bridge only observes changes that are made through the query
-manager it is registered with, modifications that reach the database in
+manager it is registered with. Modifications that reach the database in
 other ways are not broadcast.
 
 The bridge is notified after the database operation has completed, so a
 failure in the conversion or the broadcast can't affect the result of a
 change that has already happened: such failures don't propagate to the
-`save()` or `delete()` call, they are logged to the `rife.engine` logger.
+`save()` or `delete()` call; they are logged to the `rife.engine` logger.
 You can provide your own handling with `onError()`, which replaces the
 logging:
 
@@ -337,7 +337,7 @@ products.addListener(new SseGqmBridge<Product>(broadcaster)
 ```
 
 The error listener is executed on the thread that performed the database
-operation. A failure inside the listener can't affect that operation either,
+operation. A failure inside the listener can't affect that operation either;
 it is logged together with the failure that the listener received.
 
 The

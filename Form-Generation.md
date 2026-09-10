@@ -151,9 +151,9 @@ stores what it was showing. Properties whose type is parsed through the
 instead of `1000`. Properties that are assigned directly from the submitted
 text, which are `String`, `char`, `boolean`, enums and string buffers, get
 their plain value instead, otherwise the next submission would store the
-formatted text. This also applies to the options of a select or a radio group
-and to the value that a field is shown with again after a submission was
-refused.
+formatted text. An array follows its component type. This also applies to the
+options of a select or a radio group and to the value that a field is shown
+with again after a submission was refused.
 
 As of RIFE2 v1.10, a field is also filled in with the `defaultValue` of its
 constraints when the bean doesn't have a value yet, so that a generated form
