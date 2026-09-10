@@ -2,13 +2,13 @@
 
 # Welcome
 
-RIFE2 is a full-stack, no-declaration, framework to quickly and effortlessly
-create web applications with modern Java.
+RIFE2 is a full-stack framework for building web applications in plain,
+type-safe Java.
 
-RIFE2 is built on the foundations of the original RIFE framework that was
-popular from 2002-2010. Since then, the world and Java have changed and many of
-the original RIFE APIs can finally be replaced with pure Java, no-XML, no-YAML,
-leaving only type-safe expressive code.  
+Routing, templates, forms, persistence and tests are all ordinary Java code,
+with no XML, YAML or reflection magic. The compiler and your IDE understand your
+whole application, giving you completion, refactoring, navigation and type
+checking everywhere.  
 
 # Getting Started
 

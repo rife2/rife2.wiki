@@ -16,11 +16,8 @@ dependencies, metadata-driven [SQL query builders](Query-Builders),
 [content management framework](Content-Management-Framework),
 [full localization support](Filtered-Template-Tags), [resource abstraction](Resource-Abstraction),
 persisted cron-like [scheduler](Scheduler), continuations-based
-[workflow engine](Work-Coordination).
-
-Most of these features have stood the test of time and after 20 years still
-prove to be great choices for web application development. RIFE2 has learned
-from decades of experience and improves on these original features in many ways.
+[workflow engine](Work-Coordination). They have stood the test of time, and
+RIFE2 has learned from decades of experience and improves on them in many ways.
 
 RIFE2 also has features that have been adopted by others, but that usually lack
 the convenience of the tight integration throughout a full-stack.
@@ -34,16 +31,24 @@ of becoming stale, the logic-less templates are really purely content driven and
 can generate [any text-based format](Template-Types) (JSON, XML, HTML, SVG,
 SQL), ... and much more.
 
+The newer parts of the framework follow the same pattern.
+[Server-sent events](Server-Sent-Events) are bridged into the
+[generic query manager](Generic-Query-Manager) and the
+[workflow engine](Work-Coordination), so saving a bean anywhere in the
+application updates the list in every connected browser, and
+[CSRF protection](CSRF-Protection) reuses the route tags that already generate
+your form inputs, so an existing form carries the token without a template
+change.
+
 RIFE2 keeps pace with modern Java too. On Java 21 and later, the embedded server
-runs every request on its own virtual thread, so you write ordinary blocking,
-sequential code with no reactive API or async plumbing to learn, and
+runs every request on its own virtual thread with no configuration, so ordinary
+blocking code can scale to many concurrent I/O-bound requests, and
 [continuations](Continuations) and the [workflow engine](Work-Coordination)
 extend that same sequential model across requests. Because everything is plain,
-type-safe Java with no hidden XML, YAML or reflection, RIFE2 is a comfortable fit
-for AI coding assistants: the compiler and the agent both read your
-application's structure straight from the source, and its companion build tool,
-[bld](https://rife2.com/bld), can expose your build commands to agents over the
-[Model Context Protocol](https://modelcontextprotocol.io).
+type-safe Java with no hidden XML, YAML or reflection, the compiler and an AI
+coding assistant both read your application's structure straight from the
+source, and [bld](https://rife2.com/bld) can expose your build commands to
+agents over the [Model Context Protocol](https://modelcontextprotocol.io).
 
 *RIFE2 is the red pill*, ready to show you how deep the rabbit hole can go, if
 you're up for it!
