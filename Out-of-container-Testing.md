@@ -205,8 +205,8 @@ test, can make it very easy to test REST service APIs.
 
 ## Tearing down the site
 
-Sites that hold on to resources — a [scheduler](Scheduler), an executor, an
-[SSE broadcaster](Server-Sent-Events) — release them in the `destroy()`
+Sites that hold on to resources, like a [scheduler](Scheduler), an executor
+or an [SSE broadcaster](Server-Sent-Events), release them in the `destroy()`
 method of their router, which RIFE2 calls when the web application tears
 down. A conversation can perform that teardown too, which both releases
 those resources between tests and makes the teardown itself testable:

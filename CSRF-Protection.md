@@ -24,7 +24,7 @@ public class MySite extends Site {
 }
 ```
 
-The state-changing methods — `POST`, `PUT`, `PATCH` and `DELETE` — are
+The state-changing methods `POST`, `PUT`, `PATCH` and `DELETE` are
 verified, and fail when the token is absent or doesn't belong to the
 browser that performs it. The methods that only read establish the token
 instead of being verified.
@@ -53,7 +53,7 @@ request the CSRF token is added as one of them:
 
 Nothing about the token appears in the template, so an existing form that
 uses `route:inputs:` carries the token the moment `CsrfProtected` guards
-the page — the element establishes the token, and every form on the page
+the page: the element establishes the token, and every form on the page
 then includes it. A spare token on a form that doesn't need it is
 harmless: only the `CsrfProtected` element enforces it, and only where
 it's added.
@@ -89,9 +89,9 @@ itself, the protected route never runs. By default the response is
 `403 Forbidden` with a short message, so nothing else is needed to get a
 correct refusal.
 
-To tailor that response — render a template, redirect to a page that
-reloads, log the attempt — override the `refused` hook where you add the
-element:
+To tailor that response, for instance to render a template, redirect to a
+page that reloads or log the attempt, override the `refused` hook where you
+add the element:
 
 ```java
 before(new CsrfProtected() {
@@ -111,9 +111,9 @@ responds on its own is equally fine.
 ## Cookies and `SameSite`
 
 The token is a defense that works even when a browser sends your cookies
-with cross-site requests. Keeping those cookies away from such requests
-in the first place is the other half, which is what the `SameSite`
-attribute of a cookie does:
+with cross-site requests. The other half is to keep those cookies away from
+such requests in the first place, which is done with the `SameSite` attribute
+of a cookie:
 
 ```java
 c.addCookie(new CookieBuilder("preference", value)

@@ -146,8 +146,8 @@ c.hxPushUrl(books);   // pushes the route's own URL
 which suppresses the history update that an `hx-push-url` or
 `hx-replace-url` attribute would otherwise perform.
 
-A client-side navigation can carry context — the target to swap into,
-the swap style, values or headers for the request — through `HxLocation`,
+A client-side navigation can carry context, like the target to swap into,
+the swap style, values or headers for the request, through `HxLocation`,
 which renders the header's JSON form:
 
 ```java

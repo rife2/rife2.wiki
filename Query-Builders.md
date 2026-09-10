@@ -237,15 +237,80 @@ and often adds convenience features that are not available when expressing SQL
 as a string.
 
 ```java
+new AlterTable(datasource);
+new CreateIndex(datasource);
 new CreateSequence(datasource);
 new CreateTable(datasource);
+new CreateView(datasource);
 new Delete(datasource);
+new DropIndex(datasource);
 new DropSequence(datasource);
 new DropTable(datasource);
+new DropView(datasource);
 new Insert(datasource);
 new Select(datasource);
 new SequenceValue(datasource);
+new Truncate(datasource);
 new Update(datasource);
+```
+
+## Changing the database structure
+
+> **NOTE:** the `AlterTable`, `CreateIndex`, `DropIndex`, `CreateView`,
+> `DropView` and `Truncate` query builders are available as of RIFE2 v1.10.
+
+Besides creating and dropping tables, you can also change tables that already
+exist. The `AlterTable` query builder adds, changes, renames and drops columns
+and constraints, for example:
+
+```java
+    AlterTable alterQuery = new AlterTable(datasource)
+        .table("hello")
+        .addColumn("email", String.class, 100)
+        .alterColumnType("name", String.class, 200)
+        .dropColumn("legacy")
+        .addUnique("email");
+```
+
+Columns can also be added or changed from the constraints of a bean class, the
+column type, precision, nullability and default value are then taken from the constrained
+property:
+
+```java
+    AlterTable alterQuery = new AlterTable(datasource)
+        .table("hello")
+        .addColumn(Person.class, "email");
+```
+
+Indexes and views have their own query builders:
+
+```java
+    CreateIndex indexQuery = new CreateIndex(datasource)
+        .table("hello")
+        .name("hello_name")
+        .column("name");
+
+    CreateView viewQuery = new CreateView(datasource)
+        .view("hello_names")
+        .as(new Select(datasource).from("hello").field("name"));
+
+    DropIndex dropIndexQuery = new DropIndex(datasource)
+        .table("hello")
+        .name("hello_name");
+
+    DropView dropViewQuery = new DropView(datasource)
+        .view("hello_names");
+```
+
+The `DropTable`, `DropIndex` and `DropView` query builders drop several
+tables, indexes or views in a single query when you call their `table`, `name`
+or `view` methods more than once.
+
+`Truncate` removes all the rows of a table but keeps its structure:
+
+```java
+    Truncate truncateQuery = new Truncate(datasource)
+        .table("hello");
 ```
 
 ## The DbQueryManager

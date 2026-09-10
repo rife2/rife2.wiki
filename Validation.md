@@ -179,6 +179,21 @@ assigned from file uploads and keeps its stored content when no upload
 arrived, while the other properties are only assigned from regular
 parameter values.
 
+If the properties that a form contains aren't declared as a group, you can
+also pass their names directly:
+
+```java
+    c.parametersBean(person, null, List.of("firstname", "lastname"));
+```
+
+These properties are populated and reset in exactly the same way as the
+properties of a group.
+
+> **NOTE:** since both the group name and the property collection can be
+> `null`, calling `parametersBean` with a `null` literal as the third argument
+> doesn't compile anymore as of RIFE2 v1.10. Use the variant without a third
+> argument instead, or cast the `null` to `String`.
+
 ---
 
 *Next learn more about [Error Reporting](Error-Reporting)*

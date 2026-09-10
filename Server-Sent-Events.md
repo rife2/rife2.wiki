@@ -71,7 +71,7 @@ need to stay in control of the connection. Passing an
 `SseBroadcaster` to `sse()` detaches the connection from
 the element: the element returns immediately, the connection stays open,
 and events can be sent to all connected clients from other parts of the
-application — another element, a [scheduler](Scheduler) task, a
+application, like another element, a [scheduler](Scheduler) task, a
 [workflow](Workflow-Continuations), or any other thread:
 
 ```java
@@ -109,9 +109,9 @@ Sends are blocking writes: a client that stops reading without
 disconnecting stalls the sending thread instead of failing the write, and
 the heartbeat can't reap such a connection since it queues behind the same
 stalled write. The servlet container's connection timeout is what bounds
-this, so configure it — with the embedded servers through
-`Server.connectionIdleTimeout(ms)` or `TomcatServer.connectionTimeout(ms)`
-— and keep it longer than the heartbeat interval, so that healthy idle
+this, so configure it, with the embedded servers through
+`Server.connectionIdleTimeout(ms)` or `TomcatServer.connectionTimeout(ms)`,
+and keep it longer than the heartbeat interval, so that healthy idle
 streams are kept alive. The embedded Jetty server closes connections that
 are idle for 30 seconds by default and embedded Tomcat uses 60 seconds,
 so with the Jetty default a 15 second heartbeat is appropriate, while a
@@ -131,8 +131,8 @@ on every router that was added with `group()`.
 ### Targeting connections
 
 Events can also be sent to a subset of the connections by providing a
-filter. The filter receives each connection and can inspect its context —
-the context of the request that established the connection — to decide
+filter. The filter receives each connection and can inspect its context,
+which is the context of the request that established the connection, to decide
 whether it should receive the event. Combined with the
 [authentication](Authentication-Sessions) `Identified` element, this
 enables per-user or per-role pushes:
@@ -147,7 +147,7 @@ broadcaster.send(new ServerSentEvent().name("alert").data("admins only"),
 
 A connection's context is the request that established it, so the
 authentication state and the parameters that a filter sees are those from
-the moment the client connected — a stream isn't automatically ended by a
+the moment the client connected, a stream isn't automatically ended by a
 logout. Connections whose context is no longer appropriate can be
 terminated with the same kind of filter:
 
@@ -162,7 +162,7 @@ broadcaster.close(connection -> {
 
 For clients that consume the stream with JavaScript instead of htmx,
 events can carry JSON data. The `json()` builder method serializes any
-value with [RIFE2's JSON support](JSON) — beans and records are
+value with [RIFE2's JSON support](JSON), beans and records are
 converted to JSON objects of their properties:
 
 ```java
@@ -213,8 +213,8 @@ broadcaster.send(new ServerSentEvent().name("stock").template(t));
 An event can use a [template](Bidirectional-Templates) as its data with
 `template()`. The template is processed exactly like `c.print(template)`
 would, with all the
-[filtered template tags](Filtered-Template-Tags) — `route:`, `auth:`,
-`param:`, `cookie:`, … — resolved against the context of each receiving
+[filtered template tags](Filtered-Template-Tags), like `route:`, `auth:`,
+`param:` and `cookie:`, resolved against the context of each receiving
 connection.
 Event payloads can thus be maintained as regular HTML template files:
 
@@ -299,7 +299,7 @@ var products = GenericQueryManagerFactory.instance(datasource, Product.class);
 products.addListener(new SseGqmBridge<>(broadcaster));
 ```
 
-By default, the operation name — `inserted`, `updated` or `deleted` —
+By default, the operation name, which is `inserted`, `updated` or `deleted`,
 becomes the SSE event name, and the string representation of the bean, or
 of the object ID for deletions, becomes the SSE event data. Each
 operation's conversion can be customized individually, and since the query
@@ -319,14 +319,26 @@ products.addListener(new SseGqmBridge<Product>(broadcaster)
 With this in place, saving a bean anywhere in the application updates the
 list in every connected browser. Restoring beans doesn't broadcast events,
 and the bridge only observes changes that are made through the query
-manager it is registered with — modifications that reach the database in
+manager it is registered with, modifications that reach the database in
 other ways are not broadcast.
 
 The bridge is notified after the database operation has completed, so a
 failure in the conversion or the broadcast can't affect the result of a
 change that has already happened: such failures don't propagate to the
-`save()` or `delete()` call, they are logged to the `rife.engine` logger,
-or passed to a handler provided with `onError()`.
+`save()` or `delete()` call, they are logged to the `rife.engine` logger.
+You can provide your own handling with `onError()`, which replaces the
+logging:
+
+```java
+products.addListener(new SseGqmBridge<Product>(broadcaster)
+    .onError(error -> {
+        // handle the conversion or broadcast failure
+    }));
+```
+
+The error listener is executed on the thread that performed the database
+operation. A failure inside the listener can't affect that operation either,
+it is logged together with the failure that the listener received.
 
 The
 [HelloSseDatabase example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/examples/HelloSseDatabase.java)
@@ -494,9 +506,9 @@ Route stats = get("/sse-stats", c -> c.print(broadcaster.historyStats()));
 capacity: 100, buffered: 100, ids: 1475..1574, replays: 212, gaps: 3, max missed events: 340
 ```
 
-The two numbers that matter for tuning are `gaps` — reconnections that
-couldn't be replayed because the events had already been evicted — and
-`max missed events` — the largest number of events any reconnecting client had
+The two numbers that matter for tuning are `gaps`, the reconnections that
+couldn't be replayed because the events had already been evicted, and
+`max missed events`, the largest number of events any reconnecting client had
 missed. A capacity of about twice the maximum miss covers every
 reconnection that has been observed. Every gap is also logged to the
 `rife.engine` logger with the capacity that would have covered it.
@@ -519,8 +531,8 @@ event.
 ## Cross-origin streams
 
 `EventSource` is subject to the same-origin policy. When the stream lives
-on a different origin than the page — a common setup during SPA
-development with a separate front-end dev server — the SSE route needs to
+on a different origin than the page, which is a common setup during SPA
+development with a separate front-end dev server, the SSE route needs to
 send CORS headers, which RIFE2 doesn't add automatically. A `before()`
 element can provide them for a group of routes:
 
@@ -569,7 +581,7 @@ fails immediately with an `SseAsyncUnsupportedException` whose
 message explains how to resolve it.
 
 In a war deployment the container configuration also owns the connection
-timeout that bounds writes to clients that stopped reading — Jetty's
+timeout that bounds writes to clients that stopped reading: Jetty's
 connector `idleTimeout` (30 seconds unless configured) and Tomcat's
 connector `connectionTimeout` (60 seconds unless configured, and the
 `server.xml` that ships with standalone Tomcat sets 20 seconds).
@@ -607,8 +619,8 @@ keeps accumulating whatever is broadcast after the request returns:
 }
 ```
 
-`MockEvent` exposes the name, ID, retry value, data — with multiple
-`data:` fields joined by line feeds, the same way browsers join them — and
+`MockEvent` exposes the name, ID, retry value, data, with multiple
+`data:` fields joined by line feeds in the same way browsers join them, and
 comment lines, so keep-alive behavior can be asserted as well.
 
 For events whose data came from a template, the mock response also

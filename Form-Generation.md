@@ -144,6 +144,25 @@ options highlighted.
 This makes it very easy to create forms where the user has to correct invalid
 data or where existing data can be edited.
 
+The value that is written into a field is the value that will be read back
+from it when the form is submitted, so that a form which is shown again
+stores what it was showing. Properties whose type is parsed through the
+`format` of their constraints get the formatted text, for example `$1,000`
+instead of `1000`. Properties that are assigned directly from the submitted
+text, which are `String`, `char`, `boolean`, enums and string buffers, get
+their plain value instead, otherwise the next submission would store the
+formatted text. This also applies to the options of a select or a radio group
+and to the value that a field is shown with again after a submission was
+refused.
+
+As of RIFE2 v1.10, a field is also filled in with the `defaultValue` of its
+constraints when the bean doesn't have a value yet, so that a generated form
+shows the defaults that will be used.
+
+Displaying a value is different from filling in a field. A displayed value
+always goes through the `format` of its constraints, whatever the type of the
+property is.
+
 ## Custom field layout
 
 By default, the generation of the form fields only includes the field itself.

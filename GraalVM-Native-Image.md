@@ -14,8 +14,8 @@ RIFE2 jar.
 
 RIFE2 normally compiles templates to bytecode at runtime, which isn't
 possible inside a native image. Templates therefore have to be
-precompiled into classes that are included in the image. With `bld` this
-is what the `precompile` operation does; templates can also be
+precompiled into classes that are included in the image. With `bld`, the
+`precompile` operation takes care of this. Templates can also be
 precompiled directly with the template deployer:
 
 ```console
@@ -28,8 +28,8 @@ these automatically for the templates the application actually uses.
 
 ## Capturing the application's configuration
 
-The application's own reflective usage — its precompiled templates, and
-beans that are filled from parameters or serialized to JSON — is captured
+The application's own reflective usage, which are its precompiled templates
+and the beans that are filled from parameters or serialized to JSON, is captured
 with GraalVM's tracing agent by running the application on the JVM and
 exercising its routes:
 
@@ -46,8 +46,8 @@ cp config/* classes/META-INF/native-image/my-app/
 ```
 
 Templates that generate a URL, a form action or form inputs for a route
-by name — the `{{v route:events/}}`, `{{v route:action:save/}}` and
-`{{v route:inputs:save/}}` [filtered tags](Filtered-Template-Tags) — look
+by name, with the `{{v route:events/}}`, `{{v route:action:save/}}` and
+`{{v route:inputs:save/}}` [filtered tags](Filtered-Template-Tags), look
 the route up by reflecting on the field of that name in your site, so that
 field access has to be registered for the native image. The tracing agent
 records it as long as the page that uses the tag is rendered during the
@@ -91,15 +91,15 @@ deployments.
 
 Routing, bidirectional templates with their filtered tags, the embedded
 Jetty and Tomcat servers, server-sent events, JSON, out-of-container
-tested application logic, and — with ahead-of-time instrumentation —
+tested application logic, and, with ahead-of-time instrumentation,
 web engine continuations, the workflow engine, meta-data merging and
 lazy-loading all work in a native image. Template content is fixed at
 build time: the modification checks that reload changed templates during
 development are inactive.
 
-Templates that are supplied at run time — through a memory or database
-[resource store](Resource-Abstraction) configured as the template
-resource finder — aren't supported, since compiling them would define
+Templates that are supplied at run time, through a memory or database
+[resource store](Resource-Abstraction) that is configured as the template
+resource finder, aren't supported, since compiling them would define
 classes at run time. Database-backed features load their per-database
 driver classes reflectively; the tracing agent run captures the ones the
 application uses.
