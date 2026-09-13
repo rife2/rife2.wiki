@@ -183,7 +183,16 @@ As an alternative to the agent, the same instrumentation can be applied
 ahead of time to the compiled classes with
 `rife.instrument.InstrumentationDeployer`, which makes the agent
 unnecessary at run time and enables continuations inside a
-[GraalVM native image](GraalVM-Native-Image).
+[GraalVM native image](GraalVM-Native-Image). `bld` provides this as the
+`instrument` command, and the RIFE2 Gradle plugin applies it after compilation
+when `instrumentAheadOfTime` is enabled:
+
+```kotlin
+rife2 {
+    version.set("1.10.1")
+    instrumentAheadOfTime.set(true)
+}
+```
 
 ---
 
