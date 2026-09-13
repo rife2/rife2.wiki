@@ -19,6 +19,8 @@ These are the filtered value tags that are supported by the RIFE2 web engine:
 <!--v context:paramRandom/-->       // a random query parameter for the deployment
 <!--v context:paramContId/-->       // query parameter with active continuation ID
 <!--v context:contId/-->            // value of active continuation ID
+<!--v context:csrfToken/-->         // the CSRF token of this browser
+<!--v context:htmxHeaders/-->       // hx-headers attribute with the active CSRF token
 <!--v cookie:[name]/-->             // value of request cookie [name]
 <!--v param:[name]/-->              // value of parameter [name]
 <!--v property:[name]/-->           // value of hierarchical property [name]
@@ -28,6 +30,22 @@ These are the filtered value tags that are supported by the RIFE2 web engine:
 <!--v route:inputs:[field path]/--> // form hidden inputs towards route from field
 <!--v render:[classname]/-->        // the full class name of a ValueRenderer
 ```
+
+When a filtered value has nothing to show, it renders as its tag, like any
+template value that hasn't been set. For `config:`, `cookie:`, `param:`,
+`property:` and `attribute:` this happens when the named data isn't there, so
+a misspelled name or a missing parameter stays visible instead of silently
+disappearing. When the data can legitimately be absent, give the tag default
+content, which can be empty:
+
+```html
+<input name="q" value="{{v param:q}}{{/v}}">
+```
+
+Since 1.10.1, the `context:` values that are only available for some requests
+behave differently: `context:contId` and `context:paramContId` without an
+active continuation, and `context:htmxHeaders` without an active CSRF token,
+render blank unless you give them default content.
 
 ### The tag `context:paramRandom`
 

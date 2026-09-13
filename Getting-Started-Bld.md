@@ -6,7 +6,7 @@ It's not required to install `bld` because it can be launched by executing the
 bld jar as such:
 
 ```console
-java -jar bld-3.0.0.jar
+java -jar bld-3.0.1.jar
 ```
 
 Alternatively, if you want to have `bld` easily accessible from your shell,
@@ -22,11 +22,11 @@ Or with SDKMAN!:
 sdk install bld
 ```
 
-You can also download the `bld-3.0.0.zip` archive from the
+You can also download the `bld-3.0.1.zip` archive from the
 [latest release](https://github.com/rife2/bld/releases/latest) and
 change your environment so that the `bin` directory is added to your `PATH`.
 
-Typing `java -jar bld-3.0.0.jar` or `bld` is interchangeable, they
+Typing `java -jar bld-3.0.1.jar` or `bld` is interchangeable, they
 take the same arguments. These instructions will focus on `bld` for convenience.
 
 ## Create your application
