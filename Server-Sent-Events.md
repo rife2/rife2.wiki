@@ -278,7 +278,7 @@ generated from the route definition:
 <div hx-ext="sse" sse-connect="{{v route:clock/}}" sse-swap="clock">
     <!--v clock_row/-->
 </div>
-<!--b clock_row--><p>The server time is <strong>{{v time/}}</strong></p><!--/b-->
+<!--b clock_row--><p>The server time is <strong><!--v time/--></strong></p><!--/b-->
 ```
 
 The initial page load shows the current server time, and every second each

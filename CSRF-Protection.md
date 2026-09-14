@@ -45,7 +45,7 @@ request the CSRF token is added as one of them:
 
 ```html
 <form action="{{v route:action:save/}}" method="post">
-    {{v route:inputs:save/}}
+    <!--v route:inputs:save/-->
     <input type="text" name="name">
     <input type="submit">
 </form>
