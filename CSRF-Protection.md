@@ -73,7 +73,7 @@ The token is also available from the element context with
 
 The first time a browser needs a token, RIFE2 generates 32 random bytes
 and stores them in a cookie that is `HttpOnly`, `SameSite=Lax`, and
-`Secure` over https. Your pages hand the same token to the browser in
+`Secure` over https, which includes an https [proxy root URL](Hosting). Your pages hand the same token to the browser in
 their forms and scripts, and a verified request has to provide it back,
 either in the `csrfToken` parameter or in the `X-CSRF-Token` header. The
 two are compared in constant time.

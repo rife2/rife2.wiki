@@ -243,6 +243,13 @@ public class HelloAll extends Site {
 }
 ```
 
+RIFE2 also takes the scheme of the request from that URL, so behind an https
+proxy `c.scheme()` returns `https`, `c.secure()` returns `true`, and the
+cookies RIFE2 sets itself, like the [authentication](Authentication-Sessions)
+and [CSRF](CSRF-Protection) cookies, are marked `Secure`.
+
+> **NOTE:** This scheme handling is available as of RIFE2 v1.10.2.
+
 > **NOTE:** The example above changes the root URL even when you're running in
 > development mode on your local machine. You can look into using [Hierarchical Properties](Hierarchical-Properties)
 > in order to only activate this configuration when running in production.
