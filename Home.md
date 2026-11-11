@@ -33,6 +33,7 @@ each run live on the page and link to their own source.**
       * [Static Resources](Static-Resources-Gradle)
     * Maven build tool
       * [Get started](Getting-Started-Maven)
+  * [Hot Reload](Hot-Reload)
   * [Routing](Routing)
   * [Elements](Elements)
   * [Field Annotations](Field-Annotations)
