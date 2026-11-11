@@ -71,6 +71,23 @@ This is the default list:
 If you need to add more types or remove some, you can tweak this list yourself
 by using `RifeConfig.engine().setPassThroughSuffixes()`
 
+Requests with these suffixes never reach your routes, so a route that ends
+in one of them, like `/robots.txt`, is never called. To route it, remove its
+suffix from the list:
+
+```java
+var suffixes = new HashSet<>(RifeConfig.engine().getPassThroughSuffixes());
+suffixes.remove("txt");
+RifeConfig.engine().setPassThroughSuffixes(suffixes);
+```
+
+Requests with that suffix then go through your routes first, and static files
+with it are only served when no route matches them, which includes a `fallback`
+route.
+
+> **NOTE:** As of RIFE2 v1.10.2, out-of-container tests with `MockConversation`
+> don't route these suffixes either, and respond with status 404 instead.
+
 ## Bundling resources into an UberJar
 
 When you choose to deploy your application in an UberJar, you'll want to include
