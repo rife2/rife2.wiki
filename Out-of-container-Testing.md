@@ -203,6 +203,31 @@ Since RIFE2's templates can be used for [other text content](Template-Types),
 like JSON and XML, being able to access the template instance directly in a
 test, can make it very easy to test REST service APIs.
 
+## Setting up with properties
+
+A conversation sets up its site as soon as it's created, so values added
+to `properties()` afterwards aren't visible when `setup()` runs. A site that
+configures itself from [properties](Hierarchical-Properties) in `setup()`
+can be given them when the conversation is created instead:
+
+```java
+class HelloTest {
+    @Test void verifyProxy() {
+        var properties = new HierarchicalProperties()
+            .put("app.proxyRootUrl", "https://example.com");
+        var m = new MockConversation(new AppSite(), properties);
+        // ...
+    }
+}
+```
+
+RIFE2 will use these properties as they are. Since they have no parent here,
+the Java system properties and environment variables aren't visible to the
+site, which keeps the test independent of how the JVM was started. You can add
+`.parent(HierarchicalProperties.createSystemInstance())` to include them.
+
+> **NOTE:** This constructor is available as of RIFE2 v1.10.2.
+
 ## Tearing down the site
 
 Sites that hold on to resources, like a [scheduler](Scheduler), an executor

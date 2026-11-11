@@ -141,6 +141,10 @@ MockConversation().properties()
       System Env Variables
 ```
 
+When you create the conversation with its own properties, through
+`new MockConversation(site, properties)`, the `Site` will use those properties
+as its parent instead, together with any parents that you gave them.
+
 ## Property field injection
 
 Class elements allow you to set the `@Property` on any of the fields.
