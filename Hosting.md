@@ -248,7 +248,7 @@ proxy `c.scheme()` returns `https`, `c.secure()` returns `true`, and the
 cookies RIFE2 sets itself, like the [authentication](Authentication-Sessions)
 and [CSRF](CSRF-Protection) cookies, are marked `Secure`.
 
-> **NOTE:** This scheme handling is available as of RIFE2 v1.10.2.
+> **NOTE:** This scheme handling is available as of RIFE2 v1.11.
 
 > **NOTE:** The example above changes the root URL even when you're running in
 > development mode on your local machine. You can look into using [Hierarchical Properties](Hierarchical-Properties)

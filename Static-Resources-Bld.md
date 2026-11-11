@@ -82,7 +82,7 @@ Requests with that suffix then go through your routes first, and static files
 with it are only served when no route matches them, which includes a `fallback`
 route.
 
-> **NOTE:** As of RIFE2 v1.10.2, out-of-container tests with `MockConversation`
+> **NOTE:** As of RIFE2 v1.11, out-of-container tests with `MockConversation`
 > don't route these suffixes either, and respond with status 404 instead.
 
 ## Bundling resources into an UberJar

@@ -226,7 +226,7 @@ the Java system properties and environment variables aren't visible to the
 site, which keeps the test independent of how the JVM was started. You can add
 `.parent(HierarchicalProperties.createSystemInstance())` to include them.
 
-> **NOTE:** This constructor is available as of RIFE2 v1.10.2.
+> **NOTE:** This constructor is available as of RIFE2 v1.11.
 
 ## Tearing down the site
 
