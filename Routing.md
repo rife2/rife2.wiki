@@ -48,6 +48,27 @@ Note that when creating a public facing HTML website, `get` and `post`
 are the common HTTP methods, the other methods are more applicable to REST
 web services.
 
+### HEAD requests
+
+A route that handles `GET` also answers `HEAD` requests for the same path.
+The element runs as it would for `GET` and the response keeps its status and
+headers, but the servlet container doesn't send its content. Link checkers,
+uptime monitors and crawlers commonly use `HEAD` to check that a page exists.
+
+The element can tell the two apart through `c.method()`, for instance to skip
+expensive work that only produces content. To respond differently to `HEAD`,
+you can register a route for it explicitly. It will take precedence over the
+`GET` route, whichever is registered first:
+
+```java
+get("/report",  c -> { /* render the report    */ });
+head("/report", c -> { /* only set the headers */ });
+```
+
+> **NOTE:** As of RIFE2 v1.11, `GET` routes answer `HEAD` requests. Before
+> that, they responded with status 404 unless `head`, `headGet` or `headPost`
+> registered a route for `HEAD`.
+
 ## Route path
 
 The `route path` is a string literal that needs to match the path section of the
