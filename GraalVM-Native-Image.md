@@ -57,6 +57,25 @@ native image then fails at run time. Tags that target the current route,
 like `<!--v route:inputs:/-->` with an empty name, don't reflect and always
 work.
 
+Static files that are served from the classpath with
+`staticUberJarResourceBase("webapp")` are also missed by the agent, since
+Jetty reads them through the jar's file system instead of through the class
+loader. Without them, the native executable doesn't start. Include them
+with a resource pattern for the base directory you pass. Put it in a
+subdirectory of its own, since copying a new agent run's configuration
+would otherwise overwrite it, for instance in
+`classes/META-INF/native-image/my-app-static/resource-config.json`:
+
+```json
+{
+  "resources": {
+    "includes": [
+      { "pattern": "\\Qwebapp/\\E.*" }
+    ]
+  }
+}
+```
+
 ## Building the executable
 
 ```console

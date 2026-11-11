@@ -184,6 +184,43 @@ Using custom elements for error handling, allows you to display intentional
 messaging and layouts or to add detailed logging and tracking for your
 application.
 
+## Pretty error pages
+
+When an exception isn't handled by an `exception` element, RIFE2 displays
+a pretty error page with the full stack trace, and responds with HTTP
+status 500. This also happens when the site fails to set itself up, for
+every request until the application is restarted. These error pages are
+very convenient during development, but they're turned on by default and
+reveal the internals of your application to anyone visiting it.
+
+For a production deployment, either register an `exception` element, or
+turn the pretty error pages off:
+
+```java
+import rife.config.RifeConfig;
+
+public class AppSite extends Site {
+    public void setup() {
+        RifeConfig.engine().setPrettyEngineExceptions(false);
+        // ...
+    }
+    // public static void main ...
+}
+```
+
+Exceptions that happen while handling a request are then passed on to the
+servlet container, which responds with its own error page. Exceptions while
+setting up the site are thrown right away, so the application fails to
+start instead of serving error pages. RIFE2 still logs the exceptions of
+requests, unless you turn that off with
+`RifeConfig.engine().setLogEngineExceptions(false)`.
+
+> **NOTE:** The HTTP status 500 of the pretty error pages is set as of RIFE2
+> v1.10.2, before they responded with status 200.
+
+> **NOTE:** You can look into using [Hierarchical Properties](Hierarchical-Properties)
+> in order to only turn the pretty error pages off when running in production.
+
 ---
 
 *Next learn more about [Path Info Mapping](Path-Info-Mapping)*
