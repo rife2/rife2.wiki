@@ -33,6 +33,15 @@ anymore. Only when events are triggered later, RIFE2 will look up the
 continuation of the work that is waiting, restore the execution and state
 exactly where it left off and run it inside a new thread.
 
+Paused work doesn't expire, it will wait for its event for as long as the
+workflow exists. The default executor of a workflow uses daemon threads, so
+that it doesn't keep the JVM running by itself. When you use a workflow outside
+of a web application, you'll need to keep your application running for as long
+as the work needs to be available.
+
+> **NOTE:** as of RIFE2 v1.11, paused work doesn't expire and the default
+> executor uses daemon threads.
+
 > **NOTE:** the RIFE2 agent needs to be active for the workflow engine to work,
 > you can find instructions in the [continuations section](Continuations).
 > If the agent is missing, work that pauses for events will fail with an
