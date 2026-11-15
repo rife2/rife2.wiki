@@ -65,6 +65,11 @@ get("/report",  c -> { /* render the report    */ });
 head("/report", c -> { /* only set the headers */ });
 ```
 
+A route that's registered with `route` without any methods handles them all,
+but it isn't an explicit `HEAD` route. Between such a route and a `GET` route
+for the same path, the one that was registered first answers `HEAD`, like it
+does for `GET`.
+
 > **NOTE:** As of RIFE2 v1.11, `GET` routes answer `HEAD` requests. Before
 > that, they responded with status 404 unless `head`, `headGet` or `headPost`
 > registered a route for `HEAD`.
