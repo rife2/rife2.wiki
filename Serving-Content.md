@@ -9,7 +9,22 @@ Route serve = get("/serve", PathInfoHandling.CAPTURE, new ServeContent(datasourc
 ```
 
 You can now access the content directly with your browser, for instance through:  
-`https://localhost:8080/server/newsitem/65/imageSmall`
+`https://localhost:8080/serve/newsitem/65/imageSmall`
+
+Each response carries an `ETag` and a `Last-Modified` date, so that a browser
+that revalidates its copy gets a `304 Not Modified` for as long as the content
+hasn't changed. Storing new content for the path changes its `ETag`. Content
+types that RIFE2 compresses with gzip get a weak `ETag`, since compression
+changes the bytes that are sent.
+
+Raw content that isn't compressed, like audio and video, can also be requested
+in parts through the `Range` header, which players use to seek and which Safari
+and iOS web views require before they play media. An `If-Range` header with
+the content's `ETag` or `Last-Modified` date makes sure that the part comes
+from the version that the browser already has.
+
+> **NOTE:** the `ETag`, `If-None-Match` and `Range` support is available as of
+> RIFE2 v1.11.
 
 Very often, you however also want to integrate this into an HTML page and
 display the content there. The `ContentQueryManager` provides the
