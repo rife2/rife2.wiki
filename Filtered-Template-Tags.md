@@ -157,7 +157,7 @@ These are the RIFE2 filtered tags for localization:
 <!--b lang:[key]:[lang]--><!--/b--> // localization content for specific language
 ```
 
-### The tag `l10:[key]`
+### The tag `l10n:[key]`
 
 Java provides a standard way for localizing content through the use of resource
 bundles. They basically provide a list of key/value mappings where the value
@@ -178,6 +178,13 @@ directly in the template through `l10n:[bundle path]:[key]`. The `ResourceBundle
 will be looked up through the `[bundle path]` and instantiated using a `Locale`
 that uses the default RIFE language obtained from
 `RifeConfig.tools().getDefaultLanguage()`.
+
+> **NOTE:** localized values are encoded defensively. Markup and entities like
+> `<b>` or `&amp;` in a resource bundle are kept as they are, so that
+> translations can contain HTML, and in HTML templates only the characters
+> from U+00A0 up are turned into entities. This means that resource bundle
+> values are trusted content. Text that users provide should be set with
+> `setValueEncoded` instead.
 
 ### The tag `lang:[key]`
 

@@ -176,8 +176,9 @@ which renders the header's JSON form:
 c.hxLocation(new HxLocation(books).target("#main").swap("outerHTML"));
 ```
 
-An `HxLocation` without any context is sent as the plain path, the same
-as `hxLocation(String)`.
+An `HxLocation` without any context is sent as the plain URL, the same
+as `hxLocation(String)`. A route resolves to its absolute URL, like
+`urlFor` does, which htmx accepts since it's on the same origin.
 
 ## Triggering client-side events
 
