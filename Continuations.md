@@ -135,6 +135,12 @@ the `pause()` method.
 Each execution through the `process` method only has one active continuation,
 which gets a unique ID. This ID changes every time the continuation is resumed.
 Usage of previous IDs will start your element logic from the beginning again.
+When the `process` method finishes without pausing, its continuation ends
+too. A link on that last page to the same element still carries the `contId`,
+but it starts your element from the beginning with a new instance.
+
+> **NOTE:** finished continuations end as of RIFE2 v1.11. Before that, a link
+> on the last page ran the same element instance again from the beginning.
 
 When you use RIFE2 `c.urlFor(route)` method or the `route:` filtered template
 value tag to generate your URLs, RIFE2 will automatically add a `contId` request
