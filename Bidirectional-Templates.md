@@ -275,6 +275,31 @@ processing value and block tags, allows the `bv` and `ba` tags to perform
 convenient template content manipulation by merely using related names and 
 separating template into different files.
 
+## Embedding templates
+
+Include tags and blocks cover most of the content that pages share or repeat.
+Sometimes a piece is a template of its own that you fill from Java, like a card
+for each item, and that you then put into a page as a value:
+
+```java
+var board = c.template("board");
+var card = c.template("card");
+for (var item : items) {
+    card.setValue("title", item.title());
+    board.appendValue("cards", c.processTemplate(card));
+}
+c.print(board);
+```
+
+When you set or append a template as a value, its content is generated right
+away. Printing will only process the filtered tags of the template that is
+printed, which is `board` in this case. That's why `c.processTemplate(card)`
+is used: it fills in the card's own `route:`, `webapp:`, `context:` and other
+values that the engine provides, without printing anything.
+
+> **NOTE:** `processTemplate`, and appending a template as a value, are
+> available as of RIFE2 v1.11.
+
 ## Two tag formats
 
 You might have noticed that there are two ways to write RIFE2 template tags.
