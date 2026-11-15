@@ -132,6 +132,27 @@ public class HelloAuthentication extends Site {
 That's it, you now have a functional authenticated site section with a fully
 customizable login and logout experience.
 
+> **NOTE:** RIFE2's authentication keeps its sessions itself and doesn't use the
+> servlet session, so `Logout` leaves `c.session()` alone. If you keep data of
+> the user there, end it when they log out:
+>
+> ```java
+> new Logout(config, TemplateFactory.HTML.get("HelloLogout")) {
+>     protected void initializeLogout(Context c) {
+>         var session = c.session(false);
+>         if (session != null) {
+>             session.invalidate();
+>         }
+>     }
+> }
+> ```
+
+> **NOTE:** the database managers are shared per datasource:
+> `DatabaseSessionValidatorFactory.instance(datasource)` returns the same
+> validator each time, with the same users, sessions and remember managers.
+> Changing their settings, like the session duration or the password
+> encryptor, changes them for every site that uses that datasource.
+
 You can find the [full example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloAuthentication.java)
 in the RIFE2 repository.
 

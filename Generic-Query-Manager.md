@@ -22,6 +22,11 @@ public class Person {
 }
 ```
 
+> **NOTE:** the table and column names come from the bean and its properties,
+> and aren't quoted. A property whose name is a reserved word of your database
+> fails when the table is installed, for instance `value` on H2 2.x. Rename
+> the property, or for H2 add `;NON_KEYWORDS=VALUE` to the JDBC URL.
+
 ## Replace all queries with simple method calls
 
 Instead of writing the SQL queries yourself with the query builder, you can now
