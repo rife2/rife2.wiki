@@ -33,6 +33,13 @@ available content properties to make this HTML as well-formatted as possible
 Where `c` is your `Context`, and `serve` is an instance of the route towards
 the `ServeContent` element you set up.
 
+> **NOTE:** images are considered to be hidpi by default, so the `width` and
+> `height` of the generated tag are half of the stored image's size in
+> pixels, which keeps them sharp on high density screens. The tag above
+> could come from an image that was restricted to a width of 200. Set the
+> `hidpi` content attribute to `false` to use the stored size instead:
+> `.contentAttribute("hidpi", false)`.
+
 ---
 
 *Next learn more about [CMF Example](CMF-Example)*

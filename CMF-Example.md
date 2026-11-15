@@ -35,7 +35,7 @@ public class NewsItem extends MetaData {
             .editable(false));                      // the newsImage property should be edited, not this one
         addConstraint(new ConstrainedProperty("imageMedium")
             .mimeType(MimeType.IMAGE_JPEG)          // the CMF will now store this content as JPEG
-            .contentAttribute("width", 480)         // the image width will be restricted to 490
+            .contentAttribute("width", 480)         // the image width will be restricted to 480
             .editable(false));                      // the newsImage property should be edited, not this one
     }
 

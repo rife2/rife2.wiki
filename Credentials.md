@@ -83,10 +83,17 @@ Encrypts strings for usage with RIFE2.
 You can find a list of supported encryption algorithms in the `StringEncryptor`
 documentation.
 
-Only the OBF (obfuscation) encryption algorithm supports decryption. All the
-others (SHA, MD5, WRP, ...) are one-way algorithms that can only be used to
-verify if the provided encrypted password matches the stored encrypted one, but
-the clear text version can not be reconstituted once they are encrypted.
+Only the OBF and OBFU (obfuscation) encryption algorithms support decryption.
+All the others (SHA, MD5, WRP, ...) are one-way algorithms that can only be
+used to verify if the provided encrypted password matches the stored encrypted
+one, but the clear text version can not be reconstituted once they are
+encrypted.
+
+> **NOTE:** as of RIFE2 v1.11, OBF will switch to OBFU for values that its
+> original format can't represent, like most text with non-ASCII characters.
+> OBFU uses UTF-8, so that it gives the same result on every platform. Values
+> that were stored with the OBF prefix will keep matching and decrypting like
+> before.
 
 ---
 
