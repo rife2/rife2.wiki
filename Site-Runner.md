@@ -63,8 +63,8 @@ Every request method is supported. Headers can have several values and their
 names aren't case-sensitive, and the body can be provided as text, as bytes or
 as a stream.
 
-RIFE2 parses the parameters itself, in the same way that a servlet container
-does: from the query string, from the urlencoded bodies of `POST` and `PUT`
+RIFE2 parses the parameters itself, in the same way as for a deployed site:
+from the query string, from the urlencoded bodies of `POST`, `PUT` and `PATCH`
 requests, and from multipart bodies with the usual upload limits. Like with
 Jetty, a request with a malformed escape such as `%zz` is answered with 400,
 and so is one with a urlencoded body that's larger than 200000 bytes or that has

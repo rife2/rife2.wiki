@@ -115,6 +115,28 @@ so a shared cache keeps the full-page and fragment variants of the same URL
 apart instead of serving one for the other. `printHtmxFragment` (below) does
 this for you; you only need `varyOn` when you do the branching yourself.
 
+## Values sent with PATCH
+
+htmx sends the values of a `PATCH` request in a urlencoded body, like those of
+`POST` and `PUT`. Servlet containers only read such a body for `POST`, and Jetty
+also for `PUT`, so RIFE2 reads the body of a `PATCH` request itself. Its values
+are available as parameters, through `c.parameter()`, `@Parameter` and
+`parametersBean()`, and `c.body()` still gives the body as it was sent:
+
+```java
+patch("/book", c -> {
+    var book = c.parametersBean(Book.class);
+    // ...
+});
+```
+
+The limits are the same as for a form that Jetty reads, which is a body of at
+most 200000 bytes with at most 1000 parameter names. A body beyond those limits
+is answered with status 400, and so is a malformed escape such as `%zz`.
+
+> **NOTE:** values sent with `PATCH` are available as parameters as of
+> RIFE2 v1.11.
+
 ## Steering the browser from the response
 
 htmx acts on a set of `HX-*` response headers, and RIFE2 sets them with
