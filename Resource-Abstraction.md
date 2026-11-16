@@ -56,12 +56,12 @@ var resources = new DirectoryResources(new File("data/resources"));
 resources.addResource("templates/hello.html", "Hello <em><!--v name/--></em>");
 ```
 
-Resource names are relative paths inside the directory, a `/` separator maps
-to a sub-directory. The directory is created when it doesn't exist yet and
-the content is stored as UTF-8. This is handy when the resources should be
-visible and editable as regular files, for instance
-[database migrations](Database-Migrations) can use it to store their version
-state as a plain file next to your application's data.
+The names of the resources are relative paths inside the directory, where
+a `/` separator leads to a sub-directory. The directory will be created
+when it doesn't exist yet, and the content is stored as UTF-8. This is
+handy when you want to see and edit the resources as regular files. For
+instance, [database migrations](Database-Migrations) can use it to store
+their version as a plain file next to the data of your application.
 
 ## Template resources
 

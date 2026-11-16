@@ -1,14 +1,16 @@
 RIFE2 provides JSON parsing, generation and bean conversion in the
-`rife.json` package, without any external dependencies.
+`rife.json` package, so you don't need any external dependencies for that.
+
+> **NOTE:** JSON support is available as of RIFE2 v1.10.
 
 ## Parsing
 
 `Json.parse()` parses any JSON document and returns the corresponding
-value: a `JsonObject`, a `JsonArray`, a `String`, a `Long`, a `Double`,
-a `Boolean`, or `null`. When the expected top-level structure is known,
-`Json.parseObject()` and `Json.parseArray()` return it directly typed.
-Invalid documents raise a `JsonParseException` that carries the line and
-column of the problem.
+value, which can be a `JsonObject`, a `JsonArray`, a `String`, a `Long`, a
+`Double`, a `Boolean`, or `null`. When you already know what the top-level
+structure will be, you can use `Json.parseObject()` or `Json.parseArray()`
+to get it back with the right type. An invalid document will throw a
+`JsonParseException` that tells you the line and the column of the problem.
 
 ```java
 var order = Json.parseObject("""
@@ -16,8 +18,8 @@ var order = Json.parseObject("""
 ```
 
 `JsonObject` extends `LinkedHashMap` and `JsonArray` extends `ArrayList`,
-so the whole collections API is available on them. On top of that they
-provide typed accessors that convert their members on retrieval:
+so you can use the whole collections API with them. On top of that, they
+provide typed accessors that convert their members when you retrieve them:
 `getString`, `getInt`, `getLong`, `getDouble`, `getBoolean`, `getDate`,
 `getInstant`, `getLocalDate`, `getLocalDateTime`, `getLocalTime`,
 `getObject` and `getArray`, each with a variant that takes a default
@@ -31,8 +33,8 @@ var quantity = order.getArray("lines").getObject(0).getInt("quantity");
 
 ## Building and generating
 
-JSON structures are built fluently with `set()`, and the `object()` and
-`array()` methods create nested structures in place:
+You can build JSON structures fluently with `set()`, and the `object()`
+and `array()` methods create nested structures in place:
 
 ```java
 var payload = new JsonObject()
@@ -44,54 +46,53 @@ var payload = new JsonObject()
             .set("quantity", 2)));
 ```
 
-`Json.toString()` serializes any JSON value into its compact string
-representation and `Json.toPrettyString()` into a multi-line indented
-one. They accept strings, numbers, booleans, `null`, maps, collections,
-arrays, dates, temporals, enums, `JsonObject` and `JsonArray`. The
-`toString()` of `JsonObject` and `JsonArray` returns the compact form as
-well. Dates and temporals are serialized as ISO strings, and enums as
-their constant names.
+`Json.toString()` turns any JSON value into a compact string, and
+`Json.toPrettyString()` into an indented one that spans multiple lines.
+They accept strings, numbers, booleans, `null`, maps, collections, arrays,
+dates, temporals, enums, `JsonObject` and `JsonArray`. Calling `toString()`
+on a `JsonObject` or a `JsonArray` will also give you the compact form.
+Dates and temporals are written as ISO strings, and enums as the names of
+their constants.
 
 ## Beans and records
 
 `Json.from()` creates a JSON object from the properties of a bean, or
-converts the elements of a collection. Records are converted through
-their components instead of properties:
+converts the elements of a collection. For records, their components are
+used instead of properties:
 
 ```java
 var json = Json.from(product);
 var array = Json.from(products);
 ```
 
-`Json.toBean()` performs the reverse and fills a new bean instance with
-the members of a JSON object, and `Json.toBeanList()` converts a JSON
-array. Members without a matching property are ignored, nested objects
-and the elements of arrays, collections and maps are converted to the
-types that the properties declare, and records are instantiated through
-their canonical constructor:
+`Json.toBean()` does the reverse and fills a new bean instance with the
+members of a JSON object, while `Json.toBeanList()` turns a JSON array
+into a list of new bean instances. Members that don't have a matching property are ignored.
+Nested objects, and the elements of arrays, collections and maps, are
+converted to the types that the properties declare, and records are
+created through their canonical constructor:
 
 ```java
 var product = Json.toBean(Json.parseObject(document), Product.class);
 ```
 
-Both directions integrate with [constraints](Constraints): properties
-that are constrained as not `serialized` are excluded from `Json.from()`
-and never filled in by `Json.toBean()`, and properties that are not
-`editable` are never filled in either. This keeps fields like password
-hashes out of JSON representations that are built from the same beans
-the application persists.
+Both directions take [constraints](Constraints) into account. Properties
+that are constrained as not `serialized` are left out by `Json.from()` and
+never filled in by `Json.toBean()`, and properties that aren't `editable`
+are never filled in either. This makes it easy to keep fields like password
+hashes out of the JSON that you build from the same beans that your
+application stores.
 
-Converting a bean with cyclical references raises an
+When a bean has cyclical references, the conversion will throw an
 `IllegalArgumentException` instead of recursing endlessly.
 
 ## JSON templates
 
-The [template engine](Bidirectional-Templates) has a JSON template type
-whose templates are looked up as `.json` files through
-`TemplateFactory.JSON`. Whole JSON structures, numbers and literals are
-embedded into template values with `setValue`, while string content
-inside quoted positions is set with `setValueEncoded`, which escapes it
-through the template's JSON encoder:
+The [template engine](Bidirectional-Templates) also has a JSON template
+type, which looks up `.json` files through `TemplateFactory.JSON`. You put
+whole JSON structures, numbers and literals into template values with
+`setValue`, and string content inside quotes with `setValueEncoded`, which
+escapes it with the JSON encoder of the template:
 
 ```json
 {
@@ -100,9 +101,9 @@ through the template's JSON encoder:
 }
 ```
 
-`setBean()` fills the template's values from a bean through the JSON
-bean handler, encoding string content and honoring the `serialized`
-constraint like `Json.from()` does:
+`setBean()` fills the values of the template from a bean, encoding the
+string content and honoring the `serialized` constraint, like `Json.from()`
+does:
 
 ```java
 var t = TemplateFactory.JSON.get("user_payload");
@@ -111,10 +112,9 @@ c.print(t);
 ```
 
 JSON templates can also be streamed as
-[server-sent events](Server-Sent-Events#json-events), where their
-filtered tags are resolved against the context of each receiving
-connection, and the SSE event builder can serialize values directly with
-its `json()` method.
+[server-sent events](Server-Sent-Events#json-events), in which case their
+filtered tags are resolved for each connection that receives them. The
+event builder can also serialize values directly with its `json()` method.
 
 ---
 

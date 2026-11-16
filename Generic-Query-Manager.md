@@ -95,10 +95,10 @@ in the RIFE2 GitHub repository.
 
 > **NOTE:** parameterized restore and count queries are available as of RIFE2 v1.10.
 
-The customized queries above inline their values into the SQL. When the
-values come from user input, or when the same query runs repeatedly with
-different values, you can use where parameters instead and provide the
-values through a prepared statement handler:
+The customized queries above put their values directly into the SQL. When
+the values come from user input, or when you run the same query over and
+over with different values, you can use where parameters instead and
+provide the values through a prepared statement handler:
 
 ```java
 var query = manager.getRestoreQuery()
@@ -112,12 +112,13 @@ var smiths = manager.restore(query, new DbPreparedStatementHandler<>() {
 });
 ```
 
-The values are bound by the database driver and the same query instance can
-be executed over and over with different values. `whereParameterAnd` and
-`whereParameterOr` chain additional parameters, and `whereParameters(Class)`
-generates a parameter for each property of a bean class, named after the
-property. Matching handler variants exist for `restoreFirst`, `count`, and
-the `DbRowProcessor` and `BeanFetcher` overloads of `restore`.
+The values are then bound by the database driver, and you can execute the
+same query instance again and again with different values.
+`whereParameterAnd` and `whereParameterOr` add more parameters, and
+`whereParameters(Class)` generates a parameter for each property of a bean
+class, with the name of that property. There are also handler variants of
+`restoreFirst`, `count`, and the `DbRowProcessor` and `BeanFetcher`
+versions of `restore`.
 
 In the next section you'll learn how to add constraints to your JavaBean to
 customize and enhance the behavior of the `GenericQueryManager`.

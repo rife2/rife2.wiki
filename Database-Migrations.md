@@ -1,16 +1,17 @@
 RIFE2 provides declarative database migrations that evolve your schema
-with explicitly registered version steps.
+through version steps that you register explicitly.
 
 > **NOTE:** database migrations are available as of RIFE2 v1.10.
 
-Nothing is discovered or executed implicitly: you register each migration
-by hand with a version number, and you decide when migrations run. There's
-no classpath scanning, no automatic execution at startup, and no diffing.
+Nothing is ever discovered or executed behind your back. You register each
+migration by hand with a version number, and you decide when the migrations
+run. There's no classpath scanning, no automatic execution at startup, and
+no diffing.
 
 ## Writing a migration
 
-A migration extends `DbMigration` and declares its steps in `up()`. Steps
-are query builders, literal SQL statements, or Java logic:
+A migration extends `DbMigration` and declares its steps in `up()`. These
+steps can be query builders, literal SQL statements, or Java logic:
 
 ```java
 public class CreateArticles extends DbMigration {
@@ -25,16 +26,16 @@ public class CreateArticles extends DbMigration {
 ```
 
 The protected factory methods like `createTable` and `createIndex` create
-regular [query builders](Query-Builders) that are bound to the datasource
-that is being migrated. Creating a builder doesn't add a step, every step
-is explicitly added with `add`.
+regular [query builders](Query-Builders) for the datasource that is being
+migrated. Creating a builder doesn't add a step though, you always add each
+step yourself with `add`.
 
 ## Making a migration reversible
 
-A migration that extends `DbMigration` directly is irreversible, rolling
-it back raises `IrreversibleMigrationException`. To make a migration
-reversible, extend `ReversibleDbMigration` instead and also declare the
-reverse steps in `down()`:
+A migration that extends `DbMigration` directly is irreversible, and
+rolling it back will throw an `IrreversibleMigrationException`. To make a
+migration reversible, you extend `ReversibleDbMigration` instead and also
+declare the reverse steps in `down()`:
 
 ```java
 public class CreateArticles extends ReversibleDbMigration {
@@ -53,14 +54,14 @@ public class CreateArticles extends ReversibleDbMigration {
 }
 ```
 
-The base class you pick declares the reversibility, it's visible right in
-the class declaration.
+The base class that you pick declares whether a migration is reversible,
+so you can see it right in the class declaration.
 
 ## Registering and running
 
-Migrations are registered on a `DbMigrations` instance with strictly
-increasing version numbers, this list is the complete migration history of
-your application:
+You register your migrations on a `DbMigrations` instance with strictly
+increasing version numbers, and this list is the complete migration history
+of your application:
 
 ```java
 var migrations = new DbMigrations(datasource)
@@ -72,21 +73,22 @@ migrations.migrate();
 
 `migrate()` looks at the current version, executes only the migrations
 that haven't been applied yet, and records the new version. Running it
-again does nothing until you register a higher version. `rollback()`
-reverses the last applied migration, and both methods accept an explicit
-target version.
+again will do nothing until you register a higher version. `rollback()`
+reverses the last migration that was applied, and you can also give both
+methods an explicit target version.
 
-Each migration executes inside a transaction together with its version
-update: when a step fails, that migration's changes and the version roll
-back together. Note that not every database can roll back DDL, there a
-failed migration can leave part of its schema changes behind.
+Each migration executes inside a transaction together with the update of
+its version, so when a step fails, the changes of that migration and the
+version are rolled back together. Note that not every database can roll
+back DDL, so with those a failed migration can leave part of its schema
+changes behind.
 
 ## Version state
 
 The current version is stored as the content of a resource through the
-[resource abstraction](Resource-Abstraction). Use `DatabaseResources` to
-store it in the same database, it has to be installed explicitly
-beforehand, or `DirectoryResources` to store it as a plain file:
+[resource abstraction](Resource-Abstraction). You can use
+`DatabaseResources`, which you have to install beforehand, to store it in
+the same database, or `DirectoryResources` to store it as a plain file:
 
 ```java
 var migrations = new DbMigrations(datasource)
@@ -94,19 +96,19 @@ var migrations = new DbMigrations(datasource)
     .add(1, new CreateArticles());
 ```
 
-The resource name defaults to `rife/migrations/version` and can be changed
-through `RifeConfig.migrations()` or per instance. The content of the
-state resource is trusted as-is.
+The resource name defaults to `rife/migrations/version`, and you can
+change it through `RifeConfig.migrations()` or for each instance. RIFE2
+trusts the content of that resource as it is.
 
 The methods with a `From` suffix, like `migrateFrom` and `rollbackFrom`,
-don't use the stored version: the current version is passed in as an
-argument and the new one is returned, storing it is up to the caller.
+don't use the stored version. You pass in the current version as an
+argument and get the new one back, which leaves storing it up to you.
 
 ## Java logic steps
 
-Some transformations can't be expressed as a single query. A
-`DbMigrationAction` step executes Java logic in sequence with the other
-steps, using the query manager that is passed in:
+Some transformations can't be expressed as a single query. For those,
+a `DbMigrationAction` step executes Java logic in sequence with the other
+steps, using the query manager that it receives:
 
 ```java
 public void up() {
@@ -119,9 +121,9 @@ public void up() {
 
 ## Adopting an existing database
 
-`baseline(version)` records a version without executing anything, this
-declares an existing schema to already be at that version so that only
-later migrations will be applied:
+`baseline(version)` records a version without executing anything. This
+declares that an existing schema is already at that version, so that only
+the later migrations will be applied:
 
 ```java
 migrations.baseline(3);
@@ -131,17 +133,17 @@ migrations.migrate(); // only executes versions above 3
 ## Previewing
 
 `preview()` generates the SQL statements of the pending migrations
-without executing anything, for instance to hand to a DBA for review.
-Every migration starts with a SQL comment, action steps appear as a
-placeholder comment since their Java logic can't be previewed.
+without executing anything, for instance so that a DBA can review them.
+Every migration starts with a SQL comment, and action steps appear as a
+placeholder comment, since their Java logic can't be previewed.
 
 ```java
 System.out.println(migrations.preview());
 ```
 
 Migrations are meant to be run as an explicit operation from a single
-place, concurrent `migrate` calls from several application instances
-against the same database aren't coordinated.
+place, since concurrent `migrate` calls from several instances of your
+application against the same database aren't coordinated.
 
 ---
 

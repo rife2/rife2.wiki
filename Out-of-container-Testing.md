@@ -230,11 +230,11 @@ site, which keeps the test independent of how the JVM was started. You can add
 
 ## Tearing down the site
 
-Sites that hold on to resources, like a [scheduler](Scheduler), an executor
-or an [SSE broadcaster](Server-Sent-Events), release them in the `destroy()`
-method of their router, which RIFE2 calls when the web application tears
-down. A conversation can perform that teardown too, which both releases
-those resources between tests and makes the teardown itself testable:
+When your site holds on to resources, like a [scheduler](Scheduler), an
+executor or an [SSE broadcaster](Server-Sent-Events), you release them in
+the `destroy()` method of your router, which RIFE2 calls when the web
+application shuts down. A conversation can do that too, which releases
+those resources between tests, and also lets you test the shutdown itself:
 
 ```java
 class HelloTest {
@@ -246,15 +246,15 @@ class HelloTest {
 }
 ```
 
-`MockConversation` is `AutoCloseable`, so a try-with-resources block calls
-`destroy()` on the site and on all its grouped routers when it ends,
-`destroy()` can also be called directly. Destroying a conversation more
-than once has no additional effect.
+`MockConversation` is `AutoCloseable`, so a try-with-resources block will
+call `destroy()` on the site and on all its grouped routers when it ends,
+and you can also call `destroy()` yourself. Destroying a conversation more
+than once won't do anything more.
 
 The active `Datasource` and `Scheduler` instances are deliberately not
-closed and stopped, unlike the teardown of a web application in a servlet
-container, since those are shared by the whole JVM and other tests can
-still be using them.
+closed and stopped, unlike when a web application shuts down in a servlet
+container, since they're shared by the whole JVM and other tests can still
+be using them.
 
 ---
 

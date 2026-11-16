@@ -185,10 +185,10 @@ rife2 {
 > call as expected, it will trigger an exception that indicates instrumentation
 > is missing.
 
-As an alternative to the agent, the same instrumentation can be applied
+Instead of using the agent, you can also apply the same instrumentation
 ahead of time to the compiled classes with
-`rife.instrument.InstrumentationDeployer`, which makes the agent
-unnecessary at run time and enables continuations inside a
+`rife.instrument.InstrumentationDeployer`. The agent is then not needed
+anymore at run time, and continuations will also work inside a
 [GraalVM native image](GraalVM-Native-Image). `bld` provides this as the
 `instrument` command, and the RIFE2 Gradle plugin applies it after compilation
 when `instrumentAheadOfTime` is enabled:

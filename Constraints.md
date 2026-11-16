@@ -50,11 +50,11 @@ public class Person extends MetaData {
 }
 ```
 
-As of RIFE2 v1.10, a constrained property can be marked with `file` to
-indicate that it receives its content through file uploads, which
-group-scoped bean population uses to leave the stored content untouched
-when no upload arrived. A constrained property can also map to a database
-column with a different name than the property, through `columnName`:
+As of RIFE2 v1.10, you can mark a constrained property with `file` to
+indicate that it receives its content through file uploads. When you fill
+a bean for a group, this will leave the stored content untouched when no
+upload arrived. A constrained property can also map to a database column
+with a different name than the property, through `columnName`:
 
 ```java
         addConstraint(new ConstrainedProperty("name")

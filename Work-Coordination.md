@@ -75,11 +75,11 @@ confirmation will not be queued but be discarded instead. `ConfirmationWork`
 will then not resume immediately but pause until the confirmation comes through
 afterwards.
 
-Events are delivered to the registered listeners before any work that is
-paused for them is resumed. Events that work triggers after being woken up
-are therefore always delivered to listeners after the event that woke the
-work up. Note that no ordering is guaranteed between events that are
-triggered concurrently from independent threads.
+Events are delivered to the registered listeners before the work that's
+paused for them is resumed. This means that the events that work triggers
+after it woke up will always reach the listeners after the event that woke
+it up. Note that there's no guaranteed order for events that are triggered
+at the same time from independent threads.
 
 ## Test the example
 
@@ -122,10 +122,10 @@ in the RIFE2 GitHub repository.
 
 ## Handling work errors
 
-When work throws an exception, the workflow treats it as finished work, so
-`waitForNoWork()` and `waitForPausedWork()` return normally. Failures are
-logged to the `rife.workflow` logger, unless you register your own error
-listeners:
+When work throws an exception, the workflow considers it to be finished,
+so `waitForNoWork()` and `waitForPausedWork()` will return normally. The
+failures are logged to the `rife.workflow` logger, unless you register your
+own error listeners:
 
 ```java
 workflow.addErrorListener(error -> {
@@ -135,15 +135,15 @@ workflow.addErrorListener(error -> {
 ```
 
 Error listeners are called on the thread that was executing the work, and
-registering at least one listener replaces the default logging. This is
-the mechanism to detect failures when coordinating work: after
-`waitForNoWork()` returns, your error listener will have received an
-error for every work instance that didn't complete successfully.
+as soon as you register one, the default logging won't happen anymore.
+This is how you detect failures when you coordinate work, since after
+`waitForNoWork()` returns, your error listener will have received an error
+for every work instance that didn't complete successfully.
 
-`waitForPausedWork()` returns a boolean to distinguish the two reasons it
-can return: `true` when work is actually paused for events, and `false`
-when no active work remains that could still pause, for instance because
-all work has finished or has failed:
+`waitForPausedWork()` returns a boolean, so that you can tell why it
+returned. It's `true` when work is actually paused for events, and `false`
+when there's no active work left that could still pause, for instance
+because all the work has finished or failed:
 
 ```java
 workflow.start(new PaymentWork());

@@ -123,8 +123,8 @@ Groups are used for validation in two ways:
 * either you only validate the rules for a specific group
 * or you focus on the errors that only apply to a specific group
 
-They can also declare the scope of a form when populating a bean from
-request parameters, this is explained below.
+Groups can also declare which properties a form contains when you fill a
+bean from the request parameters, which is explained below.
 
 For example, validating a group could look like this:
 
@@ -156,9 +156,10 @@ And focusing on the errors of a particular group could look like this:
 
 > **NOTE:** group-scoped bean population is available as of RIFE2 v1.10.
 
-Besides validating in steps, a group can declare exactly which properties a
-form contains. The `parametersBean` variants that take a group name populate
-only the group's properties from the request parameters:
+Besides validating in steps, a group can also declare exactly which
+properties a form contains. The `parametersBean` variants that take a group
+name will only fill in the properties of that group from the request
+parameters:
 
 ```java
     var person = restorePerson();
@@ -166,17 +167,19 @@ only the group's properties from the request parameters:
     person.validateGroup("step2");
 ```
 
-The group declares exactly what the form submitted: a property of the group
-whose parameter is absent will be reset, so unchecked checkboxes and cleared
-fields come through correctly: a boolean property becomes `false`, since
-browsers don't send checkboxes that aren't checked, the other properties are
-reset to the value of a new bean instance. Only put the properties that the
-form actually submits in the group, since anything that doesn't arrive is
-reset, including controls that browsers don't send. Properties
-outside of the group keep their current values. Each property is populated
-through a single transport: a property with a `file` constraint is only
-assigned from file uploads and keeps its stored content when no upload
-arrived, while the other properties are only assigned from regular
+The group declares exactly what the form submitted, so a property of the
+group whose parameter is missing will be reset. This makes unchecked
+checkboxes and cleared fields come through correctly. A boolean property
+becomes `false`, since browsers don't send checkboxes that aren't checked,
+and the other properties are reset to the value of a new bean instance.
+You should thus only put the properties that the form actually submits in
+the group, since anything that doesn't arrive will be reset, including the
+controls that browsers don't send. The properties outside of the group
+keep their current values.
+
+Each property is also only filled in one way. A property with a `file`
+constraint only receives file uploads, and keeps its stored content when
+no upload arrived, while the other properties only receive regular
 parameter values.
 
 If the properties that a form contains aren't declared as a group, you can
