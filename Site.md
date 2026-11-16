@@ -184,6 +184,12 @@ Using custom elements for error handling, allows you to display intentional
 messaging and layouts or to add detailed logging and tracking for your
 application.
 
+RIFE2 still logs the exceptions that reach the `exception` element, since it
+can't tell an expected failure from a bug. Catch expected failures in the
+element that causes them, or turn the logging off with
+`RifeConfig.engine().setLogEngineExceptions(false)` and log what you need in
+the `exception` element.
+
 ## Pretty error pages
 
 When an exception isn't handled by an `exception` element, RIFE2 displays
