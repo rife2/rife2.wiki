@@ -84,6 +84,37 @@ pages, so it has no way of providing the token. You can configure the
 cookie names, the parameter name and the header name through
 `RifeConfig.engine()`.
 
+## Binding the token to your users
+
+A site that can write cookies for your domain, like a compromised
+subdomain, could plant a token of its own in the browser and then submit
+that same token. When your users log in with RIFE2's
+[authentication](Authentication-Sessions), you can prevent that by giving
+the `CsrfProtected` element your `AuthConfig` and by setting a secret:
+
+```java
+RifeConfig.engine().setSecret(System.getenv("MYAPP_SECRET"));
+
+before(new CsrfProtected(config));
+```
+
+The token of a user that's logged in will then be signed for that user
+with the secret, and a token that isn't signed for the current user is
+refused. The browser also gets a new token when the user logs in or out.
+Since that new token is given out when a page is loaded, a page that was
+loaded before logging in can't submit its forms anymore, so you should load
+a page after logging in, for instance by redirecting. Pages where nobody is
+logged in, like your login form, keep using a plain token.
+
+The secret has to be at least 32 bytes long and you should keep it out of
+your sources. All the instances of your application need the same secret,
+and it has to stay the same when your application restarts, otherwise the
+pages that your users had open can't submit their forms anymore. Without a
+secret, the token works like before, even when you provide the
+`AuthConfig`.
+
+> **NOTE:** binding the token to your users is available as of RIFE2 v1.11.
+
 ## Handling refusals
 
 A request that doesn't provide a valid token is refused by the element
