@@ -52,7 +52,9 @@ constructors to be used. This can for instance be useful for dependency
 injection.
 
 Like for element classes, each request will receive a different element
-instance, which the `Supplier` creates.
+instance, which the `Supplier` creates. RIFE2 also calls the `Supplier` once
+when the route is set up, to find out the class of the element, so you should
+keep side effects out of the element constructor.
 
 ```java
 get("/hello", () -> new HelloMessage("Hello World"));

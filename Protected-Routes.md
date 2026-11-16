@@ -104,6 +104,12 @@ public class HelloAuthentication extends Site {
 }
 ```
 
+> **NOTE:** The `landing` and `logout` fields belong to the site, even though
+> their routes are registered in the group. A `route:` tag in a template that
+> these routes print is looked up in the group router, so refer to the fields
+> with an absolute path, like `<a href="{{v route:.logout/}}">`. A tag that can't be
+> resolved renders as itself, see [Filtered Template Tags](Filtered-Template-Tags).
+
 Finally, we need to add a few users that can log in and indicate that only one
 with the `admin` role is able to pass authentication:
 
