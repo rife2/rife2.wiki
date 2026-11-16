@@ -102,6 +102,14 @@ Route add = post("/add", c -> {
 });
 ```
 
+Note that `parametersBean` will only fill in the properties that can be
+edited. When a property is constrained with `editable(false)`, for instance an
+`id` that the database generates, RIFE2 ignores the parameter with that name,
+even when the request sends it. If you need such a value, to know which bean
+to update for instance, you can read it yourself with `c.parameterInt("id")`.
+Otherwise the property stays empty and the bean can fail its validation,
+which can be confusing if you're not expecting it.
+
 ## Constrained beans
 
 RIFE2 also supports providing constraints that apply to the bean as a whole,
