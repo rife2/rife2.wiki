@@ -86,6 +86,13 @@ native-image --no-fallback -cp "rife2.jar:jakarta.servlet-api.jar:jetty jars:cla
 The resulting executable is self-contained and will directly start the
 embedded server.
 
+If your site draws or scales images, for instance when the
+[content management framework](Content-Management-Framework) imports them,
+start the executable with `-Djava.awt.headless=true`, and do the same for
+the tracing agent run. On a Mac, image drawing fails in a native image
+without it. Giving the property to `native-image` doesn't help, since it
+only applies while the image is built.
+
 ## Ahead-of-time instrumentation
 
 [Continuations](Continuations), the
