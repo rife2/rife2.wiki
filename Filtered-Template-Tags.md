@@ -21,6 +21,7 @@ These are the filtered value tags that are supported by the RIFE2 web engine:
 <!--v context:contId/-->            // value of active continuation ID
 <!--v context:csrfToken/-->         // the CSRF token of this browser
 <!--v context:htmxHeaders/-->       // hx-headers attribute with the active CSRF token
+<!--v context:nativeAppScript/-->   // the script that the pages need inside an app
 <!--v cookie:[name]/-->             // value of request cookie [name]
 <!--v param:[name]/-->              // value of parameter [name]
 <!--v property:[name]/-->           // value of hierarchical property [name]
@@ -46,6 +47,22 @@ Since 1.10.1, the `context:` values that are only available for some requests
 behave differently: `context:contId` and `context:paramContId` without an
 active continuation, and `context:htmxHeaders` without an active CSRF token,
 render blank unless you give them default content.
+
+### The tag `context:nativeAppScript`
+
+Since 1.11, a site that runs inside an iOS, macOS, visionOS or Android app
+includes the script that its pages need there with this tag in their
+`<head>`, after the viewport `<meta>`:
+
+```html
+<!--v context:nativeAppScript/-->
+```
+
+It renders a `<script>` element when the property `rife.nativeapp.platform`
+is set, which the app tells the site through `rife.nativeapp.NativeApp`, and
+is blank otherwise, like in a browser. Only a [site runner](Site-Runner)
+that's told the platform serves the script itself. What the script does is
+described in [rife2-native-app](https://github.com/rife2/rife2-native-app#the-pages).
 
 ### The tag `context:paramRandom`
 

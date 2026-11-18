@@ -93,6 +93,15 @@ the tracing agent run. On a Mac, image drawing fails in a native image
 without it. Giving the property to `native-image` doesn't help, since it
 only applies while the image is built.
 
+## Inside an app
+
+A site can also be built into a shared library that an iOS, macOS,
+visionOS or Android app links, which answers its web view without a server.
+`rife.nativeapp` has the C functions that the app calls, and
+[rife2-native-app](https://github.com/rife2/rife2-native-app) has the code of
+the apps and a bld extension that builds the library and checks it. The
+[Site Runner](Site-Runner) page describes how a site runs like that.
+
 ## Ahead-of-time instrumentation
 
 [Continuations](Continuations), the

@@ -251,16 +251,27 @@ needs the RIFE2 jar and `jakarta.servlet-api`, but neither Jetty nor Tomcat.
 Templates have to be precompiled and continuations instrumented ahead of time,
 as described on that page.
 
-The site runner API is plain Java. To call it from a web view, your application
-needs a C entry point that wraps `handle`, with callbacks for the listener, and
-the code on the side of the web view that calls it. Since that bridge needs
-GraalVM's SDK and the API of your platform, it belongs in your application and
-not in RIFE2.
+The site runner API is plain Java. To call it from a web view, an application
+needs C functions that wrap `handle`, with callbacks for the listener, and code
+on the side of the web view that calls them. RIFE2 has the C functions in
+`rife.nativeapp`, which native-image only exports when it builds a shared
+library. Its `NativeApp` starts the site that `META-INF/services/rife.engine.Site`
+names, or that a `rife.nativeapp.SiteProvider` named in the same way makes,
+and gives it the platform, the directories and the address that the app has
+for it as `rife.nativeapp.*` properties, which
+[rife2-native-app](https://github.com/rife2/rife2-native-app#the-site) lists.
+A template includes `<!--v context:nativeAppScript/-->` in its `<head>` for the
+script that the pages need inside an app.
 
-### Bridging a web view
+The side of the web view is in
+[rife2-native-app](https://github.com/rife2/rife2-native-app): a Swift package
+for iOS, macOS and visionOS apps, the classes for Android apps, and a bld extension that
+builds the native library and checks that it answers like the JVM.
 
-A bridge isn't large, a few hundred lines for both sides, but a few things are
-easy to get wrong:
+### Bridging a web view yourself
+
+A bridge of your own isn't large, a few hundred lines for both sides, but a few
+things are easy to get wrong:
 
 * Give each request an id and keep the `SiteRequest` in a map, so that the web
   view can cancel it. Remove it when the listener gets its final call, or right
