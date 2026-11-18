@@ -211,8 +211,19 @@ set and adds them to the requests they apply to, by host, domain, path, expiry
 and secure flag. The cookies then never reach the web view, so scripts don't
 see them: `document.cookie` stays empty, and a cookie that a script sets never
 reaches the site, since the jar replaces the `Cookie` header that a request
-came with. A jar is also what you need when your application talks to the site
-without a web view.
+came with. Like a browser, it leaves out a cookie that's `SameSite=Strict`
+when another site made the request, a frame of it inside a page for
+instance, and also a `Lax` one, or one without `SameSite`, unless that
+request opens a page without changing something: a `POST`, or what a
+script or a frame of that site asks for, gets neither. It knows that from the
+`Sec-Fetch-Site` header, or else from `Origin`. A web view inside an app
+usually only sends `Origin`, and only with a post, so a `GET` that another
+site's frame makes, of an image or a script, still gets them: the CSRF
+tokens of your site are what keeps it safe. An `Origin` of `null` is another
+site's, which is what a sandboxed frame sends, but also what a page sends
+on its own posts when its referrer policy is `no-referrer`; inside an app,
+`same-origin` or `strict-origin` keeps those cookies. A jar is also what
+you need when your application talks to the site without a web view.
 
 With a `SiteCookieStore`, the cookies that have an expiry also survive a restart
 of your application, which is useful for a remembered login for instance.
