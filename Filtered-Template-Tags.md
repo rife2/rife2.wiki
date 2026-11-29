@@ -196,6 +196,10 @@ will be looked up through the `[bundle path]` and instantiated using a `Locale`
 that uses the default RIFE language obtained from
 `RifeConfig.tools().getDefaultLanguage()`.
 
+In both forms, a key that isn't in the bundles leaves the value alone, so the
+tag's default content shows, or the tag itself when it has none. A
+`[bundle path]` that can't be found throws a `ResourceBundleNotFoundException`.
+
 > **NOTE:** localized values are encoded defensively. Markup and entities like
 > `<b>` or `&amp;` in a resource bundle are kept as they are, so that
 > translations can contain HTML, and in HTML templates only the characters
