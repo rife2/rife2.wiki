@@ -49,6 +49,21 @@ appropriate value. As far is your element implementation is concerned, nothing
 changes, and it will get the value from the property collection that is the
 closest in the hierarchy.
 
+## Empty values
+
+An environment variable or a system property can be set to an empty string,
+for instance with `-DconfigParameter1=` or with a variable that a deployment
+leaves empty. RIFE2 treats that as a property that isn't configured wherever it
+reads a string or checks for a value: `getValueString` returns its default
+value, and `hasValue`, `c.hasProperty` and `@Property` fields see the property
+as not set.
+
+The property is still in the hierarchy though. `contains` returns `true`, and
+`getValue`, `c.property` and the `property:` template tag give back the empty
+string as it's stored. An empty value also hides a value with the same name in
+a property collection that's farther away, since the lookup stops at the
+closest collection that has the name.
+
 ## Custom properties file
 
 It's common practice to store sensitive data like passwords, private keys, API
@@ -164,6 +179,10 @@ public class YourElement implements Element {
     }
 }
 ```
+
+A property that isn't set, or that has an empty value, leaves the field as it
+is. A field like `@Property int port = 8080` keeps `8080` when the site is
+started with `-Dport=`.
 
 ---
 
