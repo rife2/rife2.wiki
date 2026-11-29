@@ -55,7 +55,7 @@ class HelloTest {
 }
 ```
 
-> **TIP** : You can find many more [testing examples](https://github.com/rife2/rife2/blob/main/examples/test/java/rife/HelloTest.java) in the RIFE2 GitHub repository.
+> **TIP** : You can find many more [testing examples](https://github.com/rife2/rife2/blob/main/examples/test/java/rife/examples/HelloTest.java) in the RIFE2 GitHub repository.
 
 Now run the test with `bld`:
 

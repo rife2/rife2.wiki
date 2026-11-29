@@ -49,7 +49,7 @@ public class AppSite extends Site {
 }
 ```
 
-> **TIP** : You can find this [link example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloLink.java) in the RIFE2 GitHub repository.
+> **TIP** : You can find this [link example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/examples/HelloLink.java) in the RIFE2 GitHub repository.
 
 The `c.urlFor(hello)` call takes the `hello` route field and generates an
 absolute URL towards it, using the active context.
@@ -103,7 +103,7 @@ public class AppSite extends Site {
 }
 ```
 
-> **TIP** : You can find this [route group example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloGroup.java) in the RIFE2 GitHub repository.
+> **TIP** : You can find this [route group example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/examples/HelloGroup.java) in the RIFE2 GitHub repository.
 
 When you visit [http://localhost:8080/group/hello](http://localhost:8080/group/hello),
 in your browser you'll see:
@@ -165,7 +165,7 @@ public class AppSite extends Site {
 }
 ```
 
-> **TIP** : You can find this [error handling example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloErrors.java) in the RIFE2 GitHub repository.
+> **TIP** : You can find this [error handling example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/examples/HelloErrors.java) in the RIFE2 GitHub repository.
 
 Try to visit [http://localhost:8080/treasure](http://localhost:8080/treasure),
 and you'll see:

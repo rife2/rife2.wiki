@@ -263,7 +263,7 @@ public class HelloDependencyInjection extends Site {
 }
 ```
 
-> **TIP** : You can find a [complete example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloDependencyInjection.java)
+> **TIP** : You can find a [complete example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/examples/HelloDependencyInjection.java)
 of these dependency injection techniques in the RIFE2 GitHub repository.
 
 ---

@@ -65,7 +65,7 @@ demonstrating this, here are the extracted relevant lines:
     }
 ```
 
-> **TIP** : You can find a [complete example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloValidation.java)
+> **TIP** : You can find a [complete example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/examples/HelloValidation.java)
 of how to use validation in the RIFE2 GitHub repository.
 
 You can also perform any validation logic of your own and add custom validation

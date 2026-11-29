@@ -647,4 +647,4 @@ assertEquals("42.10", events.get(0).getTemplate().getValue("price"));
 
 ---
 
-*Next learn more about [Out-of-container Testing](Out-of-container-Testing)*
+*Next learn more about [htmx Support](htmx-Support)*

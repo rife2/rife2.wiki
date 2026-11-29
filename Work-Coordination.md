@@ -117,7 +117,7 @@ Will print:
 Sending payment test
 ```
 
-You can find the [full example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloWorkflow.java)
+You can find the [full example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/examples/HelloWorkflow.java)
 in the RIFE2 GitHub repository.
 
 ## Handling work errors

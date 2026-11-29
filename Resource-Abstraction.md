@@ -130,7 +130,7 @@ public class HelloResources extends Site {
 }
 ```
 
-You can find this [complete example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloResources.java)
+You can find this [complete example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/examples/HelloResources.java)
 in the RIFE2 repository.
 
 The example above changes the `TemplateFactory.HTML` instance that is used

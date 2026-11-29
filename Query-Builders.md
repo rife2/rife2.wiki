@@ -68,7 +68,7 @@ public class AppSite extends Site {
     }
 }
 ```
-> **TIP** : You can find the full [database example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloDatabase.java) in the RIFE2 GitHub repository.
+> **TIP** : You can find the full [database example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/examples/HelloDatabase.java) in the RIFE2 GitHub repository.
 
 The `install` route listens to the `/install` path, executes the `createQuery`
 to create the database table and prints out a success message. If you visit it

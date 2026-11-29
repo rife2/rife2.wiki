@@ -120,7 +120,7 @@ public class HelloWorld implements Element {
 }
 ```
 
-> **TIP** : You can find this [cookie flow example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloCookieFlow.java) in the RIFE2 GitHub repository.
+> **TIP** : You can find this [cookie flow example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/examples/HelloCookieFlow.java) in the RIFE2 GitHub repository.
 
 In the example above, the `counter` cookie field will be filled in when a
 cookie of that name was sent with the request.
@@ -204,7 +204,7 @@ public class HelloParameterFlow extends Site {
 }
 ```
 
-> **TIP** : You can find this [parameter flow example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloParameterFlow.java) in the RIFE2 GitHub repository.
+> **TIP** : You can find this [parameter flow example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/examples/HelloParameterFlow.java) in the RIFE2 GitHub repository.
 
 Let's step through what happens in the example above:
 

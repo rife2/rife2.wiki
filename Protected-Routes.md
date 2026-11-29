@@ -159,7 +159,7 @@ customizable login and logout experience.
 > Changing their settings, like the session duration or the password
 > encryptor, changes them for every site that uses that datasource.
 
-You can find the [full example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloAuthentication.java)
+You can find the [full example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/examples/HelloAuthentication.java)
 in the RIFE2 repository.
 
 ---

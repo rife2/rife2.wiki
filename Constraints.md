@@ -136,7 +136,7 @@ take the default order constraint into account:
         //...
 ```
 
-> **TIP** : You can find a [complete example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloValidation.java)
+> **TIP** : You can find a [complete example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/examples/HelloValidation.java)
 of how to use constraints in the RIFE2 GitHub repository.
 
 ## Dynamic constraints
