@@ -199,7 +199,7 @@ that uses the default RIFE language obtained from
 > **NOTE:** localized values are encoded defensively. Markup and entities like
 > `<b>` or `&amp;` in a resource bundle are kept as they are, so that
 > translations can contain HTML, and in HTML templates only the characters
-> from U+00A0 up are turned into entities. This means that resource bundle
+> that have a named HTML entity, like `é` or `€`, are turned into entities. This means that resource bundle
 > values are trusted content. Text that users provide should be set with
 > `setValueEncoded` instead.
 
