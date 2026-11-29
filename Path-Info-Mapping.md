@@ -85,6 +85,12 @@ Both the URLs [http://localhost:8080/hello/Jimmy](http://localhost:8080/hello/Ji
 and [http://localhost:8080/hello/Jimmy/John](http://localhost:8080/hello/Jimmy/John)
 will now work.
 
+When `c.urlFor` or a `route:` tag builds a URL for this route, it uses the
+first mapping whose parameters are all given and adds the other parameters to
+the query string. Here, a URL with both names becomes `/hello/Jimmy?last=John`,
+so put the mapping with the most parameters first when you want all of them in
+the path.
+
 ---
 
 *Next learn more about [Continuations](Continuations)*
