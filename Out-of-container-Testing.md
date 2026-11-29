@@ -228,6 +228,36 @@ site, which keeps the test independent of how the JVM was started. You can add
 
 > **NOTE:** This constructor is available as of RIFE2 v1.11.
 
+## Restoring the configuration
+
+`RifeConfig` is one configuration for the whole JVM. When a test changes it,
+or runs a site whose `setup()` does, like with
+`RifeConfig.engine().setProxyRootUrl()`, the change stays in place for the
+tests that run after it. Save the configuration first, and it's restored when
+the try-with-resources block ends, also when the test fails:
+
+```java
+class HelloTest {
+    @Test void verifyProxy() {
+        try (var saved = RifeConfig.instance().save()) {
+            RifeConfig.engine().setProxyRootUrl("https://example.com");
+            var m = new MockConversation(new AppSite());
+            // ...
+        }
+    }
+}
+```
+
+`RifeConfig.instance().withSaved(() -> ...)` does the same for the code in a
+lambda. For every test of a class, call `save()` in a `@BeforeEach` method and
+`close()` on the result in an `@AfterEach` method.
+
+Only the settings are restored, not what was already built from them, like
+templates that were compiled. Tests that run in parallel in the same JVM still
+share the configuration, so keep the tests that change it sequential.
+
+> **NOTE:** Saving the configuration is available as of RIFE2 v1.11.
+
 ## Tearing down the site
 
 When your site holds on to resources, like a [scheduler](Scheduler), an
