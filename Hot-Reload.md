@@ -158,6 +158,11 @@ the `JDK_JAVA_OPTIONS`, `JAVA_TOOL_OPTIONS` and `_JAVA_OPTIONS` environment
 variables, which it picks up again by itself, and apart from debugging
 options, which can only be used by one JVM at a time.
 
+The reloader ends shortly after the process that started it, so that a build
+tool or an IDE that is killed doesn't leave your application running. When you
+start it from a shell, closing that shell stops it too, even when it was
+started with `nohup` or detached with `disown`.
+
 The reloader doesn't compile anything, that is the build tool's job. With
 Gradle, for instance, `gradle -t classes` in another terminal keeps the
 classes up to date while the reloader restarts the application each time
