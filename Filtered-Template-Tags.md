@@ -22,6 +22,7 @@ These are the filtered value tags that are supported by the RIFE2 web engine:
 <!--v context:csrfToken/-->         // the CSRF token of this browser
 <!--v context:htmxHeaders/-->       // hx-headers attribute with the active CSRF token
 <!--v context:nativeAppScript/-->   // the script that the pages need inside an app
+<!--v context:reloadScript/-->      // the script that reloads the page under the reloader
 <!--v cookie:[name]/-->             // value of request cookie [name]
 <!--v param:[name]/-->              // value of parameter [name]
 <!--v property:[name]/-->           // value of hierarchical property [name]

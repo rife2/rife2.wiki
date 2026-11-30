@@ -91,6 +91,10 @@ Compile the project and start the server:
 ./bld compile run
 ```
 
+While developing, `./bld dev` runs it instead and keeps it running: your
+changes are compiled as you save them, the application restarts and the
+browser reloads, see [Hot Reload](Hot-Reload).
+
 ## Visit your web application
 
 Open [http://localhost:8080/hello](http://localhost:8080/hello) in your browser.
