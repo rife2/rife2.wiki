@@ -25,15 +25,16 @@ browser reloads. Saving a template or a file in your `webapp` directory only
 reloads the browser. The console tells you which files caused what, and
 where the application is running.
 
-When the sources don't compile, the errors are printed and the application
-keeps running with its previous classes until they compile again, so a
-half-finished edit never takes your application down.
+When the sources don't compile at the start, the errors are printed and the
+command stops, since there is no application to run yet. Later on, a failed
+compilation prints its errors and the application keeps running with its
+previous classes until the sources compile again.
 
 Arguments for your application go after `--args=`, quoted when there are
 several:
 
 ```console
-./bld dev --args="8080 --verbose"
+./bld dev --args="--demo --locale=fr"
 ```
 
 Press `control+c` to stop. The application's site is destroyed as it
@@ -42,17 +43,23 @@ forcibly and its `destroy()` methods don't run.
 
 ## What restarts and what reloads
 
-The reloader watches the directories on the classpath and the module path
-for class files that are modified, added or removed. Once they stop changing,
-the application is stopped and started again, so that a build which writes a
-batch of class files leads to one restart.
+The reloader watches the directories on the classpath for class files that
+are modified, added or removed. Once they stop changing, the application is
+stopped and started again, so that a build which writes a batch of class
+files leads to one restart.
+
+Under `bld`, the application restarts after each compilation that succeeded
+instead, so the classes of a compilation that failed are never picked up.
+Compiling with another tool then doesn't restart it, since `bld dev` already
+compiles your sources each time they change.
 
 Everything else is handled while the application runs, because RIFE2 already
 reloads templates and resource bundles from their sources when they change.
 The running application watches the same directories for those changes, as
 well as the static resource base of the embedded [Jetty](Static-Resources-Bld)
-server or the doc base of the embedded [Tomcat](Tomcat-Configuration)
-server, and reloads the browser when a file in them settles.
+server or, when it's set, the doc base of the embedded
+[Tomcat](Tomcat-Configuration) server, and reloads the browser when a file
+in them settles.
 
 > **NOTE:** the reloader restarts the application when its classes change,
 > which is what it watches. Classes that are only in a jar aren't watched,
@@ -64,20 +71,21 @@ server, and reloads the browser when a file in them settles.
 The pages that your application renders get a small script, which opens a
 [server-sent events](Server-Sent-Events) stream to the application and
 reloads the page when the application has restarted, or when a reload is
-requested after a template or static file change. The script is added before
-the closing `</body>` tag, or at the very end of a page without one. Responses
-that aren't HTML pages are left alone, as are [htmx](htmx-Support) fragment
-requests and responses with a fixed content length.
+requested after a template, resource bundle or static file change. The script
+is added before the closing `</body>` tag, or at the very end of a page
+without one. Responses that aren't HTML pages are left alone, as are
+[htmx](htmx-Support) fragment requests and responses with a fixed content
+length.
 
 When you'd rather decide where the script goes, place it yourself with the
-`webapp:reloadScript` value:
+`context:reloadScript` value:
 
 ```html
 <!DOCTYPE html>
 <html>
 <body>
     <h1>Hello</h1>
-    <!--v webapp:reloadScript/-->
+    <!--v context:reloadScript/-->
 </body>
 </html>
 ```
@@ -133,12 +141,15 @@ pick another port or stop whatever listens there.
 ## Running the reloader without bld
 
 The reloader is a regular class in the RIFE2 jar, so any build tool can use
-it. Launch it with the JVM options, the classpath and the module path of your
-application, followed by the application's main class and its arguments:
+it. Launch it with the JVM options and the classpath of your application,
+followed by the application's main class and its arguments:
 
 ```console
 java -cp [classpath] rife.engine.Reloader com.example.AppSite [arguments]
 ```
+
+The application runs from the classpath, so applications that run as a
+module aren't supported.
 
 Add `-Drife.reload.debug` or `-Drife.reload.debug=PORT` to debug the
 application in the same way as described above. The application receives the
@@ -151,3 +162,10 @@ The reloader doesn't compile anything, that is the build tool's job. With
 Gradle, for instance, `gradle -t classes` in another terminal keeps the
 classes up to date while the reloader restarts the application each time
 they change.
+
+A build tool that knows when a compilation succeeded can tell the reloader
+itself, with `-Drife.reload.trigger=FILE`. The application then only restarts
+when that file changes, so the build tool touches it
+after each compilation that succeeded and leaves it alone after one that
+failed. The file doesn't need to exist when the reloader starts. This is what
+`bld` does.
