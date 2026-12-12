@@ -50,6 +50,12 @@ public class Person extends MetaData {
 }
 ```
 
+As of RIFE2 v1.11, the length of a number counts its digits the way the
+database column does, without the sign or the decimal point. `precision` sets
+that same length, and with a `scale` the digits after the point are rounded
+to it, so `.precision(5).scale(2)` accepts `-999.99` and `12.345`, while it
+refuses `999.995`, which rounds to `1000.00`.
+
 As of RIFE2 v1.10, a constrained property can be marked with `file` to
 indicate that it receives its content through file uploads, which
 group-scoped bean population uses to leave the stored content untouched

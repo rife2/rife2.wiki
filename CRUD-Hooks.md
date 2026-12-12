@@ -65,16 +65,26 @@ Whether the transaction of the operation is already open when a before hook
 runs depends on the operation and the entity. An update always runs
 `beforeUpdate` inside its transaction, on an instance that holds what was
 submitted for the fields of the form and what is stored right then for
-everything else. An ordered entity holds its list before `beforeAdd` and
-`beforeDelete` run, and the instance that `beforeDelete` receives is read once
-that list is held, so it includes a change that finished while the deletion
-waited. An unordered entity runs those two before its transaction starts. So
-what a before hook writes isn't reliably taken back when the operation is. The after hooks run inside that transaction,
+everything else. A deletion always runs `beforeDelete` inside its transaction,
+on the row as it's read once the transaction holds that row, or the list of
+an ordered entity, so it includes a change that finished while the
+deletion waited, and `afterDelete` receives that same row. An ordered entity
+holds its list before `beforeAdd` runs, while an unordered one runs it before
+its transaction starts. So what a before hook writes isn't reliably taken back
+when the operation is. The after hooks run inside that transaction,
 always.
 
-Long work doesn't belong in either of them when the entity is ordered: the
-whole list waits while a hook of an ordered operation runs, and an operation
-that has waited 30 seconds for its list fails with an error.
+Long work doesn't belong in either of them. The whole list waits while a hook
+of an ordered operation runs, and an operation that has waited 30 seconds for
+its list fails with an error. On an entity that isn't ordered, an update or a
+deletion holds its row while its hooks run, which some databases make other
+requests wait for, like a browse of the table.
+
+A hook that writes the row through another connection, such as a second
+`Datasource` for the same database or another thread, waits for the operation
+that runs it. Some databases end that wait with an error after a while, others
+keep waiting, and on some of them even reading the row that way waits. Store what it writes
+through the datasource of the administration, on the thread of the request.
 
 ## The three values
 
@@ -98,8 +108,12 @@ back with `save` therefore keeps where the move put it. Throwing from the
 handler takes back what it did, while a handler that responds on its own with
 `respond()` keeps it.
 
-On an entity that isn't ordered, no list is held and no transaction is opened
-for the handler, so whatever it stores is stored as it goes.
+On an entity that isn't ordered, the row of the instance is held instead,
+while the handler runs inside a transaction of its own, which an exception
+takes back the same way. The handler then stores the instance through the
+datasource of the administration, like a hook does.
+A handler refuses the action by throwing an `ActionRefusedException`, whose
+message is shown as a warning.
 
 ## Reordering
 

@@ -131,6 +131,11 @@ result into the following generated form:
 </form>
 ```
 
+As of RIFE2 v1.11, a field of a number property gets no `maxlength` and no
+`minlength` from its lengths, since the length of a number counts its digits,
+while the text of the field also holds the sign and the decimal point, and
+leaves out the zeros that a scale adds.
+
 > **TIP** : You can find a [complete example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/HelloValidation.java)
 of how to use form generation in the RIFE2 GitHub repository.
 

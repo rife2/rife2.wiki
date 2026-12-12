@@ -78,15 +78,25 @@ The forms are generated from what the constraints say. A property that is
 constrained to a list becomes a select, and so does an enum, a boolean becomes
 a checkbox, a number becomes a number input, a text whose `maxLength` is above
 255 becomes a textarea, an `email` or `url` constraint becomes an input of that
-type, `maxLength` becomes the `maxlength` of the field, and `notNull` marks the
-field as required. A `defaultValue` fills in the field of the add form. A date
+type, `maxLength` becomes the `maxlength` of a text field, and `notNull` marks
+the field as required. A number field gets `min` and `max` from `rangeBegin`
+and `rangeEnd`, and steps of `0.01` from a `scale` of 2; its `precision`
+counts digits, so the sign and the decimal point don't count against it. A `defaultValue` fills in the field of the add form. A date
 whose format is exactly `yyyy-MM-dd`, `HH:mm` or `yyyy-MM-dd'T'HH:mm` gets the
 date, time or date and time control of the browser, since that's the text
 those controls submit. A `Boolean` that may be null becomes a three-way choice instead
 of a checkbox, since an unticked box says nothing about which of the two
 remaining answers it means. A submission is validated exactly like your own forms are, and
 one that doesn't validate is shown again with the errors marked and
-nothing lost.
+nothing lost. Each message says what the value has to be, taken from the
+constraint that refused it, like "Code has to be between 2 and 4 characters
+long." or "Rating has to be between 1 and 5.", and the summary at the top lists
+them in the order of the fields. A uniqueness of several properties together is
+reported once, as "Book and Title are already taken together.".
+
+A message that the next page shows after an operation names the instance by
+the first text that its row shows, like `Article "Hypermedia" has been
+deleted.`, or by its identifier when the row shows no text.
 
 The browse page shows the properties that are `listed(true)`, in the order
 of their `position`, formatted with their `format` when they have one. When no
@@ -105,6 +115,10 @@ form actually shows are ever filled in from a submission. A property that has
 to hold a value while no form enters it is refused where the entity is
 registered, with a `MandatoryPropertyWithoutFieldException`, since an addition
 could never store it.
+
+Above its fields, the edit form shows the values of the listed properties that
+it doesn't enter, like the status of an order or the list that an instance
+belongs to, so that it still says which instance is being edited.
 
 ## Searching and sorting
 
@@ -131,9 +145,10 @@ A sorted page of an ordered entity has a link back to the manual order.
 Some properties have nothing that a table cell or a form field can do with
 them, and those are left out of every page: the content of a file, a
 relationship that points at several instances or that points back at the one
-holding it, and anything that holds several values at once. A relationship
-that points at one other instance is stored as the identifier of it, so that
-one shows and enters as the number that it is.
+holding it, anything that holds several values at once, and a relationship
+that holds the other instance itself. A relationship that points at one other
+instance through an `int` property holds the identifier of it, so that one
+shows and enters as the number that it is.
 
 A property that is quietly left out is a property that nobody is able to look
 for, so the administration says which ones they are and why, once, when it
@@ -143,6 +158,7 @@ starts:
 The administration of 'com.example.Article' doesn't show or enter:
   avatar : the content of a file needs a field that uploads one
   tags : a relationship to several instances needs a control that picks them
+  editor : a relationship that holds the other instance itself needs a control that picks one
 ```
 
 The same thing is there to be asked about, through
@@ -188,13 +204,14 @@ The lambda of `entity()` receives the options of that entity:
     .table("press_articles")
     .pageSize(10)
     .role("editors")
-    .deletable(article -> !article.isPublished()))
+    .deletable((c, article) -> !article.isPublished()))
 ```
 
 * `slug` changes the URL part, `label` and `labelPlural` change what the
   pages call the entity, and `table` stores it in another table than the
   one the query manager derives, which also makes it possible to administer
-  the same bean class in several tables. The label is the simple name of the
+  the same bean class in several tables. A class named like a word that SQL
+  reserves, such as `Order`, needs one. The label is the simple name of the
   class by default, and the plural adds an "s" to the label. A slug can only
   hold letters, digits, hyphens and underscores.
 * `pageSize` is how many instances a page of the browse table shows, 20 by
@@ -204,11 +221,29 @@ The lambda of `entity()` receives the options of that entity:
   the routes can't be reached by typing their URL either. The role is read
   from the `RoleUserIdentity` that an authentication element in front of the
   administration puts on the request, so without one an entity with a role is
-  refused to everybody.
+  refused to everybody. A user whose roles reach none of the entities sees an
+  overview that says so, instead of an empty page.
 * `deletable` decides which instances get a delete button, and it's
   evaluated again when the deletion is submitted, so a forged request can't
-  delete what the browse page refused. On an ordered entity that happens
-  once the list of the instance is held, on the instance as it's stored then.
+  delete what the browse page refused. That happens once the deletion holds
+  the row of the instance, or its list on an ordered entity, on the instance
+  as it's stored then.
+* `editable` does the same for the edit button and the edit form, which is
+  refused when it's opened and when it's submitted.
+* `addable(false)` takes away the add button and refuses the add form, and
+  `movable(false)` does that for the move buttons of an ordered entity.
+* `readOnly()` combines all four, so nothing can be added, edited, deleted or
+  moved. The custom actions of the entity stay, since you declare them one by
+  one. An entity that nothing is added to doesn't need a field for every
+  property that an addition would have to provide.
+
+A condition receives the context of the request with the instance, so what it
+decides can depend on who is asking:
+
+```java
+.entity(Article.class, e -> e
+    .deletable((c, article) -> config.identityAttribute(c).getAttributes().isInRole("chief")))
+```
 
 The options can't be changed anymore once the entity is registered, so a
 configuration mistake surfaces where it was made instead of as behavior.
@@ -219,8 +254,27 @@ live in a class of their own:
 ```java
 .entity(Article.class, new CrudEntityOptions<Article>()
     .pageSize(10)
-    .deletable(article -> !article.isPublished()))
+    .deletable((c, article) -> !article.isPublished()))
 ```
+
+## Naming the values
+
+The values of a property that is constrained to a list, or that holds an enum,
+are shown as they're stored. `valueLabels` gives them the names that the pages
+show instead:
+
+```java
+.entity(Article.class, e -> e
+    .valueLabels("status", Map.of("draft", "In progress", "published", "On the site")))
+```
+
+The select of the field offers the labels and still submits the values, and
+the table, the details and the hints about simultaneous changes show the
+labels as well. The labels of an enum go by the names of its constants. A
+value without a label shows as it is, and searching and sorting still go by
+the values that the database holds. A label for a property whose values aren't
+fixed, or for a value that it can't hold, is refused where the entity is
+registered, with an `InvalidValueLabelsException`.
 
 ## Saying what a field is for
 
@@ -280,8 +334,10 @@ change only the rows that it cares about:
   `StringUtils.encodeHtml`.
 
 The header and the place of the column stay what the constraints made them.
-A renderer for a property that the table doesn't list is refused where the
-entity is registered, with an `UnlistedColumnException`.
+The value shows the same way in the details of the page that asks before a
+deletion or an action, and above the edit form. A renderer for a property that
+the table doesn't list is refused where the entity is registered, with an
+`UnlistedColumnException`.
 
 ## Changes made at the same time
 
@@ -290,11 +346,15 @@ else saved the same instance after that, saving the form doesn't overwrite
 their change. The form comes back with a message, and every field that differs
 shows what is stored now. Saving again then overwrites it, knowingly.
 
-On an ordered entity that's certain, since the update holds the list of the
-instance. On one that isn't, two saves that are submitted at the very same
-moment can still both go through, and the last one wins. The check covers the
-fields that the form enters, and a submission that doesn't come from the form,
-like a script that posts the fields itself, isn't checked at all.
+The update first holds what it changes, the list of an ordered instance or
+the row of one that isn't, so two saves submitted at the very same moment
+follow each other and the second one notices what the first one saved. The
+row is held by writing one of its columns onto itself, which an update
+trigger on the table sees. A deletion and an action hold the row of an
+unordered instance the same way before they decide whether they apply, so a
+save that arrives meanwhile waits for them. The check covers the fields that the form enters,
+and a submission that doesn't come from the form, like a script that posts
+the fields itself, isn't checked at all.
 
 The operations of an ordered list wait for each other, for 30 seconds at the
 most. An operation that has waited longer than that fails with an error. When
@@ -337,7 +397,23 @@ performed through a POST request just like the generated operations:
 
 The handler returns the message to show, or `null` to show none. A handler
 that writes a response of its own prints it and calls `c.respond()`, and the
-administration leaves that response alone.
+administration leaves that response alone. The handler runs inside a
+transaction, so throwing from it takes back what it stored.
+
+A handler that finds that the action can't be performed throws an
+`ActionRefusedException`. Its message is shown as a warning, and what the
+handler already stored is taken back:
+
+```java
+.action("ship", "Ship", (c, order) -> {
+    if (stock.available(order) < order.getQuantity()) {
+        throw new ActionRefusedException("There isn't enough stock to ship this order.");
+    }
+    order.setStatus("shipped");
+    orders.save(order);
+    return "The order has been shipped.";
+})
+```
 
 An action can be limited to the instances it applies to with
 `visibleWhen`, which is evaluated again when the action is performed, and
@@ -348,7 +424,7 @@ An action can be limited to the instances it applies to with
     article.setStatus("published");
     manager.save(article);
     return "The article has been published.";
-}, a -> a.visibleWhen(article -> !"published".equals(article.getStatus())).confirm())
+}, a -> a.visibleWhen((c, article) -> !"published".equals(article.getStatus())).confirm())
 ```
 
 The name of an action can only hold letters, digits, hyphens and underscores,
@@ -360,6 +436,60 @@ Its route is `action/` followed by the name of the action and the identifier,
 what the action is about to act on, and only a POST performs it.
 [CRUD Hooks](CRUD-Hooks#custom-actions-and-ordered-entities) says what a
 handler can count on when the entity is ordered.
+
+## Pages of your own
+
+When a custom action isn't enough, because there's something to show or a
+form of your own to fill in, add a page. The administration shows it inside
+its own page, with the menu, the messages and the styles, so you only provide
+the title and the content:
+
+```java
+new CrudAdmin(datasource)
+    .page("reports", "Reports", (c, page) -> page
+        .content(reportsHtml()))
+    .entity(Article.class, e -> e
+        .page("stats", "Statistics", (c, page) -> page
+            .content(statsHtml()))
+        .rowPage("history", "History", (c, page) -> page
+            .title("History of " + page.instance().getTitle())
+            .content(historyHtml(page.instance()))))
+```
+
+* `page` on the administration adds an entry to the menu, after the entities.
+  Its name is its URL, `/admin/reports`, so it can't be the slug of an
+  entity. It isn't restricted to a role, so check that yourself in the
+  handler when only some users may see it.
+* `page` on an entity adds a button next to the one that adds an instance, at
+  `/admin/articles/page/stats`, and keeps the role of the entity.
+* `rowPage` adds a button to every row, at `/admin/articles/page/history/12`,
+  and `page.instance()` is the instance as it's stored. A condition before
+  the handler decides which rows get the button, and the page refuses the
+  others when their URL is typed.
+
+The content is written into the page as it stands, so encode what it shows
+with `StringUtils.encodeHtml`. A page answers `GET` and `POST`, so it can show
+a form that is submitted to `page.url()`, with `page.formInputs()` inside it
+for the CSRF token. That URL keeps the search, sort and position of the list
+that the page was opened from, so it can already have a query string:
+
+```java
+.page("note", "Note", (c, page) -> {
+    if (c.method() == RequestMethod.POST) {
+        notes.add(c.parameter("text"));
+        page.flash("The note has been saved.");
+        page.redirectToOverview();
+    }
+    page.content("<form method=\"post\" action=\"" + page.url() + "\">" +
+                 page.formInputs() +
+                 "<input name=\"text\"><button>Save</button></form>");
+})
+```
+
+`flash` and `warn` give the next page that is rendered its message, which is
+the page itself unless the handler redirects, and `redirectToBrowse` and
+`redirectToOverview` send the browser back, the first one to the list of the
+entity that the page belongs to.
 
 ## Changing the way it looks
 
@@ -413,21 +543,36 @@ group("/admin", new CrudAdmin(datasource)
 ```
 
 What you add is written into the page as it stands, so it's yours to make sure
-that it holds what you mean it to hold.
+that it holds what you mean it to hold. When the stylesheet comes from a route
+of your own, give its path an ending other than `.css`, since a request that
+ends in it goes to the static files of the container instead of to the routes.
+`head` also takes a function of the request, which can build the URL of that
+route and keeps working under any context path:
+
+```java
+.head(c -> "<link rel=\"stylesheet\" href=\"" + c.urlFor(adminStyles) + "\">")
+```
 
 Every page also says which entity it belongs to, so that the styles of one
 don't have to be the styles of all of them:
 
 ```css
-.crud-entity-article .crud-col-title { width: 40%; }
+@media (min-width: 34.01rem) {
+    .crud-entity-article .crud-col-title { width: 40%; }
+}
 ```
+
+The media query keeps a width like this one away from narrow screens, where
+each row of a list is a card and a cell takes the width it has.
 
 The class is `crud-entity-` followed by the slug of the entity, and the pages
 that belong to no entity in particular, like the dashboard, carry none of them.
 
 Every page also says what kind of page it is, with `crud-page-` followed by
-`dashboard`, `browse`, `add`, `edit`, `delete` or `action`, since an addition
-and a change are otherwise the same form to anything that styles them. A move
+`dashboard`, `browse`, `add`, `edit`, `delete`, `action` or `custom`, since an
+addition and a change are otherwise the same form to anything that styles them.
+The content of a page of your own sits in a `crud-custom` element that also
+carries `crud-custom-` followed by the name of the page. A move
 only answers a POST and redirects, so `crud-page-move` only shows on the page
 that refuses a move to somebody without the role of the entity.
 
@@ -458,7 +603,8 @@ likely to want to change:
 - Every row has the id `crud-row-` followed by its identifier. After an edit,
   a move or an action, the list comes back on the page it was on, with the
   row that was changed highlighted in `--crud-target-bg` when it's still
-  shown there.
+  shown there. After an addition, the list opens on the page that shows the
+  new row, highlighted the same way.
 - A field of a form is `crud-field` and `crud-field-` followed by the name of
   the property, and a checkbox field also has `crud-checkfield`, which puts
   the checkbox before its label.
@@ -466,14 +612,16 @@ likely to want to change:
   for the page that is shown and `crud-page-disabled` for a link that leads
   nowhere from it.
 - A cell that a renderer fills with markup holds it in `crud-cell-html`.
+- The values above the edit form are a `crud-details` list that also has
+  `crud-unentered`.
 - The message at the top of a page is `crud-flash`, with `crud-flash-good`
   when something happened, `crud-flash-warn` when it didn't, and
   `crud-flash-error` when the database refused it.
 - `crud-hidden` holds text that only a screen reader reads, like the name of
   the row that an Edit button belongs to.
 
-On a narrow screen, each row of a list is shown as a card that labels its
-values with the names of their columns.
+On a screen narrower than `34rem`, each row of a list is shown as a card that
+labels its values with the names of their columns.
 
 ## The administration itself
 
@@ -503,7 +651,41 @@ you compose them from the outside by preceding the group that the
 administration is mounted in with the corresponding elements, just like
 you do for your own routes. See [Protected Routes](Protected-Routes) and
 [CSRF Protection](CSRF-Protection), and use `role()` to divide the
-entities between the people that may reach them.
+entities between the people that may reach them:
+
+```java
+public class Backstage extends Site {
+    final MemorySessionValidator validator = new MemorySessionValidator();
+    final AuthConfig config = new AuthConfig(validator);
+
+    public void setup() {
+        var admin = new CrudAdmin(datasource)
+            .entity(Article.class, e -> e
+                .role("editor")
+                .afterUpdate((c, article) ->
+                    audit.changed(config.identityAttribute(c).getLogin(), article)));
+
+        group(new Router() {
+            public void setup() {
+                before(new Authenticated(config), new CsrfProtected(config));
+                group("/admin", admin);
+            }
+        });
+        // ... the login route and the users, as in Protected Routes
+    }
+}
+```
+
+Every operation of the administration is a form that changes something, so
+when no `CsrfProtected` element precedes it, in the router that it's grouped
+in or in one of that router's own parents, it logs a warning when the site
+starts. Add the element before you add the group, since the administration
+looks for it while it's being set up. When you protect it another way, you
+can ignore the warning.
+
+The role of `role()` is one of the roles of the user that the authentication
+element in front of the administration identified, and a hook asks the same
+configuration who that user is.
 
 ## Creating the database structure
 
