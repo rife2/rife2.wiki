@@ -107,7 +107,7 @@ identifier until a column is sorted.
 A field and a column are labelled with the `name` constraint of their
 property, `new ConstrainedProperty("title").name("Headline")`, and otherwise
 with the name of the property split into words, so `publishAt` reads
-"Publish at".
+"Publish At".
 
 Properties that are `editable(false)` are kept out of the forms, and a
 forged request can't reach them either, since only the properties that a
@@ -148,7 +148,10 @@ relationship that points at several instances or that points back at the one
 holding it, anything that holds several values at once, and a relationship
 that holds the other instance itself. A relationship that points at one other
 instance through an `int` property holds the identifier of it, so that one
-shows and enters as the number that it is.
+shows and enters as the number that it is. A number that no row has is
+refused with "There's no Category with that number.", and the foreign key
+that `install()` creates for it refuses to delete a row that others still
+point at, which is reported as a message instead of an error page.
 
 A property that is quietly left out is a property that nobody is able to look
 for, so the administration says which ones they are and why, once, when it
@@ -232,6 +235,11 @@ The lambda of `entity()` receives the options of that entity:
   refused when it's opened and when it's submitted.
 * `addable(false)` takes away the add button and refuses the add form, and
   `movable(false)` does that for the move buttons of an ordered entity.
+* `movable((c, item) -> ...)` keeps the instances that it refuses where they
+  are. A move exchanges an instance with its neighbour, so neither of them
+  can be one that's refused: a pinned item has no move buttons, and its
+  neighbours have none that would move them past it. The condition is
+  evaluated again on both instances when the move is submitted.
 * `readOnly()` combines all four, so nothing can be added, edited, deleted or
   moved. The custom actions of the entity stay, since you declare them one by
   one. An entity that nothing is added to doesn't need a field for every
@@ -447,13 +455,32 @@ the title and the content:
 ```java
 new CrudAdmin(datasource)
     .page("reports", "Reports", (c, page) -> page
-        .content(reportsHtml()))
+        .content(reports(c)))
     .entity(Article.class, e -> e
         .page("stats", "Statistics", (c, page) -> page
             .content(statsHtml()))
         .rowPage("history", "History", (c, page) -> page
             .title("History of " + page.instance().getTitle())
             .content(historyHtml(page.instance()))))
+```
+
+The content is easiest to write as a template of your own, which the handler
+fills and hands over with `getContent()`:
+
+```java
+String reports(Context c) {
+    var t = c.template("reports");
+    for (var report : reportsOfTheWeek()) {
+        t.setValueEncoded("title", report.title());
+        t.appendBlock("reports", "report");
+    }
+    return t.getContent();
+}
+```
+
+```html
+<ul class="reports"><!--v reports/--></ul>
+<!--b report--><li><!--v title/--></li><!--/b-->
 ```
 
 * `page` on the administration adds an entry to the menu, after the entities.
@@ -639,7 +666,9 @@ how you reach the `CrudEntity` of one, for instance to ask it for
 
 `title` names the administration on every page. `environment` shows the
 name of the deployment in the header, so that staging can't be mistaken
-for production. `link` adds entries of your own to the menu.
+for production. `link` adds entries of your own to the menu, with a URL or
+with a route of your site, `link("Log out", logout)`, whose URL follows the
+context path that the site is deployed under.
 
 The messages that an operation reports back to the next page are kept in the
 HTTP session, so the administration creates one. The datasource has to support
@@ -672,9 +701,14 @@ public class Backstage extends Site {
             }
         });
         // ... the login route and the users, as in Protected Routes
+        config.landingRoute(admin.getDashboardRoute());
     }
 }
 ```
+
+`getDashboardRoute()` is the overview of the administration, which makes a
+good landing route after logging in. It exists once the administration is
+grouped, so ask for it after the `group` call.
 
 Every operation of the administration is a form that changes something, so
 when no `CsrfProtected` element precedes it, in the router that it's grouped

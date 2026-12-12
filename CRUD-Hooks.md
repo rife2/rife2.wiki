@@ -118,15 +118,20 @@ message is shown as a warning.
 ## Reordering
 
 Moves are the one operation that doesn't hand instances around. The
-administration names a row by its identifier throughout a move and never
-restores it, since where the row sits is what a move works with. Their
-hooks are given that identifier and the direction:
+administration names a row by its identifier throughout a move, since where
+the row sits is what a move works with. Their hooks are given that identifier
+and the direction:
 
 ```java
 .entity(Article.class, e -> e
-    .beforeMove((c, id, upwards) -> frozen.contains(id) ? "This one is pinned." : null)
+    .movable((c, article) -> !article.isPinned())
+    .beforeMove((c, id, upwards) -> archiving ? "The list is being archived, try again later." : null)
     .afterMove((c, id, upwards) -> audit.moved(c, id, upwards)))
 ```
+
+A move exchanges the row with its neighbour, which `beforeMove` isn't given.
+To keep an instance where it is, use the `movable` condition, which is
+checked for both rows and hides the buttons that would move either of them.
 
 Restore the instance in the hook when the decision needs more than the
 identifier. An `afterMove` hook runs while the list is still held, so
