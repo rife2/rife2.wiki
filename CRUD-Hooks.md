@@ -40,7 +40,9 @@ back. A before hook runs
 before anything is stored and can divert the request freely.
 
 A hook that fails is reported as that hook having failed, with a
-`HookFailedException` naming it. An audit hook that breaks a constraint of
+`HookFailedException` naming it. The exception to that is a statement of the
+hook that the database refused to break a deadlock, which is reported like
+the operation's own: as something to try again. An audit hook that breaks a constraint of
 its own table is therefore never mistaken for the administration's own
 insert being refused, which would blame the values that the user submitted.
 
@@ -59,9 +61,14 @@ with belong in the constraints or in the callbacks of the bean.
 
 Storing something of your own belongs in an after hook for the same reason.
 Whether the transaction of the operation is already open when a before hook
-runs depends on the entity — an ordered one holds its list from before the
-ordinal is handed out — so what a before hook writes isn't reliably taken
-back when the operation is. The after hooks run inside that transaction,
+runs depends on the operation and the entity. An update always runs
+`beforeUpdate` inside its transaction, on an instance that holds what was
+submitted for the fields of the form and what is stored right then for
+everything else. An ordered entity holds its list before `beforeAdd` and
+`beforeDelete` run, and the instance that `beforeDelete` receives is read once
+that list is held, so it includes a change that finished while the deletion
+waited. An unordered entity runs those two before its transaction starts. So
+what a before hook writes isn't reliably taken back when the operation is. The after hooks run inside that transaction,
 always.
 
 Long work doesn't belong in either of them when the entity is ordered: the
@@ -79,18 +86,18 @@ to were never locked for it.
 
 ## Custom actions and ordered entities
 
-A custom action runs outside all of this: the instance is restored, handed to
-the handler, and whatever the handler does is its own. No list is held for it
-and no placement is verified after it, so an action on an ordered entity that
-stores the whole instance back — the obvious
-`restore → change → save` — writes the ordinal that was read *before* the
-handler ran. A move that happens in between is silently undone, or refused by
-the database when the ordinals are constrained to be unique.
+A custom action has no hooks of its own, its handler is where its work goes.
 
-An action of an ordered entity that changes the instance should store only
-what it changed, with an update of those columns, rather than saving the
-whole instance. Storing everything back is fine for entities that aren't
-ordered.
+On an ordered entity the handler runs while the list that the instance sits
+in is held, inside a transaction. The instance is read once that list is held,
+and `visibleWhen` is checked again at that point, so a move that finished in
+the meantime is part of what the handler receives. Storing the whole instance
+back with `save` therefore keeps where the move put it. Throwing from the
+handler takes back what it did, while a handler that responds on its own with
+`respond()` keeps it.
+
+On an entity that isn't ordered, no list is held and no transaction is opened
+for the handler, so whatever it stores is stored as it goes.
 
 ## Reordering
 
@@ -179,3 +186,7 @@ very first addition to a list the same ordinal, is reported back on the
 form as something to submit again, so the repeat is an explicit user action
 rather than a hidden loop. Within one application even that doesn't happen,
 since the operations of a list wait for each other there as well.
+
+The same goes for a transaction that the database refuses to break a
+deadlock: the operation is reported as something to try again, and the
+callbacks and hooks only run again when somebody does.
