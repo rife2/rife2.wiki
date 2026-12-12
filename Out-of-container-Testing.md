@@ -10,11 +10,14 @@ a test dependency to your project.
 
 ### Bld
 
+A project created with `bld create-rife2` already has jsoup in its test scope.
+For an older project:
+
 - Edit `src/bld/java/hello/AppBuild.java` and add the jsoup dependency:
 
 ```java
 scope(test)
-    .include(dependency("org.jsoup", "jsoup", version(1,17,2)))
+    .include(dependency("org.jsoup", "jsoup", version(1,23,2)))
 
 ```
 
@@ -25,7 +28,7 @@ scope(test)
 ```kotlin
 dependencies {
     // ...
-    testImplementation("org.jsoup:jsoup:1.17.2")
+    testImplementation("org.jsoup:jsoup:1.23.2")
     // ...
 }
 ```
@@ -47,7 +50,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import rife.test.MockConversation;
 
-class HelloTest {
+class AppTest {
     @Test void verifyHelloWorld() {
         var m = new MockConversation(new AppSite());
         assertEquals("Hello Wold", m.doRequest("/hello").getText());
@@ -169,7 +172,7 @@ filling out and submitting forms, uploading files, and much more.
 As an example, let's test our earlier [type-safe links](Site) site:
 
 ```java
-class HelloTest {
+class AppTest {
     @Test void verifyHelloLink() {
         var m = new MockConversation(new AppSite());
         assertEquals("Hello World", m.doRequest("/link")
@@ -186,10 +189,10 @@ not even be necessary to parse HTML because you can directly check the
 printed template's values, structure and content.
 
 Let's test the behavior of the first template example from the
-[next section](Bidirectional-Templates):
+[Bidirectional Templates](Bidirectional-Templates) section:
 
 ```java
-class HelloTest {
+class AppTest {
     @Test void verifyHelloLink() {
         var m = new MockConversation(new AppSite());
         var t = m.doRequest("/link").getTemplate();
@@ -211,7 +214,7 @@ configures itself from [properties](Hierarchical-Properties) in `setup()`
 can be given them when the conversation is created instead:
 
 ```java
-class HelloTest {
+class AppTest {
     @Test void verifyProxy() {
         var properties = new HierarchicalProperties()
             .put("app.proxyRootUrl", "https://example.com");
@@ -237,7 +240,7 @@ tests that run after it. Save the configuration first, and it's restored when
 the try-with-resources block ends, also when the test fails:
 
 ```java
-class HelloTest {
+class AppTest {
     @Test void verifyProxy() {
         try (var saved = RifeConfig.instance().save()) {
             RifeConfig.engine().setProxyRootUrl("https://example.com");
@@ -267,7 +270,7 @@ application shuts down. A conversation can do that too, which releases
 those resources between tests, and also lets you test the shutdown itself:
 
 ```java
-class HelloTest {
+class AppTest {
     @Test void verifyClock() {
         try (var m = new MockConversation(new ClockSite())) {
             assertTrue(m.doRequest("/").getText().contains("<svg"));

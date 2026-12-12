@@ -2,8 +2,8 @@ Below is a list of open-source RIFE2 projects that could be useful as an
 inspiration:
 
 **RIFE2 website**: https://github.com/rife2/rifers  
-This is the very simple one-page website at https://rife2.com  
-*Topics*: bld, css, javascript, images, templates, production flag
+This is the website at https://rife2.com, with live examples that run in the browser  
+*Topics*: bld, css, javascript, images, templates, production flag, htmx, forms, validation, CSRF, JSON, database queries, generic query manager, migrations, workflows, testing
 
 **Tests Badge** : https://github.com/rife2/tests-badge  
 GitHub status badge that reports the number of passed and failed tests in your project.  

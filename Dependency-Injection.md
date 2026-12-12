@@ -84,13 +84,13 @@ situation.
 > `setupProperties()`, which makes it possible to put any type of object in
 > the hierarchical properties.
 
-## DI with `@ActivateSite`
+## DI with `@ActiveSite`
 
 Your `Site` implementation is the starting point of your RIFE2 application, it's
 the root of the hierarchy of elements, routers, ... That usually makes the
 `Site` a perfect candidate to contain application-wide services.
 
-Elements can use the `@ActivateSite` field annotation to have the site instance
+Elements can use the `@ActiveSite` field annotation to have the site instance
 injected, and the annotated field can use any class that is extended or interface
 that is implemented by your site.
 

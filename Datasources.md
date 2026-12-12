@@ -2,7 +2,7 @@ RIFE2 provides a rich convenience layer on top of JDBC that eliminates most
 boilerplate code while still providing direct access to fundamental RDBMS
 features and functions.
 
-SQL queries are still the principle element of database interaction in RIFE2,
+SQL queries are still the principal element of database interaction in RIFE2,
 using them however becomes much more concise, type-safe, convenient and 
 powerful. RIFE2 does not provide any object-relational mapping features but
 other mature solutions can be used for that and integrated into your RIFE2
@@ -33,7 +33,7 @@ Java and that a single dependency provides both the database and the driver.
 - Edit `src/bld/java/hello/AppBuild.java` and add the H2 dependency:
 
 ```java
-scope(provided)
+scope(runtime)
     .include(dependency("com.h2database", "h2", version(2,2,224)))
 ```
 
@@ -77,7 +77,7 @@ database-independent logic such as SQL to Java and Java to SQL type mappings,
 query builders, database-based authentication, ...
 
 The `Datasource` construction parameters are: `driver class name`,
-`connection URL`, `user`, `password`, and `poolSize` (which can be `0`);
+`connection URL`, `user`, `password`, and `poolSize` (which can be `0`).
 
 The initial database connection will only be made and the pool will only be
 initialized when a connection is obtained for the first time. The `Datasource`
@@ -101,7 +101,7 @@ Then add the following to: `src/main/webapp/WEB-INF/web.xml`
 ```xml
 <resource-ref>
     <description>JDBC Connection Pool</description>
-    <res-ref-name>jdbc/nyJdbc</res-ref-name>
+    <res-ref-name>jdbc/myJdbc</res-ref-name>
     <res-type>javax.sql.DataSource</res-type>
     <res-auth>Container</res-auth>
 </resource-ref>
@@ -124,14 +124,14 @@ dependency and datasource details:
   Dependency:  
   `runtimeOnly("org.mariadb.jdbc:mariadb-java-client:3.4.0")`  
   Datasource:  
-  `(org.mariadb.jdbc.Driver", "jdbc:mariadb://localhost:3306/db", "user", "pw"", 5)`
+  `("org.mariadb.jdbc.Driver", "jdbc:mariadb://localhost:3306/db", "user", "pw", 5)`
 
 
 * **MySQL** ([Website](https://www.mysql.com))  
   Dependency:  
-  `runtimeOnly("mysql:mysql-connector-java:9.0.0")`  
+  `runtimeOnly("com.mysql:mysql-connector-j:9.0.0")`  
   Datasource:  
-  `(com.mysql.cj.jdbc.Driver", "jdbc:mysql://localhost:3306/db", "user", "pw"", 5)`
+  `("com.mysql.cj.jdbc.Driver", "jdbc:mysql://localhost:3306/db", "user", "pw", 5)`
 
 
 * **Oracle** ([Website](https://www.oracle.com/database/technologies/))  

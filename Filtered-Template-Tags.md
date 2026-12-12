@@ -47,7 +47,9 @@ content, which can be empty:
 Since 1.10.1, the `context:` values that are only available for some requests
 behave differently: `context:contId` and `context:paramContId` without an
 active continuation, and `context:htmxHeaders` without an active CSRF token,
-render blank unless you give them default content.
+render blank unless you give them default content. As of v1.11,
+`context:reloadScript` does the same when the application doesn't run under
+the [reloader](Hot-Reload).
 
 ### The tag `context:nativeAppScript`
 
@@ -92,8 +94,8 @@ When the `[field path]` is empty, it will generate the URL towards the
 currently active route. This makes it very convenient to for instance specify
 HTML form `action` URLs.
 
-The `[field path]` will look up the router of your active route and traverse the
-public fields to look for a route that matches. This allows you to even go
+The `[field path]` will look up the router of your active route and traverse its
+fields to look for a route that matches. This allows you to even go
 into router fields that are part of a group.
 
 A field hierarchy can be expressed by separating the name with a dot `.`, just
@@ -110,8 +112,8 @@ routerField               // relative path, starting at current router
 ^parentRouter.routerField // relative path, using a field from a router in the parent
 ```
 
-Any combinations of `.` and `^` is supported to navigate through publicly
-available router and route field.
+Any combinations of `.` and `^` is supported to navigate through the
+router and route fields.
 
 ### The tags `route:action:[field path]` and `route:inputs:[field path]`
 
@@ -251,7 +253,7 @@ This block is displayed when any user is authenticated
 * Block tag `auth:[id]::login:[user]`  
 This block is displayed when a user is authenticated with login `[user]`
 * Block tag `auth:[id]::role:[role]`  
-This block is displayed when a user is authenticated with login `[role]`
+This block is displayed when a user is authenticated that has the role `[role]`
 
 ---
 

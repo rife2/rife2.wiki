@@ -79,7 +79,7 @@ Thus, dramatically increasing performance.
 The `SessionValidator` has two main methods:
 
 ```java
-validateSession(String authId, String authData, // Validates an existing authentocation session
+validateSession(String authId, String authData, // Validates an existing authentication session
                 SessionAttributes attributes);  // against a set of attributes defining the context
 isAccessAuthorized(int id);                     // Indicates if the provided identifier is considered valid
 ```

@@ -1,7 +1,7 @@
 Let's put everything in this chapter together and look at a full example.
 
 We're going to build a basic interface to add news items with a title,
-text and an image that needs to be converts in a small and medium version.
+text and an image that needs to be converted into a small and medium version.
 
 ## Define the NewsItem model
 
@@ -63,7 +63,7 @@ public class NewsItem extends MetaData {
 > **NOTE:** The JPEG mimeType on the image properties indicate that the CMF 
 > should treat the data as an image that can be converted to JPEG as it is
 > stored. Any image format that the active CMF loaders understand, for instance
-> PNG or GIF, can be uploaded and RIFE2 will then convert those internally JPEG.
+> PNG or GIF, can be uploaded and RIFE2 will then convert those internally to JPEG.
 
 ## Create the `AddNews.java` element
 
@@ -115,7 +115,7 @@ public class AddNews implements Element {
 
 ## Create the `News.html` template
 
-This section of the template will be used both by the `AddNews` element about
+This section of the template will be used both by the `AddNews` element above
 and by the list news route that's defined in the site below. If you need a
 refresher of the relevant RIFE2 features, you can take a look at the
 [templates](Bidirectional-Templates), [form generation](Form-Generation),
@@ -151,7 +151,7 @@ sections.
 
 ## Create the site and the `list` news element
 
-Finally, we put everything together in a site that sets up the `server`, `list`
+Finally, we put everything together in a site that sets up the `serve`, `list`
 and `add` routes. The `list` route is implemented as a lambda element and
 reuses parts of the `News.html` template that we created above.
 
@@ -185,6 +185,12 @@ public class HelloContentManagement extends Site {
     }
 }
 ```
+
+Before the first news item can be added, the CMF structure and the
+`NewsItem` table have to exist in the database, as explained in the
+[Installation](Content-Query-Manager#installation) section of the Content Query
+Manager. The [full example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/examples/HelloContentManagement.java)
+does this with `install` and `remove` routes.
 
 This example succinctly integrates many of RIFE2's features and a lot of
 functionality is implemented with very little code. You'll notice that there's

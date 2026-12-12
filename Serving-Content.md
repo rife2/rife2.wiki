@@ -9,7 +9,7 @@ Route serve = get("/serve", PathInfoHandling.CAPTURE, new ServeContent(datasourc
 ```
 
 You can now access the content directly with your browser, for instance through:  
-`https://localhost:8080/serve/newsitem/65/imageSmall`
+`http://localhost:8080/serve/newsitem/65/imageSmall`
 
 Each response carries an `ETag` and a `Last-Modified` date, so that a browser
 that revalidates its copy gets a `304 Not Modified` for as long as the content

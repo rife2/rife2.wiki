@@ -109,7 +109,7 @@ should be activated or not.
 
 ## Properties when not deployed
 
-There are two main other scenarios where there's a property hierarchy,
+There are three other main scenarios where there's a property hierarchy,
 due to the different layers involved, there are some slight changes.
 
 However, as far as your site, routers and elements are concerned, they all
@@ -159,6 +159,31 @@ MockConversation().properties()
 When you create the conversation with its own properties, through
 `new MockConversation(site, properties)`, the `Site` will use those properties
 as its parent instead, together with any parents that you gave them.
+
+### Site runner
+
+When running a site in-process with the [Site Runner](Site-Runner), this is
+the hierarchy:
+
+```
+     Element Router
+            ↓
+   [each router group]
+            ↓
+          Site
+            ↓
+SiteRunner().properties()
+            ↓
+ Java System Properties
+            ↓
+[Custom Properties File] 
+            ↓
+  System Env Variables
+```
+
+When you create the runner with its own properties, through
+`new SiteRunner(properties)`, the `Site` uses those properties exactly as you
+give them, without the system properties as their parent.
 
 ## Property field injection
 

@@ -91,13 +91,13 @@ Which will result in the following configuration settings:
 on `host1`:
 ```
 table.agent  = tstAgent
-table.offers = tstOffsers
+table.offers = tstOffers
 ```
 
 on `host2`:
 ```
 table.agent  = v10Agent
-table.offers = v10Offsers
+table.offers = v10Offers
 ```
 
 ## Name selectors
@@ -139,11 +139,14 @@ Will look for `config-mac_os_x.xml` on a macOS machine and for
 ## Loading configuration
 
 Configuration can be loaded directly from files, or from resources through
-the static methods `Config.fromXmlFile(File)` and `Config.fromXmlResource(String)`.
-Each of these methods optionally take an additional `HierarchicalProperties`
-argument that will be used to resolve the `<property>` tags against. If no
-properties are provided, `HierarchicalProperties.createSystemInstance()` will
-be used.
+the static methods `Config.fromXmlFile(File)` and
+`Config.fromXmlResource(String, HierarchicalProperties)`. The
+`HierarchicalProperties` argument is used to resolve the `<property>` tags
+against, it's optional for files. If no properties are provided,
+`HierarchicalProperties.createSystemInstance()` will be used. Resources can
+also be looked up through a `ResourceFinder` with
+`Config.fromXmlResource(String, ResourceFinder)`, which also has a variant
+that takes the properties.
 
 ## Configuration API
 
@@ -219,14 +222,14 @@ can be done through `config.storeToPreferences()`.
 
 ## Site config
 
-Each [Site](Site.md) includes a `Config` instance that can be loaded from a
+Each [Site](Site) includes a `Config` instance that can be loaded from a
 resource or from a file during `setup()` with the `loadConfig(String)` and
 `loadConfig(File)` methods. Loading configuration this way conveniently uses
 the site's `HierarchicalProperties` and makes a centralized configuration
 instance available to the rest of your web application.
 
-The `@Config` [field annotation](Field-Annotations.md) and `config:parameter`
-[filtered template value tag](Filtered-Template-Tags.md) will use the site's
+The `@Config` [field annotation](Field-Annotations) and `config:parameter`
+[filtered template value tag](Filtered-Template-Tags) will use the site's
 config instance for their data.
 
 ---

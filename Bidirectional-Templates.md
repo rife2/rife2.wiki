@@ -176,7 +176,7 @@ described below.
 
 RIFE2 allows you to comment your templates with tags that will be stripped away.
 
-You could for instance change `Common.html` to include its purpose as a comment:
+You could for instance change `common.html` to include its purpose as a comment:
 ```html
 <title>Hello World</title>
 <!--c head section-->Additional meta tags belong here<!--/c-->

@@ -101,8 +101,12 @@ Let's check out the RIFE2 sources and start the built-in examples:
 ```console
 git clone https://github.com/rife2/rife2.git
 cd rife2
-./bld run
+git -c url."https://github.com/".insteadOf=git@github.com: submodule update --init
+./bld compile-examples run-examples
 ```
+
+The RIFE2 core is a git submodule with an SSH address. The `url` setting
+fetches it over HTTPS instead, so that the server doesn't need a GitHub key.
 
 Now open a web browser and point it to the IP address of your server and port
 `8080`, for example: http://5.161.98.146:8080
@@ -116,7 +120,7 @@ a foreground process. Press `ctrl+c` to stop the foreground process, and type in
 the following to start the same thing in the background:
 
 ```console
-nohup ./bld run > build.log 2>&1 < /dev/null &
+nohup ./bld run-examples > build.log 2>&1 < /dev/null &
 ```
 
 > **NOTE:** This is not the recommended way to run a production web server, but

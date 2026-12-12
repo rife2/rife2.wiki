@@ -147,8 +147,10 @@ c.next();    // stop processing current element and process next in the chain
 
 Similarly to `before` and `after` applying to all the routes in a `Router`,
 you can use `fallback` and `exception` to register elements that should apply
-when paths can't be mapped to a router (HTTP status 404) or when an exception occurs during
-element execution (HTTP status 500).
+when paths can't be mapped to a router or when an exception occurs during
+element execution. These elements answer with status 200 unless they set
+another one themselves, for instance with `c.setStatus(404)` in a fallback and
+`c.setStatus(500)` in an exception element.
 
 Let's see what this could look like:
 

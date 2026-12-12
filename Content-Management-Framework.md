@@ -17,7 +17,7 @@ All content is identified by a unique location.
 The location is formatted like this: `repository:path`
 
 If the `repository:` prefix is omitted, the content will be stored in the
-'default' repository. The path should start with a slash, which makes it
+'default' repository. The path must start with a slash, which makes it
 'absolute'; this is completely analogous to unix file system paths.
 
 Content is stored through an instance of `ContentManager` and RIFE2 includes
@@ -37,8 +37,8 @@ Below are a few terms and their definitions in the context of the CMF:
   content stores available, each responsible for handling certain types of
   content data. Examples are text data, image data, and raw data.
 * `ContentDataUser`  
-  When content data is retrieved from a content store, a concrete implementation
-  of this abstract class will be given a handle to the actual content data,
+  When content data is retrieved from a content store, an implementation
+  of this interface will be given a handle to the actual content data,
   valid for a limited period of time. This is important since some content data
   (such as streamed binary data) is volatile and never fully loaded in memory.
 * `Attribute`  
@@ -97,7 +97,7 @@ The database implementations have the following workflow:
 1. Retrieve the content info for the specified location (i.e. path)
 2. Select a suitable `ContentStore` based on the `MimeType` that is provided by
    the content info
-3. Make the content data available via from content store:
+3. Make the content data available from the content store:
    1. Look up the content data
    2. Call a `ContentDataUser` instance with the raw content data that was
       retrieved, and make it available to the caller

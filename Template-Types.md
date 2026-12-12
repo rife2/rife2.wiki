@@ -44,12 +44,12 @@ Both the XML and the TXT syntax types also support a common tag format without
 angle brackets:
 
 ```handlebars
-{{!i include/}}
-{{!c comment}}description{{!/c}}
-{{!v value}}default content{{!/v}}
-{{!b block}}block content {{!v value2/}}{{!/b}}
-{{!bv value}}block value{{!/bv}}
-{{!ba value}}block append{{!/ba}}
+{{i include/}}
+{{c comment}}description{{/c}}
+{{v value}}default content{{/v}}
+{{b block}}block content {{v value2/}}{{/b}}
+{{bv value}}block value{{/bv}}
+{{ba value}}block append{{/ba}}
 ```
 
 ## Instantiating different types

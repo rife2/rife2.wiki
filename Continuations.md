@@ -145,8 +145,9 @@ but it starts your element from the beginning with a new instance.
 When you use RIFE2 `c.urlFor(route)` method or the `route:` filtered template
 value tag to generate your URLs, RIFE2 will automatically add a `contId` request
 parameter when necessary. You can also manually retrieve the active continuation
-ID through `c.continuationId()` or tell RIFE2 to generate a contID query
-parameter anywhere by using the `context:contId` template value tag.
+ID through `c.continuationId()` or the `context:contId` template value tag,
+and generate a `contId` query parameter anywhere with the
+`context:paramContId` template value tag.
 
 ## Enable continuation instrumentation
 
@@ -156,7 +157,7 @@ RIFE2 agent jar. This is distributed with the regular Maven artifact and uses
 the `agent` classifier.
 
 If you use `bld`, activating the agent is easy, just call `useRife2Agent(version)` in
-your project“ file:
+your project file:
 
 ```java
 public class MyappBuild extends WebProject {
@@ -174,7 +175,7 @@ The RIFE2 Gradle plugin also has support for activating the agent, simply edit
 //...
 rife2 {
     version.set("1.10.1")
-    uberMainClass.set("hello.AppUber")
+    uberMainClass.set("hello.AppSiteUber")
     useAgent.set(true)
 }
 //...

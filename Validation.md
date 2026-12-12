@@ -50,7 +50,7 @@ Calling `validate()` evaluates the active validation rules and accumulates
 validation errors. When validation errors are present, `false` will be returned
 and the errors can be obtained through `getValidationErrors()`.
 
-The previous section about [constraints](Constraints) has an example
+The section about [constraints](Constraints) has an example
 demonstrating this, here are the extracted relevant lines:
 
 ```java

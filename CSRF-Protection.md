@@ -81,7 +81,7 @@ time.
 
 Another site can make a browser send a request, but it can't read your
 pages, so it has no way of providing the token. You can configure the
-cookie names, the parameter name and the header name through
+cookie name, the parameter name and the header name through
 `RifeConfig.engine()`.
 
 ## Binding the token to your users
@@ -136,8 +136,9 @@ before(new CsrfProtected() {
 ```
 
 The `e` argument is a `CsrfTokenMissingException` or a
-`CsrfTokenInvalidException`, so that you can tell a browser that never
-had a token apart from one that provided the wrong one. The element stops
+`CsrfTokenInvalidException`, so that you can tell a request that came
+without a token (no cookie, or neither the parameter nor the header) apart
+from one that provided the wrong one. The element stops
 the processing after the hook returns, and it's equally fine for your hook
 to redirect or to respond in its own way.
 

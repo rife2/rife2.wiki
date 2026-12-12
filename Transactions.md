@@ -31,7 +31,7 @@ the name:
     });
 ```
 
-There's problem in the code above though, several people could be adding names
+There's a problem in the code above though, several people could be adding names
 at the same time through the web interface, potentially increasing the count
 multiple times before `countQuery` is executed. Transactions provide an easy
 solution to treat those two queries as a single unit.

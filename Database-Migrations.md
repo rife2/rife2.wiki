@@ -123,11 +123,12 @@ public void up() {
 
 `baseline(version)` records a version without executing anything. This
 declares that an existing schema is already at that version, so that only
-the later migrations will be applied:
+the later migrations will be applied. The version has to be `0` or the
+version of a registered migration:
 
 ```java
-migrations.baseline(3);
-migrations.migrate(); // only executes versions above 3
+migrations.baseline(2);
+migrations.migrate(); // only executes versions above 2
 ```
 
 ## Previewing

@@ -13,7 +13,7 @@ RIFE2 query builders.
 > each aspect of the database engine in detail, as well as the javadocs.
 > 
 > If you get stuck wondering how to achieve a certain operation, please make
-> sure to take a look at https://github.com/rife2/rife2/tree/main/src/test/java/rife/database and
+> sure to take a look at https://github.com/rife2/rife2-core/tree/main/src/test/java/rife/database and
 > https://rife2.github.io/rife2/rife/database/package-summary.html
 
 ## Create the database structure
@@ -103,7 +103,7 @@ For example:
 ```
 
 You'll notice that instead of using `"hello"` as the table name, you can
-retrieve the table name from the `CreateTable` query and always be that it's
+retrieve the table name from the `CreateTable` query and always be sure that it's
 identical.
 
 You can now also add the route that allows you to remove the database structure:
@@ -186,7 +186,7 @@ names.
 
 ## Retrieve data from the database
 
-Finally, you'll want to display all the names you entered, a `SelectQuery` is
+Finally, you'll want to display all the names you entered, a `Select` query is
 exactly what you want:
 
 ```java
@@ -226,7 +226,7 @@ names for convenience:
 
 When you now visit [http://localhost:8080/list](http://localhost:8080/list),
 you can see all the names you added before, and you have links to conveniently
-navigation between the add and list pages.
+navigate between the add and list pages.
 
 ## Query builder classes
 
@@ -261,14 +261,16 @@ new Update(datasource);
 
 Besides creating and dropping tables, you can also change tables that already
 exist. The `AlterTable` query builder adds, changes, renames and drops columns
-and constraints, for example:
+and constraints. Each `AlterTable` query performs exactly one alteration, so
+you execute several of them one after the other when a table needs more
+changes, for example:
 
 ```java
-    AlterTable alterQuery = new AlterTable(datasource)
+    AlterTable addEmail = new AlterTable(datasource)
         .table("hello")
-        .addColumn("email", String.class, 100)
-        .alterColumnType("name", String.class, 200)
-        .dropColumn("legacy")
+        .addColumn("email", String.class, 100);
+    AlterTable uniqueEmail = new AlterTable(datasource)
+        .table("hello")
         .addUnique("email");
 ```
 
@@ -304,7 +306,10 @@ Indexes and views have their own query builders:
 
 The `DropTable`, `DropIndex` and `DropView` query builders drop several
 tables, indexes or views in a single query when you call their `table`, `name`
-or `view` methods more than once.
+or `view` methods more than once. Only some databases support this:
+PostgreSQL for all three, MySQL and MariaDB for tables and views. The others
+throw an `UnsupportedSqlFeatureException`, so drop each one with its own query
+there.
 
 `Truncate` removes all the rows of a table but keeps its structure:
 

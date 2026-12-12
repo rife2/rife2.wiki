@@ -27,7 +27,7 @@ scheduling.install();
 The RIFE2 scheduler has two basic components: executors and tasks. An `Executor`
 contains the Java logic that will be executed by the scheduler, and a `Task`
 contains the frequency at which the executor needs to run. In other words,
-an `Executor` specify what to do and a `Task` specifies when to do it.
+an `Executor` specifies what to do and a `Task` specifies when to do it.
 Each executor can have many different tasks, and each task can contain
 taskoptions that optionally provide additional information.
 
@@ -147,7 +147,7 @@ new Frequency()
     .atHours(0, 12)
     .atMinute(30)
     .on(DayOfWeek.FRIDAY)
-    .in(Month.JANUARY, Month.JULY))
+    .in(Month.JANUARY, Month.JULY)
 ```
 
 Please refer to the `Frequency` javadoc for more details.

@@ -120,7 +120,7 @@ class, with the name of that property. There are also handler variants of
 `restoreFirst`, `count`, and the `DbRowProcessor` and `BeanFetcher`
 versions of `restore`.
 
-In the next section you'll learn how to add constraints to your JavaBean to
+In the [Constraints](Constraints) section you'll learn how to add constraints to your JavaBean to
 customize and enhance the behavior of the `GenericQueryManager`.
 
 ## Many-to-many and many-to-one
@@ -129,7 +129,7 @@ RIFE2 also supports many-to-many and many-to-one relationships in the
 `GenericQueryManager`, all that is required is for you to set up the necessary
 constraints with `manyToMany()`, `manyToManyAssociation()`, `manyToOne()`, and
 `manyToOneAssociation()`. There are useful options to consider for these
-constraints, so make sure look at the available methods in
+constraints, so make sure to look at the available methods in
 `ConstrainedProperty`.
 
 When installing the `GenericQueryManager` database structure, the necessary
@@ -213,7 +213,7 @@ GitHub repository.
 
 ## Lazy loading
 
-RIFE2 support lazy loading of many-to-many and many-to-one relationship
+RIFE2 supports lazy loading of many-to-many and many-to-one relationship
 collections, this is achieved through bytecode manipulation and requires the
 RIFE2 agent to be activated. Please follow the instructions in the
 [continuations](Continuations) section for more information.

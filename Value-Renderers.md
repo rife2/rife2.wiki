@@ -1,5 +1,5 @@
 We already briefly covered template value renderers in the previous section
-about [filtered template tags](Filtered-Template-Tags.md).
+about [filtered template tags](Filtered-Template-Tags).
 
 As a reminder, value renderers operate autonomously and can be very useful when
 creating reusable modules that are shared across your templates. All that's
@@ -99,7 +99,7 @@ public String render(Template t, String valueId, String differentiator) {
     var size = "150x150";
     var data = t.getValueOrAttribute(differentiator);
     // do something with the data
-    return RenderUtils.makeQrCode(data, size);
+    return RenderUtils.qrCode(data, size);
 }
 ```
 
@@ -115,7 +115,7 @@ public String render(Template t, String valueId, String differentiator) {
     var size = "150x150";
     var default_value = t.getDefaultValue(valueId);
     // do something with the default_value
-    return RenderUtils.makeQrCode(t.getValueOrAttribute(differentiator), size);
+    return RenderUtils.qrCode(t.getValueOrAttribute(differentiator), size);
 }
 ```
 
@@ -135,7 +135,7 @@ public String render(Template t, String valueId, String differentiator) {
             // do nothing
         }
     }
-    return RenderUtils.makeQrCode(t.getValueOrAttribute(differentiator), size);
+    return RenderUtils.qrCode(t.getValueOrAttribute(differentiator), size);
 }
 ```
 
@@ -152,7 +152,7 @@ size=200x200
 
 ## Context template attribute
 
-Whenever you obtain your template from the web engine content with
+Whenever you obtain your template from the web engine context with
 `c.template(name)`, RIFE2 automatically registers a template attribute with the
 name `Context.class.getName()`. This further opens up the value renderer
 capabilities because it's able to interact with everything that is available

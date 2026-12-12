@@ -38,8 +38,8 @@ var users = new MemoryUsers()
         .password("SHA:HN1CttNGdVN90QMCSJLYWCgNfCM=")) // testPassword1
     .addUser("testUser2", new RoleUserAttributes()
         .password("SHA:urlTD8iRgLJuY6il1vRTXDdhSIo=")  // testPassword2
-        .roles("admin", "editor"))
-    .setPasswordEncryptor(StringEncryptor.SHA);
+        .roles("admin", "editor"));
+users.setPasswordEncryptor(StringEncryptor.SHA);
 ```
 
 This created a new `MemoryUsers` instance, adds the `admin` and `editor` roles,
@@ -73,8 +73,9 @@ Calling the same without arguments gives the instructions:
 
 ```
 java -cp rife2-*.jar rife.tools.StringEncryptor
-Usage : java rife.tools.StringEncryptor [-edc] string {encrypted}
 Encrypts strings for usage with RIFE2.
+
+Usage : java rife.tools.StringEncryptor [-edc] string {encrypted}
   -e  encrypt a string (default)
   -d  decrypt a string if the algorithm support it
   -c  check the validity of the string against an encrypted version

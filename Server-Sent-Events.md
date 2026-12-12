@@ -138,12 +138,14 @@ filter. The filter receives each connection and can look at its context,
 which is the context of the request that established the connection, to
 decide whether it should receive the event. Together with the
 [authentication](Authentication-Sessions) `Identified` element, this makes
-it possible to push events to specific users or roles:
+it possible to push events to specific users or roles. The identity is read
+through the `AuthConfig` of your site, here called `config` like on the
+[Protected Routes](Protected-Routes) page:
 
 ```java
 broadcaster.send(new ServerSentEvent().name("alert").data("admins only"),
     connection -> {
-        var identity = Identified.getIdentity(connection.context());
+        var identity = config.identityAttribute(connection.context());
         return identity != null && identity.getAttributes().isInRole("admin");
     });
 ```
@@ -156,7 +158,7 @@ whose context isn't appropriate anymore with the same kind of filter:
 
 ```java
 broadcaster.close(connection -> {
-    var identity = Identified.getIdentity(connection.context());
+    var identity = config.identityAttribute(connection.context());
     return identity != null && identity.getLogin().equals(login);
 });
 ```
@@ -602,13 +604,23 @@ healthy idle streams stay alive.
 Like the rest of the web engine, you can test event streams without a
 servlet container or a running server. The
 [out-of-container testing API](Out-of-container-Testing) parses SSE
-responses into typed events:
+responses into typed events. For an element that sends its events and then
+returns:
 
 ```java
 @Test void verifyEvents() {
-    var m = new MockConversation(new TickerSite());
+    var m = new MockConversation(new Site() {
+        public void setup() {
+            get("/events", c -> {
+                var sse = c.sse();
+                sse.send(new ServerSentEvent().name("tick").data("one"));
+                sse.send(new ServerSentEvent().name("tick").data("two"));
+            });
+        }
+    });
     var events = m.doRequest("/events").getEvents();
 
+    assertEquals(2, events.size());
     assertEquals("tick", events.get(0).getName());
 }
 ```

@@ -28,13 +28,13 @@ useStream(URL resource, InputStreamUser user); // read the resource contents as 
 ## Resource writers
 
 The resources from the classpath are effectively static. Unless you write a
-custom classloader that you slot into the classloader hierarchical, you can't
+custom classloader that you slot into the classloader hierarchy, you can't
 really change which resources are available.
 
 RIFE2 provides a `ResourceWriter` interface that complements the
 `ResourceFinder` interface. The `DatabaseResources`, `MemoryResources` and
 `DirectoryResources` classes implement both of these interfaces and thus allow
-the resources to be changes at runtime.
+the resources to be changed at runtime.
 
 Here are some of the methods that are available through a `ResourceWriter`:
 

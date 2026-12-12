@@ -166,29 +166,29 @@ property is.
 ## Custom field layout
 
 By default, the generation of the form fields only includes the field itself.
-You can however customize this by specifying a block tag that has the same name
-as the value tag that will be filled in with the generated form field.
+For radio and checkbox fields with a list of values, you can however lay out
+each option by specifying a block tag that has the same name as the value tag
+that will be filled in with the generated form field.
 
 This block tag supports the following value tags:
 
 ```html
-<!--v form:label/-->  Generates label of form field
-<!--v form:name/-->   Generates name of property
-<!--v form:value/-->  Generates the current property value
-<!--v form:field/-->  Generates the actual form field
+<!--v form:label/-->  Generates the label of the option
+<!--v form:name/-->   Generates the name of the property
+<!--v form:value/-->  Generates the value of the option
+<!--v form:field/-->  Generates the form field of the option
 ```
 
-For example:
+For example, for the `colors` property of the next section:
 ```html
-<!--b form:input:firstname-->
-<!--v form:name/-->-<!--v form:value/--> : <!--v form:field/-->
-<!--/b-->
+<!--v form:radio:colors/-->
+<!--b form:radio:colors--><!--v form:field/--> <!--v form:label/--><br><!--/b-->
 ```
 
 could be rendered like this:
 
 ```html
-firstname-John : <input type="text" name="firstname" />
+<input type="radio" name="colors" value="red" /> red<br><input type="radio" name="colors" value="blue" /> blue<br><input type="radio" name="colors" value="green" /> green<br>
 ```
 
 ## Collection fields
@@ -207,7 +207,7 @@ the use of a `ConstrainedProperty` and its `inList(String...)` method.
 For example, consider the following constrained property:
 
 ```java
-new ConstrainedProperty("colors").inList("black", "red", "blue");
+new ConstrainedProperty("colors").inList("red", "blue", "green");
 ```
 and the following template excerpt:
 
@@ -217,15 +217,13 @@ and the following template excerpt:
 <!--b form:label:colors:red-->red spots<!--/b-->
 <!--b form:label:colors:green-->green spots<!--/b-->
 ```
-will generate:
+will generate the options in the order of the list:
 
 ```html
-<select name="colors">
-    <option value="red">red spots</option>
-    <option value="blue">blue spots</option>
-    <option value="green">green spots</option>
-</select>
+<select name="colors"><option value="red">red spots</option><option value="blue">blue spots</option><option value="green">green spots</option></select>
 ```
+
+A value without a label uses the value itself as its label.
 
 It's also possible that your values are dynamically added to a constrained
 property and that the labels can't be defined statically in your template

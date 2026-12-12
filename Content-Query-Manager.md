@@ -40,7 +40,7 @@ Before being able to use the CMF and a `ContentQueryManager`, you must install
 both of them, as in this example:
 
 ```java
-DatabaseContentFactory.getInstance(datasource).install();
+DatabaseContentFactory.instance(datasource).install();
 new ContentQueryManager(datasource, NewsItem.class).install();
 new ContentQueryManager(datasource, NewsComment.class).install();
 new ContentQueryManager(datasource, NewsAuthor.class).install();

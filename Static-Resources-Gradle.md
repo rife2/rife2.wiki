@@ -73,8 +73,11 @@ If you need to add more types or remove some, you can tweak this list yourself
 by using `RifeConfig.engine().setPassThroughSuffixes()`
 
 Requests with these suffixes never reach your routes, so a route that ends
-in one of them, like `/robots.txt`, is never called. To route it, remove its
-suffix from the list:
+in one of them, like `/robots.txt`, is never called. RIFE2 logs a warning
+when you register such a route (as of v1.11). To route it, remove its suffix
+from the list. Do that before the route is registered, for example at the
+start of `setup()` with the route registered after it, otherwise the warning
+is still logged:
 
 ```java
 var suffixes = new HashSet<>(RifeConfig.engine().getPassThroughSuffixes());
@@ -124,7 +127,7 @@ public class AppSiteUber extends AppSite {
     public static void main(String[] args) {
         new Server()
             .staticUberJarResourceBase("webapp")
-            .start(new AppUber());
+            .start(new AppSiteUber());
     }
 }
 ```
@@ -145,4 +148,4 @@ of the sources files will be relative to that subproject.
 
 ---
 
-*Next learn more about [Routing](Routing)*
+*Next learn more about [Hot Reload](Hot-Reload)*

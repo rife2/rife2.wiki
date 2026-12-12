@@ -153,7 +153,7 @@ element:
 Let's take a look at how an outward flow can be used for parameter annotations.
 
 Parameters can also have outwards flow annotations, these will be detected by
-the `URLBuilder` in `c.urlFor(route)`, and your template `{{v route:/}}` tags.
+the `UrlBuilder` in `c.urlFor(route)`, and your template `{{v route:/}}` tags.
 
 RIFE2 will look at the element currently in your context when the URL is being
 generated and the element targeted by your route. Any output parameters that

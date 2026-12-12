@@ -19,7 +19,7 @@ class will then be shared amongst all the requests.
 
 ```java
 get("/hello", c -> {
-    c.print("Hello World")
+    c.print("Hello World");
 });
 ```
 
@@ -124,8 +124,8 @@ c.contentType();                           // the request content type
 c.locale();                                // the request Locale
 c.files();                                 // the map of files that were uploaded
 c.file(String name);                       // a named uploaded file
-c.cookies();                               // the array of cookies in this request
-c.cookie(String name);                     // a named cookie
+c.cookieNames();                           // a list of the names of the cookies in this request
+c.cookieValues();                          // a map of the cookie values by name
 c.cookieValue(String name);                // the value of a named cookie
 c.attribute(String name);                  // a named request attribute
 c.attributeNames();                        // a list of request attribute names
@@ -139,14 +139,14 @@ c.setParametersBean(Object bean);          // set URL generation parameter value
 c.addCookie(CookieBuilder b);              // build and add a cookie to the response
 c.removeCookie(String name);               // remove a cookie from the response
 c.addHeader(String name, String value);    // add a string header to the response
-c.addHeader(String name, long date);       // add a date header to the response
+c.addDateHeader(String name, long date);   // add a date header to the response
 c.setStatus(int statusCode);               // set the response status
-c.enableTextBufffer(boolean flag);         // the response text buffer on/off (default: on)
+c.enableTextBuffer(boolean flag);          // the response text buffer on/off (default: on)
 c.clearBuffer();                           // clear the response text buffer
 c.flush();                                 // flush the response text buffer
 c.setContentType(String type);             // set the response content type
 c.setLocale(Locale locale);                // set the response Locale
-c.outputStream();                          // get the reponse OutputStream
+c.outputStream();                          // get the response OutputStream
 c.setContentLength(int length);            // set the response content length
 
 c.request();                               // direct access to the Request methods
