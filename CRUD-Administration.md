@@ -13,10 +13,15 @@ public void setup() {
 }
 ```
 
-That's the whole setup. Every registered entity shows up on a dashboard
-with its instance count, in the menu of every page, and on its own set of
-routes under its slug, which defaults to the uncapitalized simple name of
-the bean class:
+That's the whole setup. The tables have to be there, which `install()` takes
+care of during development, see
+[Creating the database structure](#creating-the-database-structure). As it
+stands, anybody who reaches `/admin` can use it, so
+[protect it](#the-administration-itself) before it goes anywhere else.
+
+The dashboard is at `/admin/`. Every registered entity shows up on it with its
+instance count, in the menu of every page, and on its own set of routes under
+its slug, which defaults to the uncapitalized simple name of the bean class:
 
 * `/admin/article` browses the instances, page by page
 * `/admin/article/add` shows and handles the addition form
@@ -69,21 +74,37 @@ public class Article extends MetaData {
 }
 ```
 
-The forms are generated from what the constraints say: a property that is
-constrained to a list becomes a select, a boolean becomes a checkbox, a
-text longer than 255 characters becomes a textarea, an `email` or `url`
-constraint becomes an input of that type, and `notNull` marks the field as
-required. A `Boolean` that may be null becomes a three-way choice instead
+The forms are generated from what the constraints say. A property that is
+constrained to a list becomes a select, and so does an enum, a boolean becomes
+a checkbox, a number becomes a number input, a text whose `maxLength` is above
+255 becomes a textarea, an `email` or `url` constraint becomes an input of that
+type, `maxLength` becomes the `maxlength` of the field, and `notNull` marks the
+field as required. A `defaultValue` fills in the field of the add form. A date
+whose format is exactly `yyyy-MM-dd`, `HH:mm` or `yyyy-MM-dd'T'HH:mm` gets the
+date, time or date and time control of the browser, since that's the text
+those controls submit. A `Boolean` that may be null becomes a three-way choice instead
 of a checkbox, since an unticked box says nothing about which of the two
 remaining answers it means. A submission is validated exactly like your own forms are, and
 one that doesn't validate is shown again with the errors marked and
 nothing lost.
 
 The browse page shows the properties that are `listed(true)`, in the order
-of their `position`, formatted with their `format` when they have one.
+of their `position`, formatted with their `format` when they have one. When no
+property is listed, it shows every property that the database keeps, except
+the ordinal. An entity that isn't ordered is shown in the order of its
+identifier until a column is sorted.
+
+A field and a column are labelled with the `name` constraint of their
+property, `new ConstrainedProperty("title").name("Headline")`, and otherwise
+with the name of the property split into words, so `publishAt` reads
+"Publish at".
+
 Properties that are `editable(false)` are kept out of the forms, and a
 forged request can't reach them either, since only the properties that a
-form actually shows are ever filled in from a submission.
+form actually shows are ever filled in from a submission. A property that has
+to hold a value while no form enters it is refused where the entity is
+registered, with a `MandatoryPropertyWithoutFieldException`, since an addition
+could never store it.
 
 ## Searching and sorting
 
@@ -131,10 +152,18 @@ the reason that each of them isn't shown.
 ## Manual ordering
 
 A property that is constrained with `ordinal(true)` gives the entity move
-buttons, and the browse page shows the instances in that order. The
-ordinals are handed out and stored so that no two additions that happen at
-the same time get the same one, and a move holds the whole list while it
-happens, so simultaneous operations can't tangle it.
+buttons, and the browse page shows the instances in that order. A new instance
+goes to the end of its list. The ordinals are handed out and stored so that no
+two additions that happen at the same time get the same one, and a move holds
+the whole list while it happens, so simultaneous operations can't tangle it.
+Within one application that's done by holding the list. Between two
+applications that share a database, it relies on the unique constraint that
+`install()` puts on the ordinal, see
+[Creating the database structure](#creating-the-database-structure).
+
+The ordinal has to be an `int`, or an `Integer` that is `notNull(true)`, since
+the database leaves a row without one out of the comparisons that order the
+list. Both are verified where the entity is registered.
 
 An ordinal can also be restricted to another property:
 
@@ -143,7 +172,10 @@ addConstraint(new ConstrainedProperty("ordinal").ordinal(true, "categoryId"));
 ```
 
 The articles of category `12` are then one list and the articles of
-category `35` are another, each ordered on its own.
+category `35` are another, each ordered on its own. The property that names
+the list has to be a whole number that can't be null either. It's entered when
+an instance is added and left out of the edit form, so an instance stays in the
+list it was added to.
 
 ## Tailoring an entity
 
@@ -162,10 +194,17 @@ The lambda of `entity()` receives the options of that entity:
 * `slug` changes the URL part, `label` and `labelPlural` change what the
   pages call the entity, and `table` stores it in another table than the
   one the query manager derives, which also makes it possible to administer
-  the same bean class in several tables.
+  the same bean class in several tables. The label is the simple name of the
+  class by default, and the plural adds an "s" to the label. A slug can only
+  hold letters, digits, hyphens and underscores.
+* `pageSize` is how many instances a page of the browse table shows, 20 by
+  default.
 * `role` only shows the entity to the users that have that authentication
-  role, and its operations refuse everybody else, so the routes can't be
-  reached by typing their URL either.
+  role, and its operations refuse everybody else with a "Not allowed" page, so
+  the routes can't be reached by typing their URL either. The role is read
+  from the `RoleUserIdentity` that an authentication element in front of the
+  administration puts on the request, so without one an entity with a role is
+  refused to everybody.
 * `deletable` decides which instances get a delete button, and it's
   evaluated again when the deletion is submitted, so a forged request can't
   delete what the browse page refused. On an ordered entity that happens
@@ -174,6 +213,15 @@ The lambda of `entity()` receives the options of that entity:
 The options can't be changed anymore once the entity is registered, so a
 configuration mistake surfaces where it was made instead of as behavior.
 
+The options can also be created on their own and handed over, which lets them
+live in a class of their own:
+
+```java
+.entity(Article.class, new CrudEntityOptions<Article>()
+    .pageSize(10)
+    .deletable(article -> !article.isPublished()))
+```
+
 ## Saying what a field is for
 
 The constraints say what a value has to be, while the help of a property says
@@ -181,7 +229,7 @@ what it means, underneath the field that enters it:
 
 ```java
 .entity(Article.class, e -> e
-    .help("slug", "This is what the address of the article ends with."))
+    .help("title", "This is what readers see first, in lists and in search results."))
 ```
 
 What you say is text, not markup, and it's written into the page as text. It
@@ -216,10 +264,11 @@ A column of the browse table shows the formatted value of its property, and
 ```
 
 The renderer receives the instance and the formatted value, and returns a
-`CrudCell`:
+`CrudCell`, or `null` to show the formatted value after all, which lets it
+change only the rows that it cares about:
 
 * `CrudCell.text` shows text, encoded like the formatted value is.
-* `CrudCell.badge` shows the text as a small marker. Its second argument
+* `CrudCell.badge` shows the text as a small marker. Its optional second argument
   becomes part of the class, so a draft gets
   `<span class="crud-badge crud-badge-draft">` and your stylesheet can give it
   a color. That argument can only hold letters, digits, hyphens and
@@ -231,18 +280,28 @@ The renderer receives the instance and the formatted value, and returns a
   `StringUtils.encodeHtml`.
 
 The header and the place of the column stay what the constraints made them.
+A renderer for a property that the table doesn't list is refused where the
+entity is registered, with an `UnlistedColumnException`.
 
 ## Changes made at the same time
 
-An edit form remembers what was stored when it was shown. When somebody else
-saved the same instance in the meantime, saving the form doesn't overwrite
-their change: the form comes back with a message, and every field that differs
+An edit form remembers what its fields held when it was shown. When somebody
+else saved the same instance after that, saving the form doesn't overwrite
+their change. The form comes back with a message, and every field that differs
 shows what is stored now. Saving again then overwrites it, knowingly.
 
-The operations of an ordered list wait for each other. When the database still
-refuses one of them to break a deadlock with another, the operation isn't
-performed and you're asked to submit it again or try again. Nothing is retried
-by itself, since a hook can do work elsewhere that a retry would repeat.
+On an ordered entity that's certain, since the update holds the list of the
+instance. On one that isn't, two saves that are submitted at the very same
+moment can still both go through, and the last one wins. The check covers the
+fields that the form enters, and a submission that doesn't come from the form,
+like a script that posts the fields itself, isn't checked at all.
+
+The operations of an ordered list wait for each other, for 30 seconds at the
+most. An operation that has waited longer than that fails with an error. When
+the database refuses one of them to break a deadlock with another, the
+operation isn't performed and you're asked to submit it again or try again.
+Nothing is retried by itself, since a hook can do work elsewhere that a retry
+would repeat.
 
 ## Hooks
 
@@ -276,10 +335,25 @@ performed through a POST request just like the generated operations:
     }))
 ```
 
+The handler returns the message to show, or `null` to show none. A handler
+that writes a response of its own prints it and calls `c.respond()`, and the
+administration leaves that response alone.
+
 An action can be limited to the instances it applies to with
 `visibleWhen`, which is evaluated again when the action is performed, and
-`confirm()` makes it ask first. An action that needs its own class can
-extend `CrudAction` and be registered as an instance.
+`confirm()` makes it ask first. Both are given in a fourth argument:
+
+```java
+.action("publish", "Publish", (c, article) -> {
+    article.setStatus("published");
+    manager.save(article);
+    return "The article has been published.";
+}, a -> a.visibleWhen(article -> !"published".equals(article.getStatus())).confirm())
+```
+
+The name of an action can only hold letters, digits, hyphens and underscores,
+since it's part of the URL. An action that needs its own class can extend
+`CrudAction` and be registered as an instance.
 
 Its route is `action/` followed by the name of the action and the identifier,
 `/admin/article/action/publish/12` in this case. Opening that URL only shows
@@ -292,8 +366,8 @@ handler can count on when the entity is ordered.
 The administration hands out its own stylesheet, from a route of its own under
 the group that it's mounted in, so everything it needs travels in the RIFE2 jar
 and nothing has to be served alongside it. The name of that route holds a
-fingerprint of the styles, so a browser is told to keep it forever and asks for
-a new one only when it actually changes.
+fingerprint of the styles, so a browser is told to keep it for a year and asks
+for a new one only when it actually changes.
 
 Those styles are written against custom properties, which is what makes them
 yours to change without replacing anything:
@@ -313,7 +387,8 @@ The layout and the type are set with `--crud-font`, `--crud-font-size`,
 `--crud-width`, `--crud-radius`, `--crud-gap` and `--crud-cell-pad`.
 
 The pages follow the light or dark appearance of the system. Each color holds
-both of its values with `light-dark()`, so a plain value like the one above is
+both of its values with `light-dark()`, apart from `--crud-focus`, which
+follows the accent, so a plain value like the one above is
 used in both appearances, while giving both keeps them apart:
 
 ```css
@@ -351,8 +426,10 @@ The class is `crud-entity-` followed by the slug of the entity, and the pages
 that belong to no entity in particular, like the dashboard, carry none of them.
 
 Every page also says what kind of page it is, with `crud-page-` followed by
-`dashboard`, `browse`, `add`, `edit`, `delete`, `move` or `action`, since an addition
-and a change are otherwise the same form to anything that styles them:
+`dashboard`, `browse`, `add`, `edit`, `delete` or `action`, since an addition
+and a change are otherwise the same form to anything that styles them. A move
+only answers a POST and redirects, so `crud-page-move` only shows on the page
+that refuses a move to somebody without the role of the entity.
 
 ```css
 .crud-page-edit .crud-form { border-left: 3px solid var(--crud-accent); }
@@ -408,9 +485,18 @@ new CrudAdmin(datasource)
     .entity(Article.class)
 ```
 
+The entities that are registered are handed out by `getEntities()`, which is
+how you reach the `CrudEntity` of one, for instance to ask it for
+`getUndisplayableProperties()`.
+
 `title` names the administration on every page. `environment` shows the
 name of the deployment in the header, so that staging can't be mistaken
 for production. `link` adds entries of your own to the menu.
+
+The messages that an operation reports back to the next page are kept in the
+HTTP session, so the administration creates one. The datasource has to support
+transactions, which is verified on the first operation that stores something,
+with a `TransactionsRequiredException`. The text of the pages is in English.
 
 Authentication and CSRF protection aren't provided by this router itself,
 you compose them from the outside by preceding the group that the
@@ -438,6 +524,7 @@ already there is skipped, so `install()` can be called on every startup.
 The table of an ordered entity gets a unique constraint on its ordinal,
 together with the property that the ordinal is restricted to when there is
 one. A schema that evolves through migrations has to declare that constraint
-itself. It's also the index that holding a list goes through: without it some
-databases, Derby among them, lock rows of other lists as well, and two
-operations on different lists of the same table can then deadlock.
+itself, since what keeps two applications that share the database from giving
+two instances the same ordinal is that constraint. On a restricted ordinal
+it's also the index that the statement which holds a list goes through, so
+that holding one list doesn't touch the rows of the others.

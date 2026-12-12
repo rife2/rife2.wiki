@@ -27,7 +27,8 @@ stored yet when a before hook runs, so there's nothing to undo.
 
 An after hook runs inside the transaction of the operation, after the
 instance was stored or removed and after the administration has verified
-what actually reached the database. Throwing from an after hook therefore
+what it's able to verify of what reached the database (see
+[The bean's own callbacks](#the-beans-own-callbacks)). Throwing from an after hook therefore
 takes the whole operation back. That ordering is the reason these hooks
 exist: it can't be had with the query manager's own callbacks, which run
 before that verification.
@@ -42,7 +43,7 @@ before anything is stored and can divert the request freely.
 A hook that fails is reported as that hook having failed, with a
 `HookFailedException` naming it. The exception to that is a statement of the
 hook that the database refused to break a deadlock, which is reported like
-the operation's own: as something to try again. An audit hook that breaks a constraint of
+a deadlock of the operation itself, as something to try again. An audit hook that breaks a constraint of
 its own table is therefore never mistaken for the administration's own
 insert being refused, which would blame the values that the user submitted.
 
@@ -72,7 +73,8 @@ what a before hook writes isn't reliably taken back when the operation is. The a
 always.
 
 Long work doesn't belong in either of them when the entity is ordered: the
-whole list waits while a hook of an ordered operation runs.
+whole list waits while a hook of an ordered operation runs, and an operation
+that has waited 30 seconds for its list fails with an error.
 
 ## The three values
 
@@ -146,12 +148,14 @@ relies on not happening, rather than something it can undo: by the time an
 been told that the operation succeeded, and work that a callback performed
 outside of the database can't be rolled back.
 
-Where noticing costs nothing, it's noticed. Add and edit read back what was
-actually stored with a plain query on the table, deliberately bypassing the
-callbacks themselves. An operation that ends up having stored something
-else than what it was asked to store throws a
-`CallbackChangedIdentifierException` or a `PlacementChangedException` and
-the transaction takes the database change back. The pages that list instances trust the beans they're handed,
+Where noticing costs nothing, it's noticed. On an ordered entity, add and
+edit read back where the row was stored with a plain query on the table,
+deliberately bypassing the callbacks themselves, and throw a
+`PlacementChangedException` when it isn't where it was asked to go. An edit
+also checks which row the update wrote, and throws a
+`CallbackChangedIdentifierException` when it's another one. Either way the
+transaction takes the database change back. An unordered addition and a
+deletion aren't read back. The pages that list instances trust the beans they're handed,
 since verifying every row of every page would cost a query for each of
 them.
 
@@ -182,8 +186,9 @@ A single submission runs callbacks and hooks at most once. The
 administration doesn't retry operations, precisely because they're allowed
 to do work elsewhere and a retry would repeat it. The one collision it
 can't prevent, two applications sharing a database that each hand their
-very first addition to a list the same ordinal, is reported back on the
-form as something to submit again, so the repeat is an explicit user action
+very first addition to a list the same ordinal, is refused by the unique
+constraint on the ordinal and reported back on the form as something to
+submit again, so the repeat is an explicit user action
 rather than a hidden loop. Within one application even that doesn't happen,
 since the operations of a list wait for each other there as well.
 
