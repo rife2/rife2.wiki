@@ -94,7 +94,7 @@ public class HelloAuthentication extends Site {
             public void setup() {
                 before(new Authenticated(config));
                 // ... landing
-                logout = get("/logout", new Logout(config, TemplateFactory.HTML.get("HelloLogout")));
+                logout = post("/logout", new Logout(config, TemplateFactory.HTML.get("HelloLogout")));
             }
         });
 
@@ -110,7 +110,7 @@ The login template holds the form and the place for its errors:
 <html lang="en">
 <body>
 <!--v errors:*--><!--/v-->
-<!--b errormessage:*--><!--v errormessage/--><br><!--/b-->
+<!--b errors:*-->The login or the password isn't right.<br><!--/b-->
 <form name="credentials" action="{{v route:action:/}}" method="post">
   <!--v route:inputs:/-->
   <input name="login" value="{{v param:login}}{{/v}}" type="text" />
@@ -121,19 +121,34 @@ The login template holds the form and the place for its errors:
 </html>
 ```
 
-* `errors:*` shows the errors of every field, and the `errormessage:*` block is
-  how each one is written. [Error Reporting](Error-Reporting) describes these
-  tags.
+* `errors:*` is where the errors show, and its block says that the login was
+  refused, once, however many fields were wrong. Without that block, a page
+  shows the name of each error instead, like `invalid:credentials` for a wrong
+  password or `mandatory:login` for an empty field.
+  [Error Reporting](Error-Reporting) describes how to write a message for each
+  error, but a message per field tells a visitor which part was wrong
+  and what the length rules are.
 * `route:action:` and `route:inputs:` make the form post back to the login
   route, with the inputs it needs, like the CSRF token when the site uses
   one.
 * The names of the inputs are the properties of the credentials, `login` and
   `password`.
 
+Logging out is a POST, so that a link on another site can't log your users
+out, and [CSRF Protection](CSRF-Protection) in front of it also stops a form on
+another site. The landing page logs out with a form:
+
+```html
+<form action="{{v route:action:.logout/}}" method="post">
+  <!--v route:inputs:.logout/-->
+  <button type="submit">Log out</button>
+</form>
+```
+
 > **NOTE:** The `landing` and `logout` fields belong to the site, even though
 > their routes are registered in the group. A `route:` tag in a template that
 > these routes print is looked up in the group router, so refer to the fields
-> with an absolute path, like `<a href="{{v route:.logout/}}">`. A tag that can't be
+> with an absolute path, like `route:action:.logout`. A tag that can't be
 > resolved renders as itself, see [Filtered Template Tags](Filtered-Template-Tags).
 
 Finally, we need to add a few users that can log in and indicate that only one
@@ -243,6 +258,30 @@ validator.getCredentialsManager()
 `MemoryRemember`, which also only lasts until the next restart.
 
 > **NOTE:** `MemoryRemember` is available as of RIFE2 v1.11.
+
+## How long a login lasts
+
+A login ends after 20 minutes without a request, so a form that somebody takes
+longer over is lost when it's submitted, and has to be filled in again after
+logging in. A login is also tied to the address of the browser, so a phone that
+changes networks is logged out. You can change both on the session manager:
+
+```java
+var sessions = validator.getSessionManager();
+sessions.setSessionDuration(1000L * 60 * 60 * 8);   // 8 hours
+sessions.setRestrictAuthData(false);                // keep the login across networks
+```
+
+A stored login only holds the id of its user, so changing a password doesn't
+end the logins that were made with the old one. End them yourself when a
+password changes, with `eraseUserSessions(userId)` on the session manager and
+`eraseUserRememberIds(userId)` on the remember manager, or with
+`eraseAllSessions()` and `eraseAllRememberIds()` for everybody:
+
+```java
+validator.getSessionManager().eraseUserSessions(userId);
+validator.getRememberManager().eraseUserRememberIds(userId);
+```
 
 ---
 

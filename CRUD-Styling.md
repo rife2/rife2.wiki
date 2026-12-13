@@ -28,8 +28,24 @@ change on `.crud-admin`:
 
 These are the colors: `--crud-bg`, `--crud-surface`, `--crud-ink`,
 `--crud-muted`, `--crud-border`, `--crud-control-border`, `--crud-accent`,
-`--crud-accent-ink`, `--crud-danger`, `--crud-danger-ink`, `--crud-focus`,
-`--crud-good-bg`, `--crud-warn-bg`, `--crud-error-bg` and `--crud-target-bg`.
+`--crud-accent-ink`, `--crud-accent-text`, `--crud-danger`,
+`--crud-danger-ink`, `--crud-danger-text`, `--crud-focus`, `--crud-good-bg`,
+`--crud-warn-bg`, `--crud-error-bg` and `--crud-target-bg`.
+
+The accent and the danger color fill buttons and the current page, and their
+`-text` versions color text and links, so a light brand color can fill while
+a darker one keeps the text readable:
+
+```css
+.crud-admin {
+    --crud-accent: #f59e0b;
+    --crud-accent-ink: #1f1300;
+    --crud-accent-text: #9a5b00;
+}
+```
+
+The `-text` versions follow the accent and the danger color unless you set
+them, and so does the focus ring, which follows `--crud-accent-text`.
 
 These set the layout and the type: `--crud-font`, `--crud-font-size`,
 `--crud-width`, `--crud-radius`, `--crud-gap` and `--crud-cell-pad`.
@@ -37,8 +53,8 @@ These set the layout and the type: `--crud-font`, `--crud-font-size`,
 ## Light and dark
 
 The pages follow the light or dark appearance of the system. Each color holds
-both of its values with `light-dark()`, apart from `--crud-focus`, which
-follows the accent. A single value, like the accent above, is used in both
+both of its values with `light-dark()`, apart from `--crud-focus` and the
+`-text` versions, which follow the colors above. A single value, like the accent above, is used in both
 appearances, and you give both values to keep them apart:
 
 ```css
@@ -47,8 +63,12 @@ appearances, and you give both values to keep them apart:
 }
 ```
 
-Setting `color-scheme: light` or `color-scheme: dark` on `.crud-admin` keeps
-the pages in one appearance.
+Setting `color-scheme: light` or `color-scheme: dark` on `:root` and
+`.crud-admin` keeps the pages in one appearance, scrollbars included:
+
+```css
+:root, .crud-admin { color-scheme: light; }
+```
 
 ## Adding your own stylesheet
 
@@ -95,6 +115,13 @@ are otherwise the same:
 .crud-page-edit .crud-form { border-left: 3px solid var(--crud-accent); }
 ```
 
+That's also how the list gets more room than the forms, which would otherwise
+stretch as wide:
+
+```css
+.crud-page-browse { --crud-width: 80rem; }
+```
+
 A move only answers a POST and redirects, so `crud-page-move` only shows on the
 page that refuses a move to somebody without the role of the entity. The
 content of your own page is in a `crud-custom` element that also has
@@ -134,6 +161,20 @@ The other parts that you're most likely to change are marked the same way:
 - A card on the overview has `crud-card-label` for the name of the entity,
   `crud-card-count` for its count, and `crud-card-summary` for the line that
   you set with `summary`.
+- The cell whose text names its row also has `crud-rowname`, which a card on a
+  phone shows in bold.
+- A column marked with `secondaryColumns` has `crud-secondary` on its header and cells,
+  which hides it between 34rem and 64rem. A list made wider with `--crud-width`
+  can hide it up to that width instead:
+
+  ```css
+  @media (min-width: 34.01rem) and (max-width: 80rem) {
+      .crud-table .crud-secondary { display: none; }
+  }
+  ```
+- The filters above a list are in `crud-filters`, each one a `crud-filter` with
+  its `crud-filter-label` and a `crud-filter-option` for every value, and
+  `crud-filter-current` on the one that applies.
 - A cell that a renderer fills with markup holds it in `crud-cell-html`.
 - Help underneath a field is `crud-help`.
 - The values above the edit form are a `crud-details` list that also has

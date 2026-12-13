@@ -107,6 +107,17 @@ The error messages could for example be as follows:
 You can find the [complete template code](https://github.com/rife2/rife2/blob/main/examples/main/resources/templates/HelloValidation.html)
 of this example in the RIFE2 GitHub repository.
 
+A block that leaves out `<!--v errors/-->` shows the same text for any errors,
+once, which suits a login form that shouldn't say which field was wrong:
+
+```html
+  <!--v errors:*--><!--/v-->
+  <!--b errors:*-->The login or the password isn't right.<!--/b-->
+```
+
+> **NOTE:** An `errors` block without `<!--v errors/-->` is supported as of
+> RIFE2 v1.11.
+
 > **NOTE:** All the other template engine features continue to be supported,
 > including [filtered tags](Filtered-Template-Tags), which means that the
 > template messages can for instance use the existing localization features.

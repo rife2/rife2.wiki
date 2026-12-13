@@ -117,25 +117,31 @@ that you still see which instance you're editing.
 The browse page shows the properties that are `listed(true)`, in the order of
 their `position`, formatted with their `format`. When no property is listed,
 it shows every property that the database stores, apart from the ordinal. An
-entity without a manual order is shown in the order of its identifier until
-you sort a column.
+entity without a manual order is shown in the order of its identifier, or the
+one that `sortBy` sets, until you sort a column.
 
-When the table shows a column of text, the page has a search box. A search
-looks for what you type in those columns, regardless of case, and `%` and `_`
-are just characters. Above the table, the page says how many instances there
-are, or how many the search found, with a link back to all of them.
+When the table shows a column of text, or `searchAlso` names a property, the
+page has a search box. A search looks for what you type in those properties,
+regardless of case, and `%` and `_`
+are just characters. A text value with a label is found by its label, like the
+table shows it. Above the table, the page says how many instances there are,
+or how many the search and the filters found, with a link back to all of them.
 
 You sort by clicking the header of a column that the database stores, and
-clicking it again reverses the order. The search, the sort and the page are
-part of the URL, as `crudSearch`, `crudSort`, `crudDir=desc` and `crudOffset`,
-so you can bookmark them, and they're kept while you page through the results
-and when you come back from an operation. A sort on a property that the table
-doesn't show is ignored.
+clicking it again reverses the order. The search, the filters, the sort and
+the page are part of the URL, as `crudSearch`, `crudFilter.` followed by the
+name of a property, `crudSort`, `crudDir=desc` and `crudOffset`. You can
+bookmark them or link to them, from the overview for instance, and they're kept
+while you page through the results and when you come back from an operation. A sort in the URL on a property that
+the table doesn't show is ignored.
 
-A page that searches or sorts doesn't show the move buttons, since a move
-exchanges an instance with the one next to it in its list, which such a page
-may not show. A sorted page of an
-ordered entity has a link back to the manual order.
+A page that searches, filters or sorts doesn't show the move buttons, since a
+move exchanges an instance with the one next to it in its list, which such a
+page may not show. A sorted page of an ordered entity has a link back to the
+manual order.
+
+[The list](#the-list) shows how an entity can open in another order, search
+more properties, offer filters and make room on smaller screens.
 
 After an operation, the next page says what happened and names the instance by
 the first text that its row shows, like `Article "Hypermedia" has been
@@ -258,6 +264,41 @@ You can also create the options separately, in their own class for instance:
 
 You can't change the options anymore once the entity is registered.
 
+### The list
+
+These options change how the browse table of an entity works, here for one
+without a manual order:
+
+```java
+.entity(Comment.class, e -> e
+    .sortByDescending("posted")
+    .searchAlso("body")
+    .filter("status", "flagged")
+    .secondaryColumns("email", "posted"))
+```
+
+* `sortBy` and `sortByDescending` set the order that the list opens in, here
+  newest first, until somebody clicks a column header. The property has to be
+  stored, but it doesn't have to be listed. An entity with a manual order
+  always opens in that order, so registering one with these throws a
+  `SortByOrderedEntityException`.
+* `searchAlso` makes a search look through text properties that the table
+  doesn't show, like the body of a comment, as well as through the text
+  columns that it does show. Searching a property that isn't text throws an
+  `InvalidPropertyTypeException`.
+* `filter` puts a row of links above the table for a boolean, an enum or a
+  property with an `inList` constraint, one for each value and one for all of
+  them, with the labels from `valueLabels`. A filter is part of the URL as
+  `crudFilter.` followed by the name of the property, and it works together
+  with the search, the sort and the other filters. Filtering on any other
+  property throws an `InvalidPropertyTypeException`.
+* `secondaryColumns` marks columns as less important. The table hides them between
+  the width of a phone and 64rem, and the cards on a phone and the details of
+  an instance still show them. Marking a column that the table doesn't show
+  throws an `UnlistedColumnException`.
+
+The number of instances on a page is `pageSize`, see above.
+
 ### Naming the values
 
 The values of an `inList` property or an enum are shown as they're stored, and
@@ -271,8 +312,8 @@ The values of an `inList` property or an enum are shown as they're stored, and
 The select of the field shows the labels and still submits the values, and the
 table, the details and the hints about changes made at the same time show the
 labels too. The labels of an enum go by the names of its constants. A value
-without a label shows as it is, and searching and sorting use the stored
-values. Registering labels for a property whose values aren't fixed, or for a
+without a label shows as it is, a search finds a text value by its label, and
+sorting uses the stored values. Registering labels for a property whose values aren't fixed, or for a
 value that it can't hold, throws an `InvalidValueLabelsException`.
 
 ### Help for a field
@@ -302,6 +343,20 @@ The sections appear in the order you declare them, with their properties in the
 order you list them, and the properties that no section lists stay at the top.
 A property can only be in one section, and it has to be one that a form
 enters.
+
+### More details
+
+Above the edit form, and on the pages that ask before a deletion or an action,
+the details of an instance show what its row shows. `details` adds more
+properties after those, like ones the table has no room for:
+
+```java
+.entity(Comment.class, e -> e
+    .details("ipAddress", "userAgent"))
+```
+
+The details above the edit form leave out the ones that it enters itself. A
+`column` renderer also applies to a property that only the details show.
 
 ### Rendering a column
 
@@ -342,8 +397,8 @@ like for a link around a name:
 
 The header and the position of the column stay what the constraints made them.
 The rendered value also shows on the page that asks before a deletion or an
-action, and above the edit form. Registering a renderer for a property that the
-table doesn't list throws an `UnlistedColumnException`.
+action, and above the edit form. Registering a renderer for a property that
+neither the table nor the `details` show throws an `UnlistedColumnException`.
 
 ## Changes made at the same time
 
@@ -405,7 +460,8 @@ performed with a POST request like the generated operations:
     }))
 ```
 
-The handler returns the message to show, or `null` for none. It runs inside a
+The handler stores the instance itself. The administration doesn't save it
+afterwards. It returns the message to show, or `null` for none. It runs inside a
 transaction, so throwing from it takes back what it stored. A handler that
 writes its own response prints it and calls `c.respond()`, and the
 administration leaves that response alone.
@@ -482,6 +538,9 @@ and a row that it returns `null` for doesn't get it:
 .rowLink("View", (c, article) -> article.isPublished() ? "/articles/" + encodeUrl(article.getSlug()) : null)
 ```
 
+`rowLinkInNewTab` takes the same arguments and opens the link in a new tab, so
+the list stays where it was.
+
 The content is easiest to write with your own template:
 
 ```java
@@ -507,7 +566,7 @@ instance with `StringUtils.encodeHtml`.
 
 A page answers both `GET` and `POST`, so it can show a form that posts to
 `page.url()`, with `page.formInputs()` inside for the CSRF token. That URL keeps
-the search, sort and page of the list that the page was opened from, so it can
+the search, filters, sort and page of the list that the page was opened from, so it can
 already have a query string:
 
 ```java
@@ -568,7 +627,9 @@ new CrudAdmin(datasource)
 name of the deployment in the header, so that staging can't be mistaken for
 production. `link` adds an entry to the menu, with a URL or with a route of
 your site, like `link("Log out", logout)`, which follows the context path that
-the site is deployed under.
+the site is deployed under. A route that only accepts POST, like
+`post("/logout", ...)` in [Protected Routes](Protected-Routes), becomes a
+button that submits a form with the CSRF token.
 
 The overview shows how many instances each entity has. `dashboard` adds your
 own content above that, and `summary` adds a line to the card of an entity:
@@ -624,7 +685,8 @@ public class Backstage extends Site {
 
 `getDashboardRoute()` is the overview of the administration, which makes a
 good landing route after logging in. It exists once the administration is
-grouped, so ask for it after the `group` call.
+grouped, so ask for it after the `group` call. The address of the group
+without its slash, like `/admin`, leads to the overview too.
 
 Every operation of the administration is a form that changes something, so
 when no `CsrfProtected` element precedes it, in the router it's grouped in or
