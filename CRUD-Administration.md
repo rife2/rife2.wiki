@@ -5,6 +5,8 @@ bean classes into a complete administration: browsing with pagination,
 adding, editing and deleting through generated forms, and manual reordering
 when a bean asks for it.
 
+> **NOTE:** the CRUD administration is available as of RIFE2 v1.11.
+
 ```java
 public void setup() {
     group("/admin", new CrudAdmin(datasource)

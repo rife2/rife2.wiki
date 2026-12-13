@@ -17,6 +17,8 @@ There are eight of them: `beforeAdd`, `afterAdd`, `beforeUpdate`,
 `afterMove`. Each can be registered several times and they run in the order
 they were registered, where the first refusal wins.
 
+> **NOTE:** the CRUD administration and its hooks are available as of RIFE2 v1.11.
+
 ## What the hooks guarantee
 
 A before hook runs after the submission has been validated and returns
