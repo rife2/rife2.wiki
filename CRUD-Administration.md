@@ -305,19 +305,20 @@ enters.
 
 ### Rendering a column
 
-A column of the browse table shows the formatted value of its property, and
-`column` lets you show something else:
+A column of the browse table shows the value of its property, with its label
+when it has one, and `column` lets you show something else:
 
 ```java
 .entity(Article.class, e -> e
     .column("status", (article, value) -> CrudCell.badge(value, article.getStatus())))
 ```
 
-The renderer receives the instance and the formatted value, and returns a
-`CrudCell`, or `null` for the formatted value, so it can change only the rows
-it cares about:
+The renderer receives the instance and the value as the cell would show it,
+which is its label when it has one, and Yes or No for a boolean. It returns a
+`CrudCell`, or `null` to show that value, so it can change only the rows it
+cares about:
 
-* `CrudCell.text` shows text, encoded like the formatted value.
+* `CrudCell.text` shows text, encoded like the value.
 * `CrudCell.badge` shows the text as a small marker. Its optional second
   argument becomes part of its class, so a draft gets
   `<span class="crud-badge crud-badge-draft">` for your stylesheet to color.
@@ -328,6 +329,16 @@ it cares about:
 * `CrudCell.html` writes markup into the cell as it is, so you have to encode
   the values of the instance yourself, for instance with
   `StringUtils.encodeHtml`.
+
+A row is named by its first text column in its buttons for screen readers, in
+the messages about it and in the titles of its pages. A cell of markup isn't
+used as a name, so give `CrudCell.html` the text that the cell reads as when it should,
+like for a link around a name:
+
+```java
+.column("name", (model, value) -> CrudCell.html(
+    "<a href=\"/models/" + encodeUrl(model.getSlug()) + "\">" + encodeHtml(value) + "</a>", value))
+```
 
 The header and the position of the column stay what the constraints made them.
 The rendered value also shows on the page that asks before a deletion or an
@@ -359,17 +370,25 @@ again. The administration never retries by itself.
 ## Hooks
 
 When something has to happen during an operation, do it in a hook of the
-entity. A before hook can refuse the operation with a message for
-the user, and an after hook runs inside the transaction of the operation, so
-throwing from it takes the whole operation back:
+entity:
+
+* `prepare` is where you work out values from what was entered, before
+  they're validated.
+* A before hook can refuse the operation with a message for the user.
+* An after hook runs inside the transaction of the operation, so throwing from
+  it takes the whole operation back.
+* An after commit hook runs once the operation is certain, for work outside
+  the database.
 
 ```java
 .entity(Article.class, e -> e
+    .prepare((c, article) -> article.setSlug(slugOf(Objects.toString(article.getTitle(), ""))))
     .beforeAdd((c, article) -> article.isSpam() ? "This looks like spam." : null)
-    .afterDelete((c, article) -> audit.deleted(c, article)))
+    .afterDelete((c, article) -> audit.deleted(c, article))
+    .afterDeleteCommit((c, article) -> files.remove(article.getImage())))
 ```
 
-[CRUD Hooks](CRUD-Hooks) describes all eight hooks, what they can count on,
+[CRUD Hooks](CRUD-Hooks) describes every hook, what each one can count on,
 and what applies to a bean with its own callbacks.
 
 ## Custom actions
@@ -454,6 +473,14 @@ new CrudAdmin(datasource)
   and `page.instance()` is the instance as it's stored. A condition before the
   handler decides which rows get the button, and the page refuses the other
   rows when their URL is typed.
+
+To lead somewhere else from a row, like to the page of the instance on your
+site, add a link instead. It's a plain link, so it can be opened in a new tab,
+and a row that it returns `null` for doesn't get it:
+
+```java
+.rowLink("View", (c, article) -> article.isPublished() ? "/articles/" + encodeUrl(article.getSlug()) : null)
+```
 
 The content is easiest to write with your own template:
 
@@ -542,6 +569,21 @@ name of the deployment in the header, so that staging can't be mistaken for
 production. `link` adds an entry to the menu, with a URL or with a route of
 your site, like `link("Log out", logout)`, which follows the context path that
 the site is deployed under.
+
+The overview shows how many instances each entity has. `dashboard` adds your
+own content above that, and `summary` adds a line to the card of an entity:
+
+```java
+new CrudAdmin(datasource)
+    .dashboard(c -> "<p>" + reviews.pending() + " articles wait for a review.</p>")
+    .entity(Article.class, e -> e
+        .summary(c -> articles.hidden() + " hidden"))
+```
+
+Both are written for each request. The content of `dashboard` is written into
+the page as it is, so encode what it shows, and since everybody who can open
+the administration sees the overview, check the roles yourself when only some
+users may see it. The summary is encoded.
 
 `getEntities()` gives you the registered entities, which is how you reach the
 `CrudEntity` of one, to ask it for `getUndisplayableProperties()` for instance.

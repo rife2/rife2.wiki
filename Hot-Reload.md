@@ -39,10 +39,18 @@ several:
 Press `control+c` to stop. The site is destroyed as usual, except on Windows,
 where the application is ended forcibly and its `destroy()` methods don't run.
 
+A restart starts your application from scratch, so what it only keeps in
+memory is gone, like the logins of `MemorySessionValidator`.
+[Keeping logins across restarts](Protected-Routes#keeping-logins-across-restarts)
+shows how to keep them in a database.
+
+When you update to a newer RIFE2 snapshot, use `./bld download purge`, so that
+the previous jar doesn't stay on the classpath next to the new one.
+
 ## What restarts and what reloads
 
-The reloader watches the directories on the classpath for class files that are
-modified, added or removed, and restarts the application once they stop
+The reloader watches the directories on the classpath for class files whose
+contents changed, and for ones that are added or removed, and restarts the application once they stop
 changing, so that a build that writes many class files leads to one restart.
 Under `bld`, the application restarts after each compilation that succeeded
 instead, so the classes of a failed compilation are never used, and compiling

@@ -131,6 +131,9 @@ The other parts that you're most likely to change are marked the same way:
 - The page links underneath a list are `crud-page`, with `crud-page-current`
   for the page that's shown and `crud-page-disabled` for a link that leads
   nowhere from it.
+- A card on the overview has `crud-card-label` for the name of the entity,
+  `crud-card-count` for its count, and `crud-card-summary` for the line that
+  you set with `summary`.
 - A cell that a renderer fills with markup holds it in `crud-cell-html`.
 - Help underneath a field is `crud-help`.
 - The values above the edit form are a `crud-details` list that also has

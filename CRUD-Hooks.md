@@ -11,12 +11,43 @@ group("/admin", new CrudAdmin(datasource)
         .afterDelete((c, article) -> audit.deleted(c, article))));
 ```
 
-There are eight of them: `beforeAdd`, `afterAdd`, `beforeUpdate`,
-`afterUpdate`, `beforeDelete`, `afterDelete`, `beforeMove` and `afterMove`.
+These are the hooks:
+
+* `prepare`, for additions and updates.
+* `beforeAdd`, `afterAdd` and `afterAddCommit`.
+* `beforeUpdate`, `afterUpdate` and `afterUpdateCommit`.
+* `beforeDelete`, `afterDelete` and `afterDeleteCommit`.
+* `beforeMove` and `afterMove`.
+
 You can register each one several times, and they run in the order you
 registered them, where the first refusal wins.
 
 > **NOTE:** the CRUD administration and its hooks are available as of RIFE2 v1.11.
+
+## Preparing an instance
+
+`prepare` runs after the form of an addition or an update has been read into
+the instance, and before the instance is validated. That's where values go
+that you work out from what was entered, like tidied tags or the text that a
+search looks through:
+
+```java
+.prepare((c, model) -> {
+    model.setTags(tidy(model.getTags()));
+    model.setSearchText(Stream.of(model.getName(), model.getSummary(), model.getTags())
+        .filter(Objects::nonNull).collect(Collectors.joining(" ")));
+})
+```
+
+What the hook sets is validated with the rest and stored in the same save. When
+the validation refuses the instance, the form shows what was entered again,
+with the errors. The hook runs before the validation, so a value can still be
+missing. Like a before hook, it can redirect.
+
+For an update, the hook runs inside the transaction while the row or the list
+is held, so keep it short. The instance holds what was submitted for the fields
+of the form and what is stored for the other properties. The hook can't change
+its identifier, and changing its place makes the update fail.
 
 ## Before hooks
 
@@ -29,8 +60,7 @@ that point, so there's nothing to undo.
 A before hook decides whether the operation happens, but it shouldn't change
 the instance. The instance has already been validated and isn't validated
 again, so a value that a before hook sets would be stored without being
-checked. Corrections belong in the constraints or in the callbacks of the
-bean.
+checked. Values that you work out belong in `prepare`.
 
 A before hook also shouldn't store anything, since what it writes isn't
 reliably taken back when the operation is. Whether the transaction of the
@@ -60,9 +90,28 @@ commit the transaction before the operation is finished. Doing so throws a
 `HookDivertedRequestException` and takes the operation back. A before hook can
 do either.
 
+## After commit hooks
+
+The transaction can still be taken back after an after hook has run, so work
+outside the database that can't be undone, like removing the file of an
+instance that was deleted, goes in an after commit hook instead. `afterAddCommit`,
+`afterUpdateCommit` and `afterDeleteCommit` run once the transaction of the
+operation has committed:
+
+```java
+.afterDeleteCommit((c, model) -> packages.remove(model.getPackageFile()))
+```
+
+Nothing can be taken back at that point, so a hook that throws is logged, the
+hooks after it still run, and the user is told that the operation succeeded but
+that the work after it failed. A deletion's hooks receive the row as it was
+deleted, like `afterDelete`. Moves and custom actions don't have after commit
+hooks.
+
 ## When a hook fails
 
-A hook that throws is reported with a `HookFailedException` that names it, so
+A hook that throws, apart from an after commit hook, is reported with a
+`HookFailedException` that names it, so
 an audit hook that breaks a constraint of its own table isn't mistaken for a
 problem with the values that the user submitted. When the database refuses a
 statement of the hook to break a deadlock, the user is asked to try again, like

@@ -104,6 +104,32 @@ public class HelloAuthentication extends Site {
 }
 ```
 
+The login template holds the form and the place for its errors:
+
+```html
+<html lang="en">
+<body>
+<!--v errors:*--><!--/v-->
+<!--b errormessage:*--><!--v errormessage/--><br><!--/b-->
+<form name="credentials" action="{{v route:action:/}}" method="post">
+  <!--v route:inputs:/-->
+  <input name="login" value="{{v param:login}}{{/v}}" type="text" />
+  <input name="password" type="password" />
+  <input type="submit" value="Login" />
+</form>
+</body>
+</html>
+```
+
+* `errors:*` shows the errors of every field, and the `errormessage:*` block is
+  how each one is written. [Error Reporting](Error-Reporting) describes these
+  tags.
+* `route:action:` and `route:inputs:` make the form post back to the login
+  route, with the inputs it needs, like the CSRF token when the site uses
+  one.
+* The names of the inputs are the properties of the credentials, `login` and
+  `password`.
+
 > **NOTE:** The `landing` and `logout` fields belong to the site, even though
 > their routes are registered in the group. A `route:` tag in a template that
 > these routes print is looked up in the group router, so refer to the fields
@@ -125,15 +151,18 @@ public class HelloAuthentication extends Site {
             .addRole("admin")
             .addRole("editor")
             .addUser("testUser1", new RoleUserAttributes()
-                .password("SHA:HN1CttNGdVN90QMCSJLYWCgNfCM=")) // testPassword1
+                .password("PBKDF2:600000:roZlScz9Pr5yssl1IeiGTg==:FRo1/be77KSeJqoLf6Cs/yNUyZG0Z6zCu+I1NyGr3c4=")) // testPassword1
             .addUser("testUser2", new RoleUserAttributes()
-                .password("SHA:urlTD8iRgLJuY6il1vRTXDdhSIo=")  // testPassword2
+                .password("PBKDF2:600000:1x1WByoObjzPN2ir6nHZbA==:fPwHM4gzoDy+xsyEW65LAiMiPELWrpc9tFkzek5cH0E=")  // testPassword2
                 .roles("admin", "editor"))
-            .setPasswordEncryptor(StringEncryptor.SHA);
+            .setPasswordEncryptor(StringEncryptor.PBKDF2);
     }
     // ... main
 }
 ```
+
+The passwords are stored as PBKDF2 hashes, which
+[Credentials](Credentials#password-encryption) explains how to create.
 
 That's it, you now have a functional authenticated site section with a fully
 customizable login and logout experience.
@@ -161,6 +190,59 @@ customizable login and logout experience.
 
 You can find the [full example](https://github.com/rife2/rife2/blob/main/examples/main/java/rife/examples/HelloAuthentication.java)
 in the RIFE2 repository.
+
+## Keeping logins across restarts
+
+`MemorySessionValidator` keeps everything in memory, so every restart logs
+everybody out. While you develop with [hot reload](Hot-Reload), that's every
+time you save a Java file. To keep the logins, keep the sessions in a database,
+while the users can stay in memory:
+
+```java
+public class HelloAuthentication extends Site {
+    final Datasource datasource = new Datasource("org.h2.Driver", "jdbc:h2:./embedded_dbs/h2/hello", "sa", "", 5);
+    final BasicSessionValidator<MemoryUsers, DatabaseSessions, DatabaseRemember> validator = new BasicSessionValidator<>();
+    final AuthConfig config = new AuthConfig(validator);
+
+    public void setup() {
+        var sessions = DatabaseSessionsFactory.instance(datasource);
+        sessions.install();
+        var remember = DatabaseRememberFactory.instance(datasource);
+        remember.install();
+
+        validator.setCredentialsManager(new MemoryUsers());
+        validator.setSessionManager(sessions);
+        validator.setRememberManager(remember);
+        // ... routes and users
+    }
+}
+```
+
+`install()` creates the tables, and leaves them alone when they're already
+there. With the users in a database too,
+`DatabaseSessionValidatorFactory.instance(datasource)` sets all three up for
+you.
+
+The stored sessions and remembered logins only keep the id of their user, and
+memory users are numbered in the order they're added. Give each user a fixed
+id, so that adding or removing one doesn't hand a stored login to somebody
+else:
+
+```java
+validator.getCredentialsManager()
+    .addUser("testUser1", new RoleUserAttributes()
+        .userId(1)
+        .password("PBKDF2:600000:roZlScz9Pr5yssl1IeiGTg==:FRo1/be77KSeJqoLf6Cs/yNUyZG0Z6zCu+I1NyGr3c4="))
+    .addUser("testUser2", new RoleUserAttributes()
+        .userId(2)
+        .password("PBKDF2:600000:1x1WByoObjzPN2ir6nHZbA==:fPwHM4gzoDy+xsyEW65LAiMiPELWrpc9tFkzek5cH0E=")
+        .roles("admin", "editor"));
+```
+
+`MemorySessionValidator` remembers the logins of users who ask for it with a
+`MemoryRemember`, which also only lasts until the next restart.
+
+> **NOTE:** `MemoryRemember` is available as of RIFE2 v1.11.
 
 ---
 

@@ -35,11 +35,11 @@ var users = new MemoryUsers()
     .addRole("admin")
     .addRole("editor")
     .addUser("testUser1", new RoleUserAttributes()
-        .password("SHA:HN1CttNGdVN90QMCSJLYWCgNfCM=")) // testPassword1
+        .password("PBKDF2:600000:roZlScz9Pr5yssl1IeiGTg==:FRo1/be77KSeJqoLf6Cs/yNUyZG0Z6zCu+I1NyGr3c4=")) // testPassword1
     .addUser("testUser2", new RoleUserAttributes()
-        .password("SHA:urlTD8iRgLJuY6il1vRTXDdhSIo=")  // testPassword2
+        .password("PBKDF2:600000:1x1WByoObjzPN2ir6nHZbA==:fPwHM4gzoDy+xsyEW65LAiMiPELWrpc9tFkzek5cH0E=")  // testPassword2
         .roles("admin", "editor"));
-users.setPasswordEncryptor(StringEncryptor.SHA);
+users.setPasswordEncryptor(StringEncryptor.PBKDF2);
 ```
 
 This created a new `MemoryUsers` instance, adds the `admin` and `editor` roles,
@@ -53,6 +53,13 @@ versions have been added as comments for this example. Finally, a
 `StringEncryptor` has been set to encrypt any clear passwords that are added
 to the user manager.
 
+Use PBKDF2 for passwords. It hashes each password with its own random salt and
+600000 iterations, which makes a leaked table slow to crack, and it stores the
+iteration count and the salt with the hash. A password stored with another
+algorithm keeps working, since its prefix says how to check it.
+
+> **NOTE:** the PBKDF2 encryptor is available as of RIFE2 v1.11.
+
 RIFE2 knows that a string is already encrypted by checking if the prefix is one
 of the supported string encryption algorithms. You can manually encrypt any
 string by using the `rife.tools.StringEncryptor` on the command line.
@@ -60,13 +67,13 @@ string by using the `rife.tools.StringEncryptor` on the command line.
 For instance:
 
 ```
-java -cp rife2-*.jar rife.tools.StringEncryptor SHA:testPassword2
+java -cp rife2-*.jar rife.tools.StringEncryptor PBKDF2:testPassword2
 ```
 
-Results in:
+Results in a different hash every time, because of the salt, like:
 
 ```
-SHA:urlTD8iRgLJuY6il1vRTXDdhSIo=
+PBKDF2:600000:1x1WByoObjzPN2ir6nHZbA==:fPwHM4gzoDy+xsyEW65LAiMiPELWrpc9tFkzek5cH0E=
 ```
 
 Calling the same without arguments gives the instructions:
@@ -85,7 +92,7 @@ You can find a list of supported encryption algorithms in the `StringEncryptor`
 documentation.
 
 Only the OBF and OBFU (obfuscation) encryption algorithms support decryption.
-All the others (SHA, MD5, WRP, ...) are one-way algorithms that can only be
+All the others (PBKDF2, SHA, MD5, WRP, ...) are one-way algorithms that can only be
 used to verify if the provided encrypted password matches the stored encrypted
 one, but the clear text version can not be reconstituted once they are
 encrypted.
