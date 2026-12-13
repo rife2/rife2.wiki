@@ -102,6 +102,8 @@ visionOS or Android app links, which answers its web view without a server.
 the apps and a bld extension that builds the library and checks it. The
 [Site Runner](Site-Runner) page describes how a site runs like that.
 
+> **NOTE:** running a site inside an app is available as of RIFE2 v1.11.
+
 ## Ahead-of-time instrumentation
 
 [Continuations](Continuations), the
@@ -124,6 +126,9 @@ be active at run time, for instance during development. Classes that were
 instrumented ahead of time also make the agent unnecessary for regular
 JVM deployments.
 
+> **NOTE:** classes with lazy-loading or meta-data merging that were already
+> instrumented are left unchanged as of RIFE2 v1.11.
+
 ## What is supported
 
 Routing, bidirectional templates with their filtered tags, the embedded
@@ -133,6 +138,8 @@ web engine continuations, the workflow engine, meta-data merging and
 lazy-loading all work in a native image. The content of your templates
 is fixed when you build the image though, so the modification checks that
 reload changed templates during development aren't active.
+
+> **NOTE:** a native image turns these checks off by itself as of RIFE2 v1.11.
 
 Templates that are supplied at run time, through a memory or database
 [resource store](Resource-Abstraction) that is configured as the template

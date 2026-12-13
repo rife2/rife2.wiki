@@ -223,8 +223,8 @@ start instead of serving error pages. RIFE2 still logs the exceptions of
 requests, unless you turn that off with
 `RifeConfig.engine().setLogEngineExceptions(false)`.
 
-> **NOTE:** The HTTP status 500 of the pretty error pages is set as of RIFE2
-> v1.11, before that they responded with status 200.
+> **NOTE:** the pretty error pages answer with HTTP status 500 as of RIFE2
+> v1.11.
 
 > **NOTE:** You can look into using [Hierarchical Properties](Hierarchical-Properties)
 > in order to only turn the pretty error pages off when running in production.

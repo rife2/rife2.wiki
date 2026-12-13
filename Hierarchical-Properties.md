@@ -64,6 +64,9 @@ string as it's stored. An empty value also hides a value with the same name in
 a property collection that's farther away, since the lookup stops at the
 closest collection that has the name.
 
+> **NOTE:** `hasValue` is available as of RIFE2 v1.11, and `c.hasProperty` and
+> `@Property` fields see an empty value as not set as of RIFE2 v1.11.
+
 ## Custom properties file
 
 It's common practice to store sensitive data like passwords, private keys, API
@@ -160,6 +163,8 @@ When you create the conversation with its own properties, through
 `new MockConversation(site, properties)`, the `Site` will use those properties
 as its parent instead, together with any parents that you gave them.
 
+> **NOTE:** this constructor is available as of RIFE2 v1.11.
+
 ### Site runner
 
 When running a site in-process with the [Site Runner](Site-Runner), this is
@@ -185,6 +190,8 @@ When you create the runner with its own properties, through
 `new SiteRunner(properties)`, the `Site` uses those properties exactly as you
 give them, without the system properties as their parent.
 
+> **NOTE:** the site runner is available as of RIFE2 v1.11.
+
 ## Property field injection
 
 Class elements allow you to set the `@Property` on any of the fields.
@@ -205,9 +212,9 @@ public class YourElement implements Element {
 }
 ```
 
-A property that isn't set, or that has an empty value, leaves the field as it
-is. A field like `@Property int port = 8080` keeps `8080` when the site is
-started with `-Dport=`.
+A property that isn't set, or that has an empty value as of RIFE2 v1.11,
+leaves the field as it is. A field like `@Property int port = 8080` keeps
+`8080` when the site is started with `-Dport=`.
 
 ---
 

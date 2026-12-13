@@ -57,6 +57,8 @@ can be tried again. The re-schedule delay is by default 1 second, but by
 overriding the `getRescheduleDelay` method, each executor can change this.
 The task is tried again at the first check of the scheduler after that delay.
 
+> **NOTE:** failed tasks are tried again as of RIFE2 v1.11.
+
 Now, let's register the executor with a scheduler:
 
 ```java
@@ -97,9 +99,7 @@ The scheduler checks for tasks to execute every 30 seconds, which you can
 change with `scheduler.setSleepTime(int)` in milliseconds. A task runs at
 the first check after its planned time.
 
-> **NOTE:** as of RIFE2 v1.11, planned times are kept to the millisecond.
-> Before that, they were lowered to the start of their minute, which could
-> also have a failed task tried again sooner than its re-schedule delay.
+> **NOTE:** planned times are kept to the millisecond as of RIFE2 v1.11.
 
 ## Specifying the task frequency
 

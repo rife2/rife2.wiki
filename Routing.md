@@ -70,9 +70,7 @@ but it isn't an explicit `HEAD` route. Between such a route and a `GET` route
 for the same path, the one that was registered first answers `HEAD`, like it
 does for `GET`.
 
-> **NOTE:** As of RIFE2 v1.11, `GET` routes answer `HEAD` requests. Before
-> that, they responded with status 404 unless `head`, `headGet`, `headPost` or `headGetPost`
-> registered a route for `HEAD`.
+> **NOTE:** `GET` routes answer `HEAD` requests as of RIFE2 v1.11.
 
 ## Route path
 
@@ -88,9 +86,9 @@ How the route path is matched, is determined by the path info handling.
 Requests whose path ends in one of the
 [pass-through suffixes](Static-Resources-Bld#configure-the-pass-through-types),
 like `/robots.txt` or `/app.js`, are handed to the static files and never reach
-a route. The paths under `/__rife__/` are reserved for RIFE2 itself, like the
-stream of the [reload script](Hot-Reload#the-reload-script). As of RIFE2 v1.11, registering
-a route with a path like that logs a warning.
+a route. As of RIFE2 v1.11, the paths under `/__rife__/` are reserved for
+RIFE2 itself, like the stream of the [reload script](Hot-Reload#the-reload-script),
+and registering a route with a path like that logs a warning.
 
 ## Path info handling
 

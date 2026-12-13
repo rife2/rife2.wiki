@@ -47,13 +47,13 @@ content, which can be empty:
 Since 1.10.1, the `context:` values that are only available for some requests
 behave differently: `context:contId` and `context:paramContId` without an
 active continuation, and `context:htmxHeaders` without an active CSRF token,
-render blank unless you give them default content. As of v1.11,
+render blank unless you give them default content. As of RIFE2 v1.11,
 `context:reloadScript` does the same when the application doesn't run under
 the [reloader](Hot-Reload).
 
 ### The tag `context:nativeAppScript`
 
-Since 1.11, a site that runs inside an iOS, macOS, visionOS or Android app
+As of RIFE2 v1.11, a site that runs inside an iOS, macOS, visionOS or Android app
 includes the script that its pages need there with this tag in their
 `<head>`, after the viewport `<meta>`:
 
@@ -202,6 +202,9 @@ that uses the default RIFE language obtained from
 In both forms, a key that isn't in the bundles leaves the value alone, so the
 tag's default content shows, or the tag itself when it has none. A
 `[bundle path]` that can't be found throws a `ResourceBundleNotFoundException`.
+
+> **NOTE:** a missing key leaves the value alone in the form with a
+> `[bundle path]` as of RIFE2 v1.11.
 
 > **NOTE:** localized values are encoded defensively. Markup and entities like
 > `<b>` or `&amp;` in a resource bundle are kept as they are, so that

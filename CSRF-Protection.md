@@ -73,7 +73,8 @@ You can also get the token in your element with `c.csrfToken()`.
 
 The first time a browser needs a token, RIFE2 generates 32 random bytes
 and stores them in a cookie that is `HttpOnly`, `SameSite=Lax`, and
-`Secure` over https, which includes an https [proxy root URL](Hosting).
+`Secure` over https, which includes an https [proxy root URL](Hosting) as of
+RIFE2 v1.11.
 Your pages also put the same token in their forms and scripts, and a
 verified request has to send it back, either in the `csrfToken` parameter
 or in the `X-CSRF-Token` header. The two are then compared in constant

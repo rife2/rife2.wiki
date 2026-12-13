@@ -93,8 +93,7 @@ encrypted.
 > **NOTE:** as of RIFE2 v1.11, OBF will switch to OBFU for values that its
 > original format can't represent, like most text with non-ASCII characters.
 > OBFU uses UTF-8, so that it gives the same result on every platform. Values
-> that were stored with the OBF prefix will keep matching and decrypting like
-> before.
+> that were stored with the OBF prefix keep matching and decrypting.
 
 ---
 

@@ -98,8 +98,8 @@ c.urlFor(Route route);                     // generate the URL for an existing r
 c.defer();                                 // stop execution and defer to servlet container
 c.redirect(Object url);                    // stop execution and redirect to URL 
 c.redirect(Route route);                   // stop execution and redirect to route
-c.redirectPermanent(Object url);           // stop execution and permanently redirect to URL
-c.redirectPermanent(Route route);          // stop execution and permanently redirect to route
+c.redirectPermanent(Object url);           // stop execution and permanently redirect to URL (v1.11)
+c.redirectPermanent(Route route);          // stop execution and permanently redirect to route (v1.11)
 c.respond();                               // stop execution and send the HTTP response
 c.next();                                  // stop execution and process the next element
 

@@ -95,7 +95,7 @@ While developing, `./bld dev` runs it instead and keeps it running: your
 changes are compiled as you save them, the application restarts and the
 browser reloads, see [Hot Reload](Hot-Reload).
 
-> **NOTE:** the `dev` command is available as of bld v3.1.0 and RIFE2 v1.11.0.
+> **NOTE:** the `dev` command is available as of bld v3.1.0 and RIFE2 v1.11.
 
 ## Visit your web application
 

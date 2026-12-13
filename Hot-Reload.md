@@ -6,7 +6,7 @@ the page again once the new version is up. Changes to templates, resource
 bundles and static files don't need a restart, the running application picks
 those up by itself and only the browser is reloaded.
 
-> **NOTE:** hot reload is available as of RIFE2 v1.11.0, and the `dev`
+> **NOTE:** hot reload is available as of RIFE2 v1.11, and the `dev`
 > command of `bld` as of v3.1.0.
 
 ## Running with bld
