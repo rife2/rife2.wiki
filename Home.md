@@ -73,6 +73,7 @@ each run live on the page and link to their own source.**
 * CRUD Administration
   * [Generated Admin Interface](CRUD-Administration)
   * [Hooks and Bean Callbacks](CRUD-Hooks)
+  * [Styling the Admin Interface](CRUD-Styling)
 * Authentication
   * [Credentials](Credentials)
   * [Authentication Sessions](Authentication-Sessions)

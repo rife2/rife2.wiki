@@ -1,0 +1,145 @@
+The pages of a [CRUD administration](CRUD-Administration) come with their own
+stylesheet, which you can change from your own stylesheet without replacing
+anything.
+
+> **NOTE:** the CRUD administration is available as of RIFE2 v1.11.
+
+## The stylesheet of the administration
+
+The administration serves its stylesheet from its own route under the group
+that it's mounted in, so nothing has to be served alongside it. The path of
+that route includes a fingerprint of the styles, so a browser is told to keep
+the stylesheet for a year, and only fetches it again when it changes.
+
+All of these styles are in a cascade layer named `crud`, so your own styles
+take precedence over them without having to be more specific.
+
+## Custom properties
+
+The styles use custom properties for their colors, fonts and sizes, which you
+change on `.crud-admin`:
+
+```css
+.crud-admin {
+    --crud-accent: #7a3ea1;
+    --crud-radius: 2px;
+}
+```
+
+These are the colors: `--crud-bg`, `--crud-surface`, `--crud-ink`,
+`--crud-muted`, `--crud-border`, `--crud-control-border`, `--crud-accent`,
+`--crud-accent-ink`, `--crud-danger`, `--crud-danger-ink`, `--crud-focus`,
+`--crud-good-bg`, `--crud-warn-bg`, `--crud-error-bg` and `--crud-target-bg`.
+
+These set the layout and the type: `--crud-font`, `--crud-font-size`,
+`--crud-width`, `--crud-radius`, `--crud-gap` and `--crud-cell-pad`.
+
+## Light and dark
+
+The pages follow the light or dark appearance of the system. Each color holds
+both of its values with `light-dark()`, apart from `--crud-focus`, which
+follows the accent. A single value, like the accent above, is used in both
+appearances, and you give both values to keep them apart:
+
+```css
+.crud-admin {
+    --crud-accent: light-dark(#7a3ea1, #c79be6);
+}
+```
+
+Setting `color-scheme: light` or `color-scheme: dark` on `.crud-admin` keeps
+the pages in one appearance.
+
+## Adding your own stylesheet
+
+`head` adds what you give it to the head of every page:
+
+```java
+group("/admin", new CrudAdmin(datasource)
+    .head("<link rel=\"stylesheet\" href=\"/css/admin.css\">")
+    .entity(Article.class));
+```
+
+What you add is written into the page as it is, without being encoded.
+
+When the stylesheet comes from your own route, give its path an ending
+other than `.css`, since a request that ends in `.css` goes to the static files
+of the container instead of to the routes. `head` also takes a function of the
+request, which can build the URL of that route and keeps working under any
+context path:
+
+```java
+.head(c -> "<link rel=\"stylesheet\" href=\"" + c.urlFor(adminStyles) + "\">")
+```
+
+## Styling one entity or one kind of page
+
+Every page of an entity has the class `crud-entity-` followed by its slug, so
+that you can style one entity without the others:
+
+```css
+@media (min-width: 34.01rem) {
+    .crud-entity-article .crud-col-title { width: 40%; }
+}
+```
+
+The media query keeps that width away from narrow screens, where each row of a
+list is a card and a cell takes the width it has. The pages that don't belong
+to one entity, like the dashboard, don't have an entity class.
+
+Every page also has `crud-page-` followed by `dashboard`, `browse`, `add`,
+`edit`, `delete`, `action` or `custom`, since the add form and the edit form
+are otherwise the same:
+
+```css
+.crud-page-edit .crud-form { border-left: 3px solid var(--crud-accent); }
+```
+
+A move only answers a POST and redirects, so `crud-page-move` only shows on the
+page that refuses a move to somebody without the role of the entity. The
+content of your own page is in a `crud-custom` element that also has
+`crud-custom-` followed by the name of the page.
+
+## Classes of the parts of a page
+
+The controls of a form have `crud-input`, `crud-textarea`, `crud-select` or
+`crud-checkbox`, and each one has the id `crud-` followed by the name of its
+property:
+
+```css
+.crud-select { text-transform: uppercase; }
+#crud-title { font-size: 1.4rem; }
+```
+
+The other parts that you're most likely to change are marked the same way:
+
+- The header and the cells of a column, and its line in the details before a
+  deletion or an action, have `crud-col-` followed by the name of the
+  property, and `crud-type-text`, `crud-type-number`, `crud-type-bool` or
+  `crud-type-date` for the kind of value. Numbers are aligned at the end of
+  their column.
+- A boolean shows as Yes or No, in `crud-bool` with `crud-bool-yes` or
+  `crud-bool-no`.
+- Every row has the id `crud-row-` followed by its identifier. After an edit, a
+  move or an action, the list comes back on the page it was on, with the row
+  that changed highlighted in `--crud-target-bg` when it's still on that page.
+  After an addition, the list opens on the page that shows the new row,
+  highlighted the same way.
+- A field of a form is `crud-field` and `crud-field-` followed by the name of
+  the property, and a checkbox field also has `crud-checkfield`, which puts the
+  checkbox before its label.
+- The page links underneath a list are `crud-page`, with `crud-page-current`
+  for the page that's shown and `crud-page-disabled` for a link that leads
+  nowhere from it.
+- A cell that a renderer fills with markup holds it in `crud-cell-html`.
+- Help underneath a field is `crud-help`.
+- The values above the edit form are a `crud-details` list that also has
+  `crud-unentered`.
+- The message at the top of a page is `crud-flash`, with `crud-flash-good` when
+  something happened, `crud-flash-warn` when it didn't, and `crud-flash-error`
+  when the database refused it.
+- `crud-hidden` holds text that only a screen reader reads, like the name of
+  the row that an Edit button belongs to.
+
+On a screen narrower than `34rem`, each row of a list is a card that labels its
+values with the names of their columns.
