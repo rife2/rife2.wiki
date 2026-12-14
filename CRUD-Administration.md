@@ -86,7 +86,10 @@ The forms are generated from those constraints:
   when `maxLength` is above 255. `email` and `url` give fields of that type.
 * A date whose `format` is exactly `yyyy-MM-dd`, `HH:mm` or
   `yyyy-MM-dd'T'HH:mm` gets the date, time or date and time control of the
-  browser, since that's the text those controls submit.
+  browser, since that's the text those controls submit. A date without a
+  `format` gets a text field that holds it exactly, like
+  `20261210155934996-0500`, so saving the form loses nothing, but it's hard
+  to edit. Give a date that's entered a `format`.
 * `notNull` marks the field as required, and `defaultValue` fills in the field
   of the add form.
 
@@ -116,7 +119,9 @@ adds others.
 ## Browsing
 
 The browse page shows the properties that are `listed(true)`, in the order of
-their `position`, formatted with their `format`. When no property is listed,
+their `position`, formatted with their `format`. A date without a `format`
+shows like `2026-12-10 15:59`, a day like `2026-12-10` and a time like
+`15:59`, in the list, its cards and the details. When no property is listed,
 it shows every property that the database stores, apart from the ordinal. An
 entity without a manual order is shown in the order of its identifier, or the
 one that `sortBy` sets, until you sort a column.
@@ -666,7 +671,11 @@ admin
 `getBrowseRoute` is the route of the list of an entity, so a link to it
 follows the context path and the slug. A class that's registered more than once
 is asked for by its slug instead, like `getBrowseRoute("archived")`. The route
-exists once the administration is grouped.
+exists once the administration is grouped. The administration is declared
+before `dashboard` is called, as above, since a lambda in the chain that
+creates it can't refer to it yet. `c.urlFor` gives a full address, like
+`http://localhost/admin/article?crudFilter.status=hidden` in a test, so a test
+compares the end of a link.
 
 Both are written for each request. The content of `dashboard` is written into
 the page as it is, so encode what it shows, and since everybody who can open
