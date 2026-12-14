@@ -58,11 +58,14 @@ Use PBKDF2 for passwords. It hashes each password with its own random salt and
 iteration count and the salt with the hash. A password stored with another
 algorithm keeps working, since its prefix says how to check it.
 
-A login that doesn't exist is still hashed like a PBKDF2 password, so that the
-time a refusal takes doesn't tell which logins exist. That's done with the
-encryptor that's set, or when none is, with a PBKDF2 password that's stored.
-Without an encryptor, `DatabaseUsers` only does this once it has checked a
-login that exists, so set the encryptor.
+When PBKDF2 is set as the encryptor, a login that doesn't exist still gets its
+password hashed, so the time a refusal takes doesn't tell which logins exist.
+That hash uses the default iterations, so passwords that were stored with
+another count, like imported ones, still take a different time to check.
+Without an encryptor, the password is hashed against a stored PBKDF2 password
+instead. `MemoryUsers` takes the first one it can read, while `DatabaseUsers`
+only uses one that has let somebody log in since it was created or its users
+were removed, so set the encryptor.
 
 > **NOTE:** the PBKDF2 encryptor is available as of RIFE2 v1.11.
 
