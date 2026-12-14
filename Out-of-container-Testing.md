@@ -182,6 +182,14 @@ class AppTest {
 }
 ```
 
+## Cookies in tests
+
+`MockConversation` keeps the cookies that its responses set, and sends them
+with the next requests, like a browser does. When one response sets the same
+cookie twice, a servlet container sends two `Set-Cookie` headers and the
+browser keeps the last one, while `MockResponse.getNewCookies()` only holds
+the last one. So a test can't tell that a request set a cookie twice.
+
 ## Leverage RIFE2's templates for testing
 
 Finally, if you're using RIFE2's [templates](Bidirectional-Templates), it might

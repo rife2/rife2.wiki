@@ -88,7 +88,8 @@ Requests whose path ends in one of the
 like `/robots.txt` or `/app.js`, are handed to the static files and never reach
 a route. As of RIFE2 v1.11, the paths under `/__rife__/` are reserved for
 RIFE2 itself, like the stream of the [reload script](Hot-Reload#the-reload-script),
-and registering a route with a path like that logs a warning.
+and a route with a path like that, also through a group, logs a warning when
+the site starts.
 
 ## Path info handling
 

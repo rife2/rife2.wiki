@@ -92,7 +92,7 @@ The value renders the script when the application runs under the reloader, and
 nothing otherwise, so the tag can stay in your templates.
 
 The stream is at `/__rife__/reload`. The `/__rife__/` prefix is reserved for
-RIFE2 itself, and registering a route under it logs a warning. Files that the
+RIFE2 itself, and a route under it logs a warning when the site starts. Files that the
 servlet container serves directly, from the static resource base for instance,
 don't go through RIFE2 and don't get the script.
 

@@ -73,10 +73,8 @@ by using `RifeConfig.engine().setPassThroughSuffixes()`
 
 Requests with these suffixes never reach your routes, so a route that ends
 in one of them, like `/robots.txt`, is never called. RIFE2 logs a warning
-when you register such a route (as of RIFE2 v1.11). To route it, remove its suffix
-from the list. Do that before the route is registered, for example at the
-start of `setup()` with the route registered after it, otherwise the warning
-is still logged:
+when the site starts with such a route (as of RIFE2 v1.11). To route it, remove
+its suffix from the list in `setup()`, before or after the route:
 
 ```java
 var suffixes = new HashSet<>(RifeConfig.engine().getPassThroughSuffixes());

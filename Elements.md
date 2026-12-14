@@ -125,8 +125,8 @@ c.locale();                                // the request Locale
 c.files();                                 // the map of files that were uploaded
 c.file(String name);                       // a named uploaded file
 c.cookieNames();                           // a list of the names of the cookies in this request
-c.cookieValues();                          // a map of the cookie values by name
-c.cookieValue(String name);                // the value of a named cookie
+c.cookieValues();                          // a map of the cookie values in this request by name
+c.cookieValue(String name);                // the value of a named cookie in this request
 c.attribute(String name);                  // a named request attribute
 c.attributeNames();                        // a list of request attribute names
 c.header(String name);                     // a named request header
@@ -154,6 +154,12 @@ c.response();                              // direct access to the Response meth
 
 // ... and much more ...
 ```
+
+The cookie methods read the cookies that the request brought. A cookie that
+you add to the response goes to the client and only comes back with its next
+request, so a later step of the same request doesn't see it. Keep a value that
+the rest of the request needs in a request attribute.
+
 ---
 
 *Next learn more about [Field Annotations](Field-Annotations)*

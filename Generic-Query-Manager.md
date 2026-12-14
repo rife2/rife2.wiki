@@ -64,6 +64,34 @@ To store the bean from the addition form, we can now write:
     manager.save(person);
 ```
 
+`save` doesn't check the bean's [constraints](Constraints), so a value that's
+too long for its column only shows up as an error of the database. When the
+bean has constraints, call its `validate()` before saving it, also when its
+values don't come from a form.
+
+`save` updates the row with the bean's identifier, and when there's no such
+row, it inserts the bean as a new row. So a bean whose row was deleted in the
+meantime, for instance by someone else in an administration, is stored again.
+When the row has to exist, call `update` instead, it returns `-1` when there's
+no row with the bean's identifier, or when a
+[callback](CRUD-Hooks#the-beans-own-callbacks) cancelled the update:
+
+```java
+    if (manager.update(person) == -1) {
+        c.print("This person couldn't be updated, it may have been removed.");
+    }
+```
+
+> **NOTE:** a `Date` or `Instant` property is stored in a column without a
+> time zone, like `TIMESTAMP`, as the wall time of the JVM's zone. A `Date` is
+> read back as a wall time in RIFE2's default time zone, which is the JVM's
+> unless you set another one with `RifeConfig.tools().setDefaultTimeZone()`.
+> What you read back matches while both stay the same zone, but the hour that
+> repeats when daylight saving time ends can't be told apart, and moving the
+> server to another zone shifts every stored moment. Run the JVM in UTC, for
+> instance with `-Duser.timezone=UTC`, and leave RIFE2's default time zone
+> unset, when stored moments have to be exact.
+
 Finally, listing all the names can now be done like this:
 
 ```java

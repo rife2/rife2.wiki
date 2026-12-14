@@ -41,8 +41,12 @@ search looks through:
 
 What the hook sets is validated with the rest and stored in the same save. When
 the validation refuses the instance, the form shows what was entered again,
-with the errors. The hook runs before the validation, so a value can still be
-missing. Like a before hook, it can redirect.
+with the errors. The hook runs before the validation, so any value it reads
+can be `null` or empty, even one that's `notNull` or `notEmpty`, for instance
+when the field was emptied in the form. A hook that fails on such a value shows
+an error page instead of the form with its errors, which is why the example
+above leaves `null` values out of the search text, and why `tidy` has to
+accept `null`. Like a before hook, it can redirect.
 
 On an addition, the hook runs before the transaction, and the identifier of
 the instance is `-1`, so the hook can tell an addition from an update:
