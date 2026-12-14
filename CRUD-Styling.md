@@ -149,7 +149,11 @@ The other parts that you're most likely to change are marked the same way:
   `crud-type-date` or `crud-type-reference` for the kind of value. Numbers are
   aligned at the end of their column.
 - A reference to an instance of another entity shows its name, as a link in
-  `crud-reference` when it leads to that instance's edit page.
+  `crud-reference` when it leads to that instance's edit page. The link has
+  the accent color.
+- Each list of the instances that point at the one that's edited or deleted
+  is a `crud-related` section with a heading and a list, followed by a
+  `crud-related-more` line when it names only the first 20.
 - A boolean shows as Yes or No, in `crud-bool` with `crud-bool-yes` or
   `crud-bool-no`.
 - Every row has the id `crud-row-` followed by its identifier. After an edit, a

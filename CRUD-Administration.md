@@ -161,10 +161,11 @@ Some properties can't be shown in a table cell or entered in a form field, so
 they're left out of every page:
 
 * the content of a file
-* a relationship to several instances, or one that points back at the
-  instance that holds it
+* a relationship to several instances
 * a property that holds several values
-* a relationship that holds the other instance itself
+
+A collection of the instances that point back at this one isn't a field or a
+column either, but it's listed below the edit form.
 
 A relationship to one other instance through an `int` property holds its
 identifier. When the bean it refers to is also in the administration, the
@@ -194,12 +195,41 @@ var admin = new CrudAdmin(datasource)
 `install()` creates the tables in the order of the entities, so an entity
 comes after the ones it refers to.
 
+A property that holds the other instance itself, with `manyToOne()` on a
+property of that bean's type, is shown and picked the same way. A form
+only stores which instance it points at, never the content of that
+instance. Its column isn't sorted on, even when it shows a number:
+
+```java
+public class Email extends MetaData {
+    public void activateMetaData() {
+        addConstraint(new ConstrainedProperty("friend").manyToOne().listed(true));
+    }
+
+    public void setFriend(Friend friend) { friend_ = friend; }
+    public Friend getFriend() { return friend_; }
+    // ...
+}
+```
+
+The edit page of an instance lists the instances that point at it below the
+form, and so does the confirmation of its deletion. There's a list for each
+property that points at it, titled "Books with this Author" or "Books with
+this Reviewer", which names the first 20 by name, with a link to the ones
+you can edit, and says how many more there are. A list only shows when you
+can see the entity that points. A collection declared with
+`manyToOneAssociation()` is listed the same way, by identifier, when its
+instances aren't in the administration. When they are, the list for the
+property that points back already shows them.
+
 A relationship to a bean that isn't in the administration, or to another
 column than its identifier, shows and is entered as the number it holds. A
 number that no row has is refused with "There's no Category with that
 number.", and the foreign key that `install()` creates for it keeps you from
 deleting a row that others still point to, which is reported as a message
-instead of an error page.
+instead of an error page. When the row that's deleted declares a collection
+of them with `manyToOneAssociation()`, the deletion goes ahead and they no
+longer point at anything.
 
 When it starts, the administration logs which properties it leaves out and
 why:
@@ -208,11 +238,11 @@ why:
 The administration of 'com.example.Article' doesn't show or enter:
   avatar : the content of a file needs a field that uploads one
   tags : a relationship to several instances needs a control that picks them
-  editor : a relationship that holds the other instance itself needs a control that picks one
 ```
 
 `CrudEntity.getUndisplayableProperties()` gives you the same properties, each
-with the reason it isn't shown.
+with the reason it isn't shown, as well as the collections of the instances
+that point back.
 
 ## Manual ordering
 
