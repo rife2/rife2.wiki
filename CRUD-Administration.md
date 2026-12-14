@@ -167,10 +167,39 @@ they're left out of every page:
 * a relationship that holds the other instance itself
 
 A relationship to one other instance through an `int` property holds its
-identifier, so it shows and is entered as that number. A number that no row
-has is refused with "There's no Category with that number.", and the foreign
-key that `install()` creates for it keeps you from deleting a row that others
-still point to, which is reported as a message instead of an error page.
+identifier. When the bean it refers to is also in the administration, the
+property shows the name of that instance, the way its own pages name it,
+with a link to its edit page when you can edit it there. A form picks the
+instance by its name from a select, which offers None when the property can
+hold `null` and isn't `notNull`, and asks to choose one otherwise. Such a
+column isn't sorted on, since it shows names while it stores identifiers, and
+a search doesn't look for those names. The
+names also show to a user whose role doesn't reach that entity, so that they
+can pick one, without the link:
+
+```java
+public class Article extends MetaData {
+    public void activateMetaData() {
+        addConstraint(new ConstrainedProperty("categoryId").name("Category")
+            .manyToOne(Category.class, "id").listed(true));
+    }
+    // ...
+}
+
+var admin = new CrudAdmin(datasource)
+    .entity(Category.class)
+    .entity(Article.class);
+```
+
+`install()` creates the tables in the order of the entities, so an entity
+comes after the ones it refers to.
+
+A relationship to a bean that isn't in the administration, or to another
+column than its identifier, shows and is entered as the number it holds. A
+number that no row has is refused with "There's no Category with that
+number.", and the foreign key that `install()` creates for it keeps you from
+deleting a row that others still point to, which is reported as a message
+instead of an error page.
 
 When it starts, the administration logs which properties it leaves out and
 why:
@@ -387,8 +416,8 @@ when it has one, and `column` lets you show something else:
 ```
 
 The renderer receives the context of the request, the instance and the value as
-the cell would show it, which is its label when it has one, and Yes or No for a
-boolean. It returns a
+the cell would show it, which is its label when it has one, Yes or No for a
+boolean, and the name of the instance that a reference leads to. It returns a
 `CrudCell`, or `null` to show that value, so it can change only the rows it
 cares about:
 

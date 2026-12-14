@@ -144,9 +144,11 @@ The other parts that you're most likely to change are marked the same way:
 
 - The header and the cells of a column, and its line in the details above the
   edit form or before a deletion or an action, have `crud-col-` followed by the name of the
-  property, and `crud-type-text`, `crud-type-number`, `crud-type-bool` or
-  `crud-type-date` for the kind of value. Numbers are aligned at the end of
-  their column.
+  property, and `crud-type-text`, `crud-type-number`, `crud-type-bool`,
+  `crud-type-date` or `crud-type-reference` for the kind of value. Numbers are
+  aligned at the end of their column.
+- A reference to an instance of another entity shows its name, as a link in
+  `crud-reference` when it leads to that instance's edit page.
 - A boolean shows as Yes or No, in `crud-bool` with `crud-bool-yes` or
   `crud-bool-no`.
 - Every row has the id `crud-row-` followed by its identifier. After an edit, a
