@@ -48,7 +48,9 @@ The `-text` versions follow the accent and the danger color unless you set
 them, and so does the focus ring, which follows `--crud-accent-text`.
 
 These set the layout and the type: `--crud-font`, `--crud-font-size`,
-`--crud-width`, `--crud-radius`, `--crud-gap` and `--crud-cell-pad`.
+`--crud-width`, `--crud-radius`, `--crud-gap`, `--crud-cell-pad` and
+`--crud-details-height`, the height after which a tall value in the details of
+an instance, like a renderer's markup, scrolls inside its box.
 
 ## Light and dark
 
@@ -140,8 +142,8 @@ property:
 
 The other parts that you're most likely to change are marked the same way:
 
-- The header and the cells of a column, and its line in the details before a
-  deletion or an action, have `crud-col-` followed by the name of the
+- The header and the cells of a column, and its line in the details above the
+  edit form or before a deletion or an action, have `crud-col-` followed by the name of the
   property, and `crud-type-text`, `crud-type-number`, `crud-type-bool` or
   `crud-type-date` for the kind of value. Numbers are aligned at the end of
   their column.
@@ -179,6 +181,14 @@ The other parts that you're most likely to change are marked the same way:
 - Help underneath a field is `crud-help`.
 - The values above the edit form are a `crud-details` list that also has
   `crud-unentered`.
+- The button that confirms a deletion or an action has `crud-confirm`, in a
+  `crud-form` like the add and edit forms.
+- A long text in the details is a `crud-long` value: its first lines are in
+  `crud-long-start`, and the popover that shows all of it is `crud-long-full`,
+  with the text in `crud-long-text`, which scrolls between the heading and the
+  Close button.
+- A menu link to a route that only takes a POST, like a logout, is a `button`
+  in a form inside `crud-menu`.
 - The message at the top of a page is `crud-flash`, with `crud-flash-good` when
   something happened, `crud-flash-warn` when it didn't, and `crud-flash-error`
   when the database refused it.

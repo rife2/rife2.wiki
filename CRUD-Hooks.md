@@ -44,6 +44,16 @@ the validation refuses the instance, the form shows what was entered again,
 with the errors. The hook runs before the validation, so a value can still be
 missing. Like a before hook, it can redirect.
 
+On an addition, the hook runs before the transaction, and the identifier of
+the instance is `-1`, so the hook can tell an addition from an update:
+
+```java
+.prepare((c, model) -> {
+    if (model.getId() < 0) model.setCreated(new Date());
+    model.setUpdated(new Date());
+})
+```
+
 For an update, the hook runs inside the transaction while the row or the list
 is held, so keep it short. The instance holds what was submitted for the fields
 of the form and what is stored for the other properties. The hook can't change
@@ -104,7 +114,8 @@ operation has committed:
 
 Nothing can be taken back at that point, so a hook that throws is logged, the
 hooks after it still run, and the user is told that the operation succeeded but
-that the work after it failed. A deletion's hooks receive the row as it was
+that the work after it failed. A hook that redirects ends the request there, so
+the hooks after it don't run and no message is shown. A deletion's hooks receive the row as it was
 deleted, like `afterDelete`. Moves and custom actions don't have after commit
 hooks.
 

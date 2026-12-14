@@ -110,7 +110,8 @@ has to hold a value but that no form enters throws a `MandatoryPropertyWithoutFi
 
 Above its fields, the edit form shows the listed properties that it doesn't
 enter, like the status of an order or the list that an instance belongs to, so
-that you still see which instance you're editing.
+that you still see which instance you're editing. [More details](#more-details)
+adds others.
 
 ## Browsing
 
@@ -131,7 +132,9 @@ You sort by clicking the header of a column that the database stores, and
 clicking it again reverses the order. The search, the filters, the sort and
 the page are part of the URL, as `crudSearch`, `crudFilter.` followed by the
 name of a property, `crudSort`, `crudDir=desc` and `crudOffset`. You can
-bookmark them or link to them, from the overview for instance, and they're kept
+bookmark them or link to them, from the overview for instance, through
+`getBrowseRoute`, see [The administration itself](#the-administration-itself).
+They're kept
 while you page through the results and when you come back from an operation. A sort in the URL on a property that
 the table doesn't show is ignored.
 
@@ -273,7 +276,7 @@ without a manual order:
 .entity(Comment.class, e -> e
     .sortByDescending("posted")
     .searchAlso("body")
-    .filter("status", "flagged")
+    .filterBy("status", "flagged")
     .secondaryColumns("email", "posted"))
 ```
 
@@ -281,12 +284,13 @@ without a manual order:
   newest first, until somebody clicks a column header. The property has to be
   stored, but it doesn't have to be listed. An entity with a manual order
   always opens in that order, so registering one with these throws a
-  `SortByOrderedEntityException`.
+  `SortByOrderedEntityException`. A new row may not be on the first page then,
+  so a test that looks for one finds it through a search or a filter.
 * `searchAlso` makes a search look through text properties that the table
   doesn't show, like the body of a comment, as well as through the text
   columns that it does show. Searching a property that isn't text throws an
   `InvalidPropertyTypeException`.
-* `filter` puts a row of links above the table for a boolean, an enum or a
+* `filterBy` puts a row of links above the table for a boolean, an enum or a
   property with an `inList` constraint, one for each value and one for all of
   them, with the labels from `valueLabels`. A filter is part of the URL as
   `crudFilter.` followed by the name of the property, and it works together
@@ -356,7 +360,16 @@ properties after those, like ones the table has no room for:
 ```
 
 The details above the edit form leave out the ones that it enters itself. A
-`column` renderer also applies to a property that only the details show.
+`column` renderer also applies to a property that only the details show. A
+property that the administration can't show, like a file or a list, throws an
+`UndisplayablePropertyException`.
+
+A long text, like a licence, shows its first three lines with a Show all
+button, which opens all of it over the page. Escape, the Close button or a
+click outside closes it again. A text is long when it has more than 300
+characters or more than 4 line breaks, as the details show it. Its whole text
+is in the page twice then, once for each. A shorter value that's still tall,
+like the markup of a renderer, scrolls in its own box.
 
 ### Rendering a column
 
@@ -365,11 +378,12 @@ when it has one, and `column` lets you show something else:
 
 ```java
 .entity(Article.class, e -> e
-    .column("status", (article, value) -> CrudCell.badge(value, article.getStatus())))
+    .column("status", (c, article, value) -> CrudCell.badge(value, article.getStatus())))
 ```
 
-The renderer receives the instance and the value as the cell would show it,
-which is its label when it has one, and Yes or No for a boolean. It returns a
+The renderer receives the context of the request, the instance and the value as
+the cell would show it, which is its label when it has one, and Yes or No for a
+boolean. It returns a
 `CrudCell`, or `null` to show that value, so it can change only the rows it
 cares about:
 
@@ -387,12 +401,14 @@ cares about:
 
 A row is named by its first text column in its buttons for screen readers, in
 the messages about it and in the titles of its pages. A cell of markup isn't
-used as a name, so give `CrudCell.html` the text that the cell reads as when it should,
-like for a link around a name:
+used as a name, so give `CrudCell.html` the text that the cell reads as when it
+should, like for a link around a name. The context builds the URL of a route of
+your site, so the link follows the context path:
 
 ```java
-.column("name", (model, value) -> CrudCell.html(
-    "<a href=\"/models/" + encodeUrl(model.getSlug()) + "\">" + encodeHtml(value) + "</a>", value))
+.column("name", (c, model, value) -> CrudCell.html(
+    "<a href=\"" + encodeHtml(c.urlFor(modelPage).pathInfo(model.getSlug()).toString()) + "\">" +
+    encodeHtml(value) + "</a>", value))
 ```
 
 The header and the position of the column stay what the constraints made them.
@@ -539,7 +555,9 @@ and a row that it returns `null` for doesn't get it:
 ```
 
 `rowLinkInNewTab` takes the same arguments and opens the link in a new tab, so
-the list stays where it was.
+the list stays where it was. A link with a scheme other than `http`, `https`,
+`mailto` or `tel` isn't shown, so a website that users stored themselves can't
+run script from the list, like with `javascript:`.
 
 The content is easiest to write with your own template:
 
@@ -635,11 +653,20 @@ The overview shows how many instances each entity has. `dashboard` adds your
 own content above that, and `summary` adds a line to the card of an entity:
 
 ```java
-new CrudAdmin(datasource)
-    .dashboard(c -> "<p>" + reviews.pending() + " articles wait for a review.</p>")
+var admin = new CrudAdmin(datasource);
+admin
+    .dashboard(c -> "<p>" + reviews.pending() + " articles wait for a review, " +
+        "<a href=\"" + encodeHtml(c.urlFor(admin.getBrowseRoute(Article.class))
+            .param("crudFilter.status", "hidden").toString()) + "\">see the hidden ones</a>.</p>")
     .entity(Article.class, e -> e
+        .filterBy("status")
         .summary(c -> articles.hidden() + " hidden"))
 ```
+
+`getBrowseRoute` is the route of the list of an entity, so a link to it
+follows the context path and the slug. A class that's registered more than once
+is asked for by its slug instead, like `getBrowseRoute("archived")`. The route
+exists once the administration is grouped.
 
 Both are written for each request. The content of `dashboard` is written into
 the page as it is, so encode what it shows, and since everybody who can open
