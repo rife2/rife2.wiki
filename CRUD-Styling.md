@@ -48,9 +48,10 @@ The `-text` versions follow the accent and the danger color unless you set
 them, and so does the focus ring, which follows `--crud-accent-text`.
 
 These set the layout and the type: `--crud-font`, `--crud-font-size`,
-`--crud-width`, `--crud-radius`, `--crud-gap`, `--crud-cell-pad` and
-`--crud-details-height`, the height after which a tall value in the details of
-an instance, like a renderer's markup, scrolls inside its box.
+`--crud-width`, `--crud-menu-width`, `--crud-radius`, `--crud-gap`,
+`--crud-cell-pad` and `--crud-details-height`, the height after which a tall
+value in the details of an instance, like a renderer's markup, scrolls inside
+its box.
 
 ## Light and dark
 
@@ -189,8 +190,13 @@ The other parts that you're most likely to change are marked the same way:
   `crud-long-start`, and the popover that shows all of it is `crud-long-full`,
   with the text in `crud-long-text`, which scrolls between the heading and the
   Close button.
-- A menu link to a route that only takes a POST, like a logout, is a `button`
-  in a form inside `crud-menu`.
+- The menu is `crud-menu`, a list of links with a `crud-menu-group` for each
+  group, which holds its heading in `crud-menu-group-label` and its own list.
+  It's a column of `crud-layout` next to `crud-main`, and on a screen narrower
+  than `48rem` the `crud-menu-toggle` button in the header opens it as a
+  popover.
+- The links of `link` are in `crud-links` in the header. One to a route that
+  only takes a POST, like a logout, is a `button` in a form inside it.
 - The message at the top of a page is `crud-flash`, with `crud-flash-good` when
   something happened, `crud-flash-warn` when it didn't, and `crud-flash-error`
   when the database refused it.

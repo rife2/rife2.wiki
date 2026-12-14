@@ -570,9 +570,9 @@ new CrudAdmin(datasource)
 ```
 
 * `page` on the administration adds an entry to the menu, after the entities,
-  at `/admin/reports`, so its name can't be the slug of an entity. It isn't
-  restricted to a role, so check that in the handler when only some users may
-  see it.
+  at `/admin/reports`, so its name can't be the slug of an entity. `menuGroup`
+  can put it in a group instead. It isn't restricted to a role, so check that
+  in the handler when only some users may see it.
 * `page` on an entity adds a button next to the add button, at
   `/admin/article/page/stats`, and keeps the role of the entity.
 * `rowPage` adds a button to every row, at `/admin/article/page/history/12`,
@@ -677,11 +677,30 @@ new CrudAdmin(datasource)
 
 `title` names the administration on every page, and `environment` shows the
 name of the deployment in the header, so that staging can't be mistaken for
-production. `link` adds an entry to the menu, with a URL or with a route of
-your site, like `link("Log out", logout)`, which follows the context path that
-the site is deployed under. A route that only accepts POST, like
-`post("/logout", ...)` in [Protected Routes](Protected-Routes), becomes a
+production. `link` adds a link to the header, apart from the menu, with a URL
+or with a route of your site, like `link("Log out", logout)`, which follows the
+context path that the site is deployed under. A route that only accepts POST,
+like `post("/logout", ...)` in [Protected Routes](Protected-Routes), becomes a
 button that submits a form with the CSRF token.
+
+The menu is a column next to the page, and a Menu button opens it on a narrow
+screen. It lists the overview, the entities in the order you added them, then
+your pages. When the list gets long, `menuGroup` puts entries under a
+heading, by the slug of an entity or the name of a page:
+
+```java
+new CrudAdmin(datasource)
+    .entity(Author.class, e -> e.slug("authors"))
+    .entity(Book.class, e -> e.slug("books"))
+    .page("stats", "Statistics", handler)
+    .menuGroup("Catalog", "authors", "books")
+    .menuGroup("Reports", "stats")
+```
+
+The entries that aren't in a group come first, then each group in the order
+you declared them. A group whose entries a user can't see isn't shown. An
+entry can only be in one group, and a name that the administration doesn't
+have is refused when it's set up.
 
 The overview shows how many instances each entity has. `dashboard` adds your
 own content above that, and `summary` adds a line to the card of an entity:
