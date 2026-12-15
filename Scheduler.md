@@ -101,6 +101,15 @@ the first check after its planned time.
 
 > **NOTE:** planned times are kept to the millisecond as of RIFE2 v1.11.
 
+When the database is unavailable or busy at a check, the scheduler logs a
+warning, skips that check and tries again at the next one. A task that ended
+during that time is marked as done or rescheduled at the first check after the
+database works again, so it isn't left marked as running, as long as the
+scheduler keeps running. Any other error stops the
+scheduler.
+
+> **NOTE:** the scheduler goes on after a database error as of RIFE2 v1.11.
+
 ## Specifying the task frequency
 
 The `Frequency` class supports cron-like frequency specifications. The format
