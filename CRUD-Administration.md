@@ -711,7 +711,8 @@ production. `link` adds a link to the header, apart from the menu, with a URL
 or with a route of your site, like `link("Log out", logout)`, which follows the
 context path that the site is deployed under. A route that only accepts POST,
 like `post("/logout", ...)` in [Protected Routes](Protected-Routes), becomes a
-button that submits a form with the CSRF token.
+button that submits a form with the CSRF token. On a narrow screen, the links
+are on a row of their own under the title.
 
 The menu is a column next to the page, and a Menu button opens it on a narrow
 screen. It lists the overview, the entities in the order you added them, then
@@ -733,7 +734,8 @@ entry can only be in one group, and a name that the administration doesn't
 have is refused when it's set up.
 
 The overview shows how many instances each entity has. `dashboard` adds your
-own content above that, and `summary` adds a line to the card of an entity:
+own content above that, `dashboardAfter` adds it below, and `summary` adds a
+line to the card of an entity:
 
 ```java
 var admin = new CrudAdmin(datasource);
@@ -755,10 +757,10 @@ creates it can't refer to it yet. `c.urlFor` gives a full address, like
 `http://localhost/admin/article?crudFilter.status=hidden` in a test, so a test
 compares the end of a link.
 
-Both are written for each request. The content of `dashboard` is written into
-the page as it is, so encode what it shows, and since everybody who can open
-the administration sees the overview, check the roles yourself when only some
-users may see it. The summary is encoded.
+They're all written for each request. The content of `dashboard` and
+`dashboardAfter` is written into the page as it is, so encode what it shows,
+and since everybody who can open the administration sees the overview, check
+the roles yourself when only some users may see it. The summary is encoded.
 
 `getEntities()` gives you the registered entities, which is how you reach the
 `CrudEntity` of one, to ask it for `getUndisplayableProperties()` for instance.

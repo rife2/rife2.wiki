@@ -167,6 +167,10 @@ The other parts that you're most likely to change are marked the same way:
 - The page links underneath a list are `crud-page`, with `crud-page-current`
   for the page that's shown and `crud-page-disabled` for a link that leads
   nowhere from it.
+- The header of every page is `crud-header`, and the title in it, which leads
+  to the overview, is `crud-brand`.
+- The entry of the menu for the page you're on has `crud-current`.
+- The cards on the overview are the items of the `crud-cards` list.
 - A card on the overview has `crud-card-label` for the name of the entity,
   `crud-card-count` for its count, and `crud-card-summary` for the line that
   you set with `summary`.
@@ -200,7 +204,9 @@ The other parts that you're most likely to change are marked the same way:
   than `48rem` the `crud-menu-toggle` button in the header opens it as a
   popover.
 - The links of `link` are in `crud-links` in the header. One to a route that
-  only takes a POST, like a logout, is a `button` in a form inside it.
+  only takes a POST, like a logout, is a `button` in a form inside it. On a
+  screen narrower than `48rem` they're on a row of their own under the title,
+  which scrolls sideways when they don't fit.
 - The message at the top of a page is `crud-flash`, with `crud-flash-good` when
   something happened, `crud-flash-warn` when it didn't, and `crud-flash-error`
   when the database refused it.
