@@ -573,6 +573,19 @@ make it ask first with `confirm()`:
 }, a -> a.visibleWhen((c, article) -> !"published".equals(article.getStatus())).confirm())
 ```
 
+The page of an action is headed with its label and the instance it acts on,
+like `Publish: Article "Spring"`, and so is the browser tab. With `title`, an
+action gives its page a heading of its own, which can say what it does to the
+instance. The heading is encoded, and `null` or a blank text keeps the default
+one:
+
+```java
+.action("hide", "Hide it", (c, report) -> {
+    catalog.hide(report.getItemId());
+    return "The item has been hidden.";
+}, a -> a.confirm().title((c, report) -> "Hide " + report.getItemName()))
+```
+
 The name of an action is part of its URL, like
 `/admin/article/action/publish/12`, so it can only hold letters, digits,
 hyphens and underscores. Opening that URL shows what the action will act on,
