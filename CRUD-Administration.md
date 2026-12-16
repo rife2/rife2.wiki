@@ -228,7 +228,17 @@ number.", and the foreign key that `install()` creates for it keeps you from
 deleting a row that others still point to, which is reported as a message
 instead of an error page. When the row that's deleted declares a collection
 of them with `manyToOneAssociation()`, the deletion goes ahead and they no
-longer point at anything.
+longer point at anything. That changes those instances, so while one of
+them is an instance you can't edit, the row isn't deleted and the message
+names them. An instance is one you can't edit when no entity of its table
+lets you, because each needs a role you don't have or has an `editable`
+condition that refuses it. With a `readOnly()` entity, that's any instance
+of it, so a row that it points at can't be deleted from the administration. The
+message names the ones of an entity you can see, and only counts the others.
+Instances in a table that no entity of the administration shows aren't
+checked. Neither are the rows that the database changes itself, when a
+`manyToOne()` gives its foreign key an `onDelete` action such as
+`CreateTable.SET_NULL` or `CreateTable.CASCADE`.
 
 A relationship to several instances, with `manyToMany()` on a `Collection`,
 `List` or `Set` of another bean, is picked with a checkbox for each instance
