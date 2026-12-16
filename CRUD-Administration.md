@@ -161,7 +161,6 @@ Some properties can't be shown in a table cell or entered in a form field, so
 they're left out of every page:
 
 * the content of a file
-* a relationship to several instances
 * a property that holds several values
 
 A collection of the instances that point back at this one isn't a field or a
@@ -231,13 +230,70 @@ instead of an error page. When the row that's deleted declares a collection
 of them with `manyToOneAssociation()`, the deletion goes ahead and they no
 longer point at anything.
 
+A relationship to several instances, with `manyToMany()` on a `Collection`,
+`List` or `Set` of another bean, is picked with a checkbox for each instance
+of that bean, by its name and in the order of those names. The other side,
+declared with `manyToManyAssociation()`, is picked the same way, so you can
+tick the tags of an article on the article's page and the articles of a tag
+on the tag's page. A form only stores which instances it holds, never their
+content. Unticking every checkbox clears them, while a submission that
+didn't show the field, like a script that posts the other fields, leaves
+them as they are:
+
+```java
+public class Article extends MetaData {
+    public void activateMetaData() {
+        addConstraint(new ConstrainedProperty("tags").manyToMany().listed(true));
+    }
+
+    public void setTags(List<Tag> tags) { tags_ = tags; }
+    public List<Tag> getTags() { return tags_; }
+    // ...
+}
+
+public class Tag extends MetaData {
+    public void activateMetaData() {
+        addConstraint(new ConstrainedProperty("name").listed(true));
+        addConstraint(new ConstrainedProperty("articles").manyToManyAssociation());
+    }
+    // ...
+}
+
+var admin = new CrudAdmin(datasource)
+    .entity(Tag.class)
+    .entity(Article.class);
+```
+
+A link changes the instances at both of its ends, so a checkbox can only be
+changed when you may also edit the instance it stands for. When that
+instance's entity needs a role you don't have, or its `editable` condition
+refuses it, the checkbox shows whether they're linked but is disabled, and
+saving keeps that link as it is. Deleting an instance removes its links
+too, so its delete page names them, listed or not, and an instance that's
+linked to one you can't change isn't deleted.
+The administration only knows the links that a bean declares itself, so
+when a join table removes its rows along with the instance, through
+`CreateTable.CASCADE`, declare the relationship on both beans. A link to an
+instance that nobody may edit, like one of a `readOnly()` entity, can't be
+removed from the administration either: change it from your own code.
+
+Such a property is only in the list when it's marked `listed`, and then
+shows the names of what it holds, separated by commas, with a link to the
+ones you can edit. A page names the first 20 and says how many more there
+are. Its column isn't sorted on or searched. The checkboxes
+need the bean they pick from to be in the administration: without it, the
+form leaves the field out and keeps what the instance holds, and the list
+shows their identifiers. The table that joins the two is created with the
+side that declares `manyToMany()`, so that entity comes after the other one,
+like an entity that refers to another.
+
 When it starts, the administration logs which properties it leaves out and
 why:
 
 ```
 The administration of 'com.example.Article' doesn't show or enter:
   avatar : the content of a file needs a field that uploads one
-  tags : a relationship to several instances needs a control that picks them
+  aliases : a property that holds several values needs a control that enters them
 ```
 
 `CrudEntity.getUndisplayableProperties()` gives you the same properties, each

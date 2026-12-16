@@ -164,6 +164,10 @@ The other parts that you're most likely to change are marked the same way:
 - A field of a form is `crud-field` and `crud-field-` followed by the name of
   the property, and a checkbox field also has `crud-checkfield`, which puts the
   checkbox before its label.
+- A relationship to several instances is a `crud-picks` field set, with a
+  `crud-pick` label around the checkbox of each instance, or a
+  `crud-picks-none` line when there's nothing to pick from yet. Its id is
+  `crud-` followed by the name of the property, like a control's.
 - The page links underneath a list are `crud-page`, with `crud-page-current`
   for the page that's shown and `crud-page-disabled` for a link that leads
   nowhere from it.
