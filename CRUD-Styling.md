@@ -189,13 +189,15 @@ The other parts that you're most likely to change are marked the same way:
       .crud-table .crud-secondary { display: none; }
   }
   ```
-- The filters above a list are in `crud-filters`, each one a `crud-filter` with
-  its `crud-filter-label` and a `crud-filter-option` for every value, and
+- The filters above a list are in `crud-filters`, a grid with the labels in
+  one column. Each one is a `crud-filter` with its `crud-filter-label`, then
+  its `crud-filter-options` with a `crud-filter-option` for every value, and
   `crud-filter-current` on the one that applies.
 - A cell that a renderer fills with markup holds it in `crud-cell-html`.
 - Help underneath a field is `crud-help`.
 - The values above the edit form are a `crud-details` list that also has
-  `crud-unentered`.
+  `crud-unentered`. The buttons of the row pages and row links of the instance
+  are above them, in `crud-formpages`.
 - The button that confirms a deletion or an action has `crud-confirm`, in a
   `crud-form` like the add and edit forms.
 - A long text in the details is a `crud-long` value: its first lines are in

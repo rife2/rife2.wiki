@@ -433,6 +433,14 @@ without a manual order:
 
 The number of instances on a page is `pageSize`, see above.
 
+A list without any instances says "Nothing here yet.". `empty` replaces that
+with what will be there and how it gets there, as text:
+
+```java
+.entity(Report.class, e -> e
+    .empty("When a visitor reports a model, it shows here."))
+```
+
 ### Naming the values
 
 The values of an `inList` property or an enum are shown as they're stored, and
@@ -702,6 +710,13 @@ the list stays where it was. A link with a scheme other than `http`, `https`,
 `mailto` or `tel` isn't shown, so a website that users stored themselves can't
 run script from the list, like with `javascript:`.
 
+The edit page of an instance shows the buttons of its row pages and row links
+under its title, the same ones as its row in the list, so they're there
+without going back to the list. They're decided by the instance as it's stored,
+also while the page shows a submission that was refused. Since a row link shows on
+both pages, start its URL with `/` or a scheme, or build it with `c.urlFor`: a
+relative one leads somewhere else from each page.
+
 The content is easiest to write with your own template:
 
 ```java
@@ -840,6 +855,15 @@ They're all written for each request. The content of `dashboard` and
 `dashboardAfter` is written into the page as it is, so encode what it shows,
 and since everybody who can open the administration sees the overview, check
 the roles yourself when only some users may see it. The summary is encoded.
+
+`getEditRoute` is the route of the edit page of an entity in the same way,
+with the identifier of the instance as its path info. An instance that can't be
+edited, because its entity is read-only or its `editable` condition refuses it,
+goes back to the list with a message that says so:
+
+```java
+c.urlFor(admin.getEditRoute(Article.class)).pathInfo(String.valueOf(article.getId()))
+```
 
 `getEntities()` gives you the registered entities, which is how you reach the
 `CrudEntity` of one, to ask it for `getUndisplayableProperties()` for instance.

@@ -283,6 +283,27 @@ validator.getSessionManager().eraseUserSessions(userId);
 validator.getRememberManager().eraseUserRememberIds(userId);
 ```
 
+## Logging in another way
+
+When a user is checked in another way than with the login form, like by
+signing in with another service, `startSession` on the `AuthConfig` starts
+the login and sets its cookie the same way `Login` does. The cookie is only
+sent with the next request, so redirect afterwards:
+
+```java
+if (config.startSession(c, userId, false) != null) {
+    c.redirect(config.landingRoute());
+}
+```
+
+Pass `true` instead of `false` to remember the login with a cookie of its
+own, which needs a remember manager.
+
+A user that's added with a login that isn't accepted, for instance one longer
+than the 40 characters that `RifeConfig.authentication().getLoginMaximumLength()`
+allows, is refused with an `AddUserErrorException` whose message says which
+check failed.
+
 ---
 
 *Next learn more about [Workflow Continuations](Workflow-Continuations)*
