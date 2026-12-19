@@ -146,7 +146,8 @@ The other parts that you're most likely to change are marked the same way:
 - The header and the cells of a column, and its line in the details above the
   edit form or before a deletion or an action, have `crud-col-` followed by the name of the
   property, and `crud-type-text`, `crud-type-number`, `crud-type-bool`,
-  `crud-type-date` or `crud-type-reference` for the kind of value. Numbers are
+  `crud-type-date`, `crud-type-reference` or `crud-type-file` for the kind of
+  value. Numbers are
   aligned at the end of their column.
 - A reference to an instance of another entity shows its name, as a link in
   `crud-reference` when it leads to that instance's edit page. The link has
@@ -168,6 +169,10 @@ The other parts that you're most likely to change are marked the same way:
   `crud-pick` label around the checkbox of each instance, or a
   `crud-picks-none` line when there's nothing to pick from yet. Its id is
   `crud-` followed by the name of the property, like a control's.
+- A file field is a `crud-file` input. On an edit page, a `crud-filecurrent`
+  line above it says what's stored, and a `crud-fileremove` label underneath
+  it holds the checkbox that removes the stored file. A listed file shows a
+  `crud-download` link in its column, with the accent color.
 - The page links underneath a list are `crud-page`, with `crud-page-current`
   for the page that's shown and `crud-page-disabled` for a link that leads
   nowhere from it.

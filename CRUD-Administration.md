@@ -122,7 +122,8 @@ The browse page shows the properties that are `listed(true)`, in the order of
 their `position`, formatted with their `format`. A date without a `format`
 shows like `2026-12-10 15:59`, a day like `2026-12-10` and a time like
 `15:59`, in the list, its cards and the details. When no property is listed,
-it shows every property that the database stores, apart from the ordinal. An
+it shows every property that the database stores, apart from the ordinal and
+the files. An
 entity without a manual order is shown in the order of its identifier, or the
 one that `sortBy` sets, until you sort a column.
 
@@ -160,7 +161,8 @@ deleted.`, or by its identifier when the row shows no text.
 Some properties can't be shown in a table cell or entered in a form field, so
 they're left out of every page:
 
-* the content of a file
+* the content of a file that isn't saved in a `byte[]`, unless an upload
+  stores it, see [Files](#files)
 * a property that holds several values
 
 A collection of the instances that point back at this one isn't a field or a
@@ -302,13 +304,87 @@ why:
 
 ```
 The administration of 'com.example.Article' doesn't show or enter:
-  avatar : the content of a file needs a field that uploads one
+  avatar : the content of a file is saved in a byte[], unless an upload stores it somewhere else
   aliases : a property that holds several values needs a control that enters them
 ```
 
 `CrudEntity.getUndisplayableProperties()` gives you the same properties, each
 with the reason it isn't shown, as well as the collections of the instances
 that point back.
+
+## Files
+
+A property with a `file` constraint is entered through a file field. When it
+holds a `byte[]`, the file is stored in its own column:
+
+```java
+public class Model extends MetaData {
+    private byte[] preview_;
+
+    public void activateMetaData() {
+        addConstraint(new ConstrainedProperty("preview").file(true));
+    }
+    // ...
+}
+```
+
+The edit page says how large the stored file is, with a link that downloads
+it. A file that's chosen replaces the stored one, and leaving the field empty
+keeps it. A property that isn't `notNull` also has a checkbox that removes the
+stored file. A `notNull` file only has to be chosen when an instance is added.
+
+A file that's `listed` has a column in the list with a link that downloads
+it, and whoever sees the list can download it, even when the instance can't
+be edited, like on a `readOnly` entity. The details before a deletion or an
+action have the same link, and so do the details above the edit form when the
+form doesn't enter the file. A file that isn't listed is only
+downloaded from the edit page, for an instance that you can edit. A listed
+file can't have a `column` renderer, and the list can't be sorted by it.
+
+A download is sent as an attachment, named after the entity, the instance and
+the property, like `model-3-preview`, with the type `application/octet-stream`.
+A property with a `mimeType` constraint isn't saved in its column, so it needs
+an upload to be entered.
+
+The list only asks the database which rows hold a file, without reading its
+content. The selects, the names and the lists of the instances that point at
+one don't read it either. Only the
+pages of a single instance read it: its edit and delete pages, its row pages,
+its actions and a move. So a condition like `editable` or `movable` gets an
+instance without the content of its files from the list, and a whole one on
+the pages of that instance. An instance that holds another one as a bean, through
+`manyToOne` or `manyToMany`, can still read all of that one, files included,
+since the query manager loads such a bean whole. Hold its identifier in an
+`int` property instead to avoid that.
+
+`RifeConfig.engine().setFileUploadSizeLimit` limits the size of an upload,
+which is 2 MiB by default. A larger file is refused with a message that says
+the limit. The whole file is held in memory while it's stored and while it's
+downloaded, so store large files somewhere else with `upload`:
+
+```java
+.entity(Model.class, e -> e
+    .upload("packagePath", (c, model, file) -> model.setPackagePath(packages.store(model, file.getFile()))))
+```
+
+With an upload, the property can be of any type, and it holds what the upload
+sets, like where the file was stored, which the edit page shows. The upload
+runs when a file was chosen, before the `prepare` hooks, the validation and the
+transaction, so the submission can still be refused after the file was stored,
+and an instance that's added has no identifier yet. Store each file under a new
+name, since a refused edit keeps pointing at the file that was stored before,
+and remove the files that nothing points at anymore. The uploaded file is
+deleted when the request ends, so copy or move it to keep it, and that's so
+for every file uploaded to a page of the administration, your own pages and
+actions included. An edit puts the properties that its form doesn't enter back
+as they're stored, so a value that the upload sets on such a property is only
+kept when an instance is added.
+When the property isn't a `byte[]` that's saved in its column, the
+administration doesn't download or remove what the upload stored, a row link or a custom action can do that.
+
+An edit only changes a file when one was chosen or removed. A file that
+somebody replaced in the meantime is kept, and isn't reported as a change made
+at the same time.
 
 ## Manual ordering
 
@@ -412,7 +488,8 @@ without a manual order:
 
 * `sortBy` and `sortByDescending` set the order that the list opens in, here
   newest first, until somebody clicks a column header. The property has to be
-  stored, but it doesn't have to be listed. An entity with a manual order
+  stored, but it doesn't have to be listed, and sorting by a file throws an
+  `UndisplayablePropertyException`. An entity with a manual order
   always opens in that order, so registering one with these throws a
   `SortByOrderedEntityException`. A new row may not be on the first page then,
   so a test that looks for one finds it through a search or a filter.
@@ -499,8 +576,9 @@ properties after those, like ones the table has no room for:
 
 The details above the edit form leave out the ones that it enters itself. A
 `column` renderer also applies to a property that only the details show. A
-property that the administration can't show, like a file or a list, throws an
-`UndisplayablePropertyException`.
+property that the administration can't show, like a list, throws an
+`UndisplayablePropertyException`, and so does a file, which is listed to show
+it.
 
 A long text, like a licence, shows its first three lines with a Show all
 button, which opens all of it over the page. Escape, the Close button or a
