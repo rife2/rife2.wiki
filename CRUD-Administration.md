@@ -161,8 +161,8 @@ deleted.`, or by its identifier when the row shows no text.
 Some properties can't be shown in a table cell or entered in a form field, so
 they're left out of every page:
 
-* the content of a file that isn't saved in a `byte[]`, unless an upload
-  stores it, see [Files](#files)
+* the content of a file that isn't saved in a `byte[]`, unless a file store
+  keeps it, see [Files](#files)
 * a property that holds several values
 
 A collection of the instances that point back at this one isn't a field or a
@@ -304,7 +304,7 @@ why:
 
 ```
 The administration of 'com.example.Article' doesn't show or enter:
-  avatar : the content of a file is saved in a byte[], unless an upload stores it somewhere else
+  avatar : the content of a file is saved in a byte[], unless a file store keeps it somewhere else
   aliases : a property that holds several values needs a control that enters them
 ```
 
@@ -339,12 +339,13 @@ be edited, like on a `readOnly` entity. The details before a deletion or an
 action have the same link, and so do the details above the edit form when the
 form doesn't enter the file. A file that isn't listed is only
 downloaded from the edit page, for an instance that you can edit. A listed
-file can't have a `column` renderer, and the list can't be sorted by it.
+file can't have a `column` renderer, and the list can't be sorted or searched
+by it.
 
 A download is sent as an attachment, named after the entity, the instance and
 the property, like `model-3-preview`, with the type `application/octet-stream`.
-A property with a `mimeType` constraint isn't saved in its column, so it needs
-an upload to be entered.
+A property with a `mimeType` constraint has no column of its own, so the
+administration doesn't enter it.
 
 The list only asks the database which rows hold a file, without reading its
 content. The selects, the names and the lists of the instances that point at
@@ -359,28 +360,120 @@ since the query manager loads such a bean whole. Hold its identifier in an
 
 `RifeConfig.engine().setFileUploadSizeLimit` limits the size of an upload,
 which is 2 MiB by default. A larger file is refused with a message that says
-the limit. The whole file is held in memory while it's stored and while it's
-downloaded, so store large files somewhere else with `upload`:
+the limit. The uploaded file is deleted when the request ends, and that's so for
+every file uploaded to a page of the administration, your own pages and
+actions included.
+
+### Keeping files somewhere else
+
+The whole file is held in memory while it's stored in its column and while
+it's downloaded, so keep large files somewhere else, like on disk, with a file
+store. The property then holds what the row keeps of the file, like its type
+or where it was stored, and a file is stored for an instance when the property
+isn't `null`, so it has to be saved in the database and can't be a primitive
+type like `long`:
 
 ```java
-.entity(Model.class, e -> e
-    .upload("packagePath", (c, model, file) -> model.setPackagePath(packages.store(model, file.getFile()))))
+.entity(Preset.class, e -> e
+    .fileStore("recording", new CrudFileStore<>() {
+        public String check(Context c, Preset preset, UploadedFile file) {
+            if (file.getFile().length() > 8 * 1024 * 1024) {
+                return "A recording can be 8 MB at most.";
+            }
+            preset.setRecording(file.getContentType());
+            return null;
+        }
+
+        public void store(Context c, Preset preset, UploadedFile file) throws IOException {
+            demos.write(preset.getId(), file.getFile());
+        }
+
+        public void download(Context c, Preset preset) {
+            c.redirect("/presets/" + preset.getSlug() + "/demo");
+        }
+
+        public void remove(Context c, Preset preset) throws IOException {
+            demos.delete(preset.getId());
+        }
+    }))
 ```
 
-With an upload, the property can be of any type, and it holds what the upload
-sets, like where the file was stored, which the edit page shows. The upload
-runs when a file was chosen, before the `prepare` hooks, the validation and the
-transaction, so the submission can still be refused after the file was stored,
-and an instance that's added has no identifier yet. Store each file under a new
-name, since a refused edit keeps pointing at the file that was stored before,
-and remove the files that nothing points at anymore. The uploaded file is
-deleted when the request ends, so copy or move it to keep it, and that's so
-for every file uploaded to a page of the administration, your own pages and
-actions included. An edit puts the properties that its form doesn't enter back
-as they're stored, so a value that the upload sets on such a property is only
-kept when an instance is added.
-When the property isn't a `byte[]` that's saved in its column, the
-administration doesn't download or remove what the upload stored, a row link or a custom action can do that.
+The edit page then offers the same Download link and Remove checkbox as for a
+file in a `byte[]`, a listed column the same Download link, and each method
+runs at its own moment:
+
+* `check` runs when a file was chosen, while the form is read, before the
+  `prepare` hooks and the validation. It sets what the row keeps of the file,
+  or returns a message that the form shows on the file field to refuse it.
+  It stores nothing, since the submission can still be refused afterwards. An
+  edit puts the properties that its form doesn't enter back as they're stored,
+  so what it sets on such a property is only kept when an instance is added.
+  When it leaves the property `null`, nothing would point at the file, so it
+  isn't stored.
+* `store` runs last inside the transaction, once the row is written and the
+  `afterAdd` or `afterUpdate` hooks have run, so an instance that's added
+  already has its identifier. When it throws, the whole submission is taken
+  back and the form says that the file couldn't be stored. The commit can
+  still fail after it, and so can the store of another file of the same form.
+  That leaves an added file without its row, and a file that replaced another
+  one in place stays replaced. A transaction that your own code opened around
+  the request is rolled back too. What `store` changes on the instance isn't
+  saved anymore.
+* `download` runs once the administration has checked that the user may
+  download the file. It writes the file itself or redirects to where your site
+  serves it. A file that somebody uploaded can hold a script, so send it as an
+  attachment unless your site knows that it's safe to show.
+* `remove` runs once the transaction has committed, when the file was removed
+  on the edit page or the instance was deleted, and gets the instance as it
+  was stored before. A `remove` that throws is logged, and the next page says
+  that the operation succeeded but that the work after it failed. When your
+  own code opened a transaction around the request, `remove` and `replaced`
+  run before it commits.
+
+A store that keeps each file under the same name, like the identifier above,
+replaces a file in place and has nothing more to do. One that gives every file
+a new name, like a key in a bucket, lets go of the previous file in `replaced`,
+which runs once the transaction has committed when an edit stored a new file
+and the row keeps something else of it than before:
+
+```java
+public void replaced(Context c, Preset previous, Preset preset) throws IOException {
+    bucket.delete(previous.getRecording());
+}
+```
+
+A `replaced` that throws is reported like a `remove` that throws. The uploaded
+file is deleted when the request ends, so `store` copies or moves it.
+
+### Showing a stored file
+
+The edit page says which file is stored, and `showFile` shows something else
+there, like an image or a player for a recording, both for a file in a
+`byte[]` and for one in a file store. The Download link and the Remove checkbox
+stay. It returns a `CrudCell`, like a [column renderer](#rendering-a-column),
+so a template can provide the markup:
+
+```java
+.showFile("recording", (c, preset, downloadUrl) -> {
+    var t = c.template("admin.recording");
+    t.setValueEncoded("src", downloadUrl);
+    if (preset.hasWaveform()) {
+        t.setBlock("waveform", "waveform:drawn");
+    }
+    return CrudCell.html(t);
+})
+```
+
+```html
+<audio controls src="{{v src/}}"></audio>
+<!--v waveform--><!--/v-->
+<!--b waveform:drawn--><p>The waveform is drawn.</p><!--/b-->
+```
+
+Returning `null` shows what the page says by default. A file in a `byte[]` is
+downloaded as an attachment of the type `application/octet-stream`, which a
+browser may not show or play, so an image or a player needs a file store that
+sends the file with its own type.
 
 An edit only changes a file when one was chosen or removed. A file that
 somebody replaced in the meantime is kept, and isn't reported as a change made
@@ -611,9 +704,27 @@ cares about:
   anything else makes the browse page fail. Use a value of the instance there
   only when its constraints keep it to such names, like the `inList` of a
   status.
-* `CrudCell.html` writes markup into the cell as it is, so you have to encode
-  the values of the instance yourself, for instance with
-  `StringUtils.encodeHtml`.
+* `CrudCell.html` writes markup into the cell, from a template or from a
+  string.
+
+A template keeps the markup out of your code. It's processed like printing it
+would, so its `route:` tags lead to the routes of your site, and the values
+that you set with `setValueEncoded` are encoded:
+
+```java
+.column("email", (c, agent, value) -> {
+    var t = c.template("admin.email");
+    t.setValueEncoded("email", value);
+    return CrudCell.html(t);
+})
+```
+
+```html
+<a href="mailto:{{v email/}}"><!--v email/--></a>
+```
+
+A string is written into the cell as it is, so you have to encode the values of
+the instance yourself, for instance with `StringUtils.encodeHtml`.
 
 A row is named by its first text column in its buttons for screen readers, in
 the messages about it and in the titles of its pages. A cell of markup isn't
@@ -622,10 +733,20 @@ should, like for a link around a name. The context builds the URL of a route of
 your site, so the link follows the context path:
 
 ```java
-.column("name", (c, model, value) -> CrudCell.html(
-    "<a href=\"" + encodeHtml(c.urlFor(modelPage).pathInfo(model.getSlug()).toString()) + "\">" +
-    encodeHtml(value) + "</a>", value))
+.column("name", (c, model, value) -> {
+    var t = c.template("admin.model");
+    t.setValueEncoded("url", c.urlFor(modelPage).pathInfo(model.getSlug()));
+    t.setValueEncoded("name", value);
+    return CrudCell.html(t, value);
+})
 ```
+
+```html
+<a href="{{v url/}}"><!--v name/--></a>
+```
+
+A `route:` tag in such a template starts from the administration, so a route
+of your site is named with a dot in front of it, like `{{v route:.modelPage/}}`.
 
 The header and the position of the column stay what the constraints made them.
 The rendered value also shows on the page that asks before a deletion or an
@@ -758,10 +879,10 @@ new CrudAdmin(datasource)
         .content(reports(c)))
     .entity(Article.class, e -> e
         .page("stats", "Statistics", (c, page) -> page
-            .content(statsHtml()))
+            .content(stats(c)))
         .rowPage("history", "History", (c, page) -> page
             .title("History of " + page.instance().getTitle())
-            .content(historyHtml(page.instance()))))
+            .content(history(c, page.instance()))))
 ```
 
 * `page` on the administration adds an entry to the menu, after the entities,
@@ -798,13 +919,13 @@ relative one leads somewhere else from each page.
 The content is easiest to write with your own template:
 
 ```java
-String reports(Context c) {
+Template reports(Context c) {
     var t = c.template("reports");
     for (var report : reportsOfTheWeek()) {
         t.setValueEncoded("title", report.title());
         t.appendBlock("reports", "report");
     }
-    return t.getContent();
+    return t;
 }
 ```
 
@@ -815,7 +936,10 @@ The template has a block for each report:
 <!--b report--><li><!--v title/--></li><!--/b-->
 ```
 
-The content is written into the page as it is, so encode what it shows, for
+The template is processed like printing it would, once the handler is done,
+so its `route:` tags lead to your routes, with a dot in front of the name of a
+route of your site, like `{{v route:.reports/}}`. `content` also takes a
+string, which is written into the page as it is, so encode what it shows, for
 instance with `StringUtils.encodeHtml`.
 
 A page answers both `GET` and `POST`, so it can show a form that posts to
@@ -830,10 +954,15 @@ already have a query string:
         page.flash("The note has been saved.");
         page.redirectToOverview();
     }
-    page.content("<form method=\"post\" action=\"" + page.url() + "\">" +
-                 page.formInputs() +
-                 "<input name=\"text\"><button>Save</button></form>");
+    var t = c.template("note");
+    t.setValueEncoded("url", page.url());
+    t.setValue("inputs", page.formInputs());
+    page.content(t);
 })
+```
+
+```html
+<form method="post" action="{{v url/}}"><!--v inputs/--><input name="text"><button>Save</button></form>
 ```
 
 `flash` and `warn` set the message of the next page that's shown, which is the
@@ -928,6 +1057,21 @@ before `dashboard` is called, as above, since a lambda in the chain that
 creates it can't refer to it yet. `c.urlFor` gives a full address, like
 `http://localhost/admin/article?crudFilter.status=hidden` in a test, so a test
 compares the end of a link.
+
+`dashboardTemplate` and `dashboardAfterTemplate` take a template instead,
+which is processed like printing it would:
+
+```java
+.dashboardTemplate(c -> {
+    var t = c.template("admin.reviews");
+    t.setValueEncoded("pending", reviews.pending());
+    return t;
+})
+```
+
+```html
+<p><!--v pending/--> articles wait for a review.</p>
+```
 
 They're all written for each request. The content of `dashboard` and
 `dashboardAfter` is written into the page as it is, so encode what it shows,

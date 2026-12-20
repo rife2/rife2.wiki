@@ -95,6 +95,19 @@ context path:
 .head(c -> "<link rel=\"stylesheet\" href=\"" + c.urlFor(adminStyles) + "\">")
 ```
 
+`headTemplate` adds a template instead, which is processed like printing it
+would, so a `route:` tag builds that URL without any code. The tag starts from
+the administration, so the route of your site is named with a dot in front of
+it:
+
+```java
+.headTemplate(c -> c.template("admin.head"))
+```
+
+```html
+<link rel="stylesheet" href="{{v route:.adminStyles/}}">
+```
+
 ## Styling one entity or one kind of page
 
 Every page of an entity has the class `crud-entity-` followed by its slug, so
@@ -170,7 +183,8 @@ The other parts that you're most likely to change are marked the same way:
   `crud-picks-none` line when there's nothing to pick from yet. Its id is
   `crud-` followed by the name of the property, like a control's.
 - A file field is a `crud-file` input. On an edit page, a `crud-filecurrent`
-  line above it says what's stored, and a `crud-fileremove` label underneath
+  block above it says what's stored, or holds the `crud-cell-html` of a
+  `showFile` view, and a `crud-fileremove` label underneath
   it holds the checkbox that removes the stored file. A listed file shows a
   `crud-download` link in its column, with the accent color.
 - The page links underneath a list are `crud-page`, with `crud-page-current`
