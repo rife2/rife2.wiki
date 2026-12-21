@@ -184,9 +184,11 @@ The other parts that you're most likely to change are marked the same way:
   `crud-` followed by the name of the property, like a control's.
 - A file field is a `crud-file` input. On an edit page, a `crud-filecurrent`
   block above it says what's stored, or holds the `crud-cell-html` of a
-  `showFile` view, and a `crud-fileremove` label underneath
-  it holds the checkbox that removes the stored file. A listed file shows a
-  `crud-download` link in its column, with the accent color.
+  `showFile` view, with a `crud-download` link, and a `crud-fileremove` label
+  underneath it holds the checkbox that removes the stored file. A
+  `crud-fileagain` line under the file field of a refused form says to choose
+  the file again, when a file was chosen and the field has no error of its own. A listed file shows a `crud-download` link in its column, with
+  the accent color.
 - The page links underneath a list are `crud-page`, with `crud-page-current`
   for the page that's shown and `crud-page-disabled` for a link that leads
   nowhere from it.

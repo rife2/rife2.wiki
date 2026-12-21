@@ -332,6 +332,13 @@ The edit page says how large the stored file is, with a link that downloads
 it. A file that's chosen replaces the stored one, and leaving the field empty
 keeps it. A property that isn't `notNull` also has a checkbox that removes the
 stored file. A `notNull` file only has to be chosen when an instance is added.
+A browser doesn't keep a chosen file when a form is refused and shown again,
+so a file field that had a file chosen then says to choose it again, unless
+the field has an error of its own that already says what's wrong with it.
+
+`fileTypes` sets the types of file that the file picker offers, like
+`.fileTypes("preview", "image/png", "image/jpeg")`. Anyone can still send
+another file, so this doesn't replace checking what's received.
 
 A file that's `listed` has a column in the list with a link that downloads
 it, and whoever sees the list can download it, even when the instance can't
@@ -360,7 +367,8 @@ since the query manager loads such a bean whole. Hold its identifier in an
 
 `RifeConfig.engine().setFileUploadSizeLimit` limits the size of an upload,
 which is 2 MiB by default. A larger file is refused with a message that says
-the limit. The uploaded file is deleted when the request ends, and that's so for
+the limit. The `maxLength` of a file in a `byte[]` limits its size in bytes
+below that, like `maxLength(500_000)` for half a megabyte. The uploaded file is deleted when the request ends, and that's so for
 every file uploaded to a page of the administration, your own pages and
 actions included.
 
@@ -371,16 +379,22 @@ it's downloaded, so keep large files somewhere else, like on disk, with a file
 store. The property then holds what the row keeps of the file, like its type
 or where it was stored, and a file is stored for an instance when the property
 isn't `null`, so it has to be saved in the database and can't be a primitive
-type like `long`:
+type like `long`. The browser says which type a file has, so only keep a type
+that's safe to serve again:
 
 ```java
 .entity(Preset.class, e -> e
+    .fileTypes("recording", "audio/mpeg", "audio/wav")
     .fileStore("recording", new CrudFileStore<>() {
         public String check(Context c, Preset preset, UploadedFile file) {
+            var type = file.getContentType();
+            if (!"audio/mpeg".equals(type) && !"audio/wav".equals(type)) {
+                return "A recording has to be an MP3 or a WAV file.";
+            }
             if (file.getFile().length() > 8 * 1024 * 1024) {
                 return "A recording can be 8 MB at most.";
             }
-            preset.setRecording(file.getContentType());
+            preset.setRecording(type);
             return null;
         }
 
@@ -405,11 +419,10 @@ runs at its own moment:
 * `check` runs when a file was chosen, while the form is read, before the
   `prepare` hooks and the validation. It sets what the row keeps of the file,
   or returns a message that the form shows on the file field to refuse it.
-  It stores nothing, since the submission can still be refused afterwards. An
-  edit puts the properties that its form doesn't enter back as they're stored,
-  so what it sets on such a property is only kept when an instance is added.
-  When it leaves the property `null`, nothing would point at the file, so it
-  isn't stored.
+  It stores nothing, since the submission can still be refused afterwards. What
+  it sets on a property that the form doesn't enter, like a waveform worked out
+  from a recording, is kept as well, also on an edit. When it leaves the
+  property `null`, nothing would point at the file, so it isn't stored.
 * `store` runs last inside the transaction, once the row is written and the
   `afterAdd` or `afterUpdate` hooks have run, so an instance that's added
   already has its identifier. When it throws, the whole submission is taken
@@ -417,15 +430,17 @@ runs at its own moment:
   still fail after it, and so can the store of another file of the same form.
   That leaves an added file without its row, and a file that replaced another
   one in place stays replaced. A transaction that your own code opened around
-  the request is rolled back too. What `store` changes on the instance isn't
-  saved anymore.
+  the request is rolled back too. The instance that `store` gets is the row as
+  it was written, read again after the hooks, so a property that isn't saved
+  holds nothing there, and what `store` changes on it isn't saved.
 * `download` runs once the administration has checked that the user may
   download the file. It writes the file itself or redirects to where your site
   serves it. A file that somebody uploaded can hold a script, so send it as an
   attachment unless your site knows that it's safe to show.
-* `remove` runs once the transaction has committed, when the file was removed
-  on the edit page or the instance was deleted, and gets the instance as it
-  was stored before. A `remove` that throws is logged, and the next page says
+* `remove` runs once the transaction has committed, when the instance was
+  deleted or an edit left the property without a value, because the file was
+  removed on the edit page or a `check` or a hook cleared it. It gets the
+  instance as it was stored before. A `remove` that throws is logged, and the next page says
   that the operation succeeded but that the work after it failed. When your
   own code opened a transaction around the request, `remove` and `replaced`
   run before it commits.
@@ -759,6 +774,14 @@ An edit form remembers what its fields held when it was shown. When somebody
 else saved the same instance after that, your save doesn't overwrite their
 change. The form comes back with a message, and every field that differs shows
 what is stored now. Saving again then overwrites it.
+
+A file is only checked when the form chooses another one or removes it, since
+leaving a file field empty keeps whichever file is stored. When somebody else
+stored or removed that file in the meantime, the form comes back the same way,
+and its file field says what's stored now. For a file store, this compares what
+the row keeps of the file, so a store that keeps the same value for every file,
+like its type, and writes it under the identifier can't tell one file from the
+next. Keep a name or a version that changes with each file when that matters.
 
 This only covers the fields that the form enters, and a submission that
 doesn't come from the form, like a script that posts the fields itself, isn't
