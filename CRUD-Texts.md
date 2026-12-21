@@ -304,6 +304,12 @@ What is stored now, after a change made at the same time; `{0}` is the value.
 |---|---|
 | `crud.form.nowStoredFile` | `Now stored: a file of {0}` |
 
+`{0}` is what a file store keeps in the property, such as the name of the file, or the size of the file when the property is a byte[].
+
+| Key | English text |
+|---|---|
+| `crud.form.nowStoredInStore` | `Now stored: {0}` |
+
 No values.
 
 | Key | English text |
@@ -334,7 +340,7 @@ No values.
 |---|---|
 | `crud.file.chooseAgain` | `The browser doesn''t keep a chosen file, so choose it again before saving.` |
 
-`{0}` is what a file store keeps in the property, such as the name of the file.
+`{0}` is what a file store keeps in the property, such as the name of the file, or the size of the file when the property is a byte[].
 
 | Key | English text |
 |---|---|

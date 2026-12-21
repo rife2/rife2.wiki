@@ -782,6 +782,11 @@ and its file field says what's stored now. For a file store, this compares what
 the row keeps of the file, so a store that keeps the same value for every file,
 like its type, and writes it under the identifier can't tell one file from the
 next. Keep a name or a version that changes with each file when that matters.
+The field shows what the row keeps, like the name of the file. When that's
+something nobody reads, like a fingerprint, give `crud.form.nowStoredInStore`
+your own text, for instance `Now stored: another file`, and do the same for
+`crud.file.stored` unless `showFile` shows the file, see
+[Texts and Languages of the Admin Interface](CRUD-Texts).
 
 This only covers the fields that the form enters, and a submission that
 doesn't come from the form, like a script that posts the fields itself, isn't
