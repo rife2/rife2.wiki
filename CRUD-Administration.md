@@ -226,7 +226,7 @@ property that points back already shows them.
 A relationship to a bean that isn't in the administration, or to another
 column than its identifier, shows and is entered as the number it holds. A
 number that no row has is refused with "There's no Category with that
-number.", and the foreign key that `install()` creates for it keeps you from
+value.", and the foreign key that `install()` creates for it keeps you from
 deleting a row that others still point to, which is reported as a message
 instead of an error page. When the row that's deleted declares a collection
 of them with `manyToOneAssociation()`, the deletion goes ahead and they no
@@ -1017,6 +1017,21 @@ group("/admin", new CrudAdmin(datasource)
 [Styling the Admin Interface](CRUD-Styling) lists the custom properties and
 the classes that mark every part of the pages, and explains how to serve your stylesheet from a route.
 
+## Texts and languages
+
+Every text of the administration has a key, and a resource bundle of your own
+can reword any of them or translate them all:
+
+```java
+group("/admin", new CrudAdmin(datasource)
+    .texts("com.example.AdminTexts")
+    .locale(Context::locale)
+    .entity(Article.class));
+```
+
+[Texts and Languages of the Admin Interface](CRUD-Texts) explains how, and
+lists every key with its English text.
+
 ## The administration itself
 
 These options apply to the whole administration:
@@ -1116,7 +1131,8 @@ c.urlFor(admin.getEditRoute(Article.class)).pathInfo(String.valueOf(article.getI
 The messages that the next page shows are kept in the HTTP session, so the
 administration creates one. The datasource has to support transactions, and
 the first operation that stores something throws a
-`TransactionsRequiredException` when it doesn't. The pages are in English.
+`TransactionsRequiredException` when it doesn't. The pages are in English
+unless you give your own texts, see [Texts and languages](#texts-and-languages).
 
 The administration doesn't do authentication or CSRF protection itself. You
 add those in front of the group it's mounted in, like for your own routes, see

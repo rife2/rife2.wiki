@@ -237,8 +237,6 @@ The other parts that you're most likely to change are marked the same way:
 - The message at the top of a page is `crud-flash`, with `crud-flash-good` when
   something happened, `crud-flash-warn` when it didn't, and `crud-flash-error`
   when the database refused it.
-- `crud-hidden` holds text that only a screen reader reads, like the name of
-  the row that an Edit button belongs to.
 
 On a screen narrower than `34rem`, each row of a list is a card that labels its
 values with the names of their columns.
