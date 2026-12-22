@@ -83,10 +83,13 @@ The forms are generated from those constraints:
   `rangeEnd`, and steps of `0.01` from a `scale` of 2. Its `precision` counts
   digits, so the sign and the decimal point don't count against it.
 * A text gives a text field with `maxLength` as its `maxlength`, or a textarea
-  when `maxLength` is above 255. `email` and `url` give fields of that type.
+  when `maxLength` is above 255 or isn't set, and when the text already has
+  several lines. Give a short text a `maxLength`. `email` and `url` give fields
+  of that type.
 * A date whose `format` is exactly `yyyy-MM-dd`, `HH:mm` or
   `yyyy-MM-dd'T'HH:mm` gets the date, time or date and time control of the
-  browser, since that's the text those controls submit. A date without a
+  browser, since that's the text those controls submit. A `LocalDate` gets the
+  date control without a `format` too. Any other date without a
   `format` gets a text field that holds it exactly, like
   `20261210155934996-0500`, so saving the form loses nothing, but it's hard
   to edit. Give a date that's entered a `format`.
@@ -124,8 +127,9 @@ shows like `2026-12-10 15:59`, a day like `2026-12-10` and a time like
 `15:59`, in the list, its cards and the details. When no property is listed,
 it shows every property that the database stores, apart from the ordinal and
 the files. An
-entity without a manual order is shown in the order of its identifier, or the
-one that `sortBy` sets, until you sort a column.
+entity without a manual order is shown in the order that `sortBy` sets, or
+otherwise in the `defaultOrder` of its `ConstrainedBean`, until you sort a
+column. Without either, it's shown in the order of its identifier.
 
 When the table shows a column of text, or `searchAlso` names a property, the
 page has a search box. A search looks for what you type in those properties,
@@ -222,6 +226,14 @@ can see the entity that points. A collection declared with
 `manyToOneAssociation()` is listed the same way, by identifier, when its
 instances aren't in the administration. When they are, the list for the
 property that points back already shows them.
+
+On the edit page, "Show all" opens the list of those instances, filtered on
+the one you're editing, with its name above the table and a link that removes
+the filter. The add link next to it opens the form with that instance already
+chosen. You can still choose another one, and saving goes back to the list,
+filtered on the instance that you chose. The add link also shows when nothing
+points at the instance yet, and it's left out when the other entity isn't
+`addable` or when its add form doesn't enter the relationship.
 
 A relationship to a bean that isn't in the administration, or to another
 column than its identifier, shows and is entered as the number it holds. A
@@ -351,8 +363,15 @@ by it.
 
 A download is sent as an attachment, named after the entity, the instance and
 the property, like `model-3-preview`, with the type `application/octet-stream`.
-A property with a `mimeType` constraint has no column of its own, so the
-administration doesn't enter it.
+A property with a `mimeType` constraint has no column of its own, since the
+[content management framework](Content-Management-Framework) stores its
+content. The administration doesn't show or enter it, and says so in the log
+when it starts. An edit leaves the content alone, and deleting an instance
+deletes its content too, from the datasource of the administration and the
+`repository` of the property. An entity with its own `table` can share the
+location of its content with another entity, so that content isn't deleted.
+Delete it in an `afterDelete` hook, as well as content that you store anywhere
+else.
 
 The list only asks the database which rows hold a file, without reading its
 content. The selects, the names and the lists of the instances that point at
@@ -609,7 +628,12 @@ without a manual order:
   property with an `inList` constraint, one for each value and one for all of
   them, with the labels from `valueLabels`. A filter is part of the URL as
   `crudFilter.` followed by the name of the property, and it works together
-  with the search, the sort and the other filters. Filtering on any other
+  with the search, the sort and the other filters. A property that refers to
+  an instance of another entity in the administration gets a select with the
+  names of those instances instead of links. Every view of the list reads all
+  of them for that select, so don't offer it for an entity with a great many
+  instances. The names also show to a user whose role doesn't reach that
+  entity. Filtering on any other
   property throws an `InvalidPropertyTypeException`.
 * `secondaryColumns` marks columns as less important. The table hides them between
   the width of a phone and 64rem, and the cards on a phone and the details of
@@ -625,6 +649,30 @@ with what will be there and how it gets there, as text:
 .entity(Report.class, e -> e
     .empty("When a visitor reports a model, it shows here."))
 ```
+
+### Choices from code
+
+`choices` offers the values of a property in a select when they come from
+somewhere else than its constraints, like another table or a service:
+
+```java
+.entity(Discount.class, e -> e
+    .choices("sku", c -> products.namesBySku()))
+```
+
+It returns a map with a label for each value, and it's called at most once for
+each request that needs it. The select offers the labels in the order of the
+map, so use a `LinkedHashMap` when that matters. The table, the details and the
+hints about changes made at the same time show the labels too, a search finds
+a text value by its label, and sorting uses the stored values.
+
+A submitted value has to be one of the choices. A stored value that isn't
+offered anymore is kept until somebody chooses another one.
+
+The property has to hold text or a whole number, be entered by a form, and not
+have its values fixed by an enum or an `inList` constraint. This is also how a
+relationship that goes by a text column is entered, like one to the `sku` of a
+product.
 
 ### Naming the values
 

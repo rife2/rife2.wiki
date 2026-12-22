@@ -167,7 +167,9 @@ The other parts that you're most likely to change are marked the same way:
   the accent color.
 - Each list of the instances that point at the one that's edited or deleted
   is a `crud-related` section with a heading and a list, followed by a
-  `crud-related-more` line when it names only the first 20.
+  `crud-related-more` line when it names only the first 20 or
+  when there's nothing in it yet. The links to all of
+  them and to the add form have the `crud-related-link` class.
 - A boolean shows as Yes or No, in `crud-bool` with `crud-bool-yes` or
   `crud-bool-no`.
 - Every row has the id `crud-row-` followed by its identifier. After an edit, a
@@ -213,7 +215,8 @@ The other parts that you're most likely to change are marked the same way:
 - The filters above a list are in `crud-filters`, a grid with the labels in
   one column. Each one is a `crud-filter` with its `crud-filter-label`, then
   its `crud-filter-options` with a `crud-filter-option` for every value, and
-  `crud-filter-current` on the one that applies.
+  `crud-filter-current` on the one that applies. A filter on a reference is a
+  form with a `crud-filter-select` and a button instead.
 - A cell that a renderer fills with markup holds it in `crud-cell-html`.
 - Help underneath a field is `crud-help`.
 - The values above the edit form are a `crud-details` list that also has

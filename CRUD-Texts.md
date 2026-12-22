@@ -221,6 +221,12 @@ No values.
 |---|---|
 | `crud.browse.filterBy` | `Filter by {0}` |
 
+No values; the button next to the select of a filter.
+
+| Key | English text |
+|---|---|
+| `crud.browse.filterApply` | `Filter` |
+
 No values.
 
 | Key | English text |
@@ -360,7 +366,7 @@ No values.
 
 ## The details of an instance
 
-`{0}` is the label of the property.
+`{0}` is the label of the property, or the title of the list that a link shows all of.
 
 | Key | English text |
 |---|---|
