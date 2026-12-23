@@ -49,10 +49,11 @@ var payload = new JsonObject()
 `Json.toString()` turns any JSON value into a compact string, and
 `Json.toPrettyString()` into an indented one that spans multiple lines.
 They accept strings, numbers, booleans, `null`, maps, collections, arrays,
-dates, temporals, enums, `JsonObject` and `JsonArray`. Calling `toString()`
+dates, temporals, durations, enums, `UUID`, `Optional`, `JsonObject` and `JsonArray`. Calling `toString()`
 on a `JsonObject` or a `JsonArray` will also give you the compact form.
-Dates and temporals are written as ISO strings, and enums as the names of
-their constants.
+Dates, temporals and durations are written as ISO strings, and enums as the names
+of their constants. An `Optional` is written as what it contains, or as `null`
+when it's empty.
 
 ## Beans and records
 
