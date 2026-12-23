@@ -301,6 +301,10 @@ if (config.startSession(c, userId, false) != null) {
 }
 ```
 
+It returns `null` when your session validator refuses the user, or when the user
+doesn't have the role of the `AuthConfig`. An earlier login of the browser then
+stays as it is.
+
 Pass `true` instead of `false` to remember the login with a cookie of its
 own, which needs a remember manager.
 
