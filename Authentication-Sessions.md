@@ -106,6 +106,10 @@ backends. Most common authentication scenarios can be addressed with RIFE2's
 implementations and only require you to set up which routes you want to protect
 and how to login users.
 
+Programs that call your site don't use a session. They send a token with each
+request, which is explained in
+[Tokens for programs](Protected-Routes#tokens-for-programs).
+
 ---
 
 *Next learn more about [CSRF Protection](CSRF-Protection)*

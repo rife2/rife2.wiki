@@ -1,5 +1,6 @@
 RIFE2 offers a collection of [elements](Elements) that provide typical user
-login, authentication, identification and logout features.
+login, authentication, identification and logout features. Programs that call
+your site can authenticate with [tokens](#tokens-for-programs) instead.
 
 ## AuthConfig
 
