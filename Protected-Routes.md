@@ -313,6 +313,194 @@ than the 40 characters that `RifeConfig.authentication().getLoginMaximumLength()
 allows, is refused with an `AddUserErrorException` whose message says which
 check failed.
 
+## Tokens for programs
+
+A program that calls your site, like a script or an
+[MCP client](MCP-Server), can't fill in a login form. It sends a token with each
+request instead, in a header:
+
+```
+Authorization: Bearer rife2_...
+```
+
+A token belongs to a user, and lets the program do what that user can do on the
+routes that accept tokens. `DatabaseTokens` keeps them in your database:
+
+```java
+public class ShopSite extends Site {
+    final Datasource datasource = new Datasource( /* ... */ );
+    final DatabaseSessionValidator validator = DatabaseSessionValidatorFactory.instance(datasource);
+    final DatabaseTokens tokens = DatabaseTokensFactory.instance(datasource);
+    final AuthConfig auth = new AuthConfig(validator);
+
+    public void setup() {
+        group("/api", new Router() {
+            public void setup() {
+                before(new TokenAuthenticated(auth, tokens));
+                get("/orders", c -> {
+                    var user = auth.identityAttribute(c);
+                    c.setContentType("application/json");
+                    c.print(Json.toString(orders.of(user.getLogin())));
+                });
+            }
+        });
+        group(new Router() {
+            public void setup() {
+                before(new Authenticated(auth));
+                getPost("/tokens", () -> new Tokens(auth, tokens));
+                // ... the other pages
+            }
+        });
+    }
+}
+```
+
+Create its table once with `tokens.install()`, like the tables of your users.
+
+`TokenAuthenticated.token(c)` gives the token that a request arrived with, for
+instance to note its id and its name with what was changed. An API that reads the body of a
+request can limit it with `c.request().getBodyAsBytes(1_000_000)`, which returns
+`null` when there's more.
+
+A request without a valid token gets status 401, and one whose user doesn't
+have the role of the `AuthConfig` gets 403. It's never redirected to a login
+page, and the cookie of the pages isn't accepted. Keep these routes outside the
+routers that have `Authenticated` or [`CsrfProtected`](CSRF-Protection) in
+front, or [leave them out](CSRF-Protection#leaving-out-a-route).
+
+A user needs a page to create tokens and to erase them. A token is only known
+at the moment that it's created, because the database just stores a hash of it,
+so this page shows it once:
+
+```java
+public class Tokens implements Element {
+    final AuthConfig auth;
+    final TokenManager tokens;
+
+    public Tokens(AuthConfig auth, TokenManager tokens) {
+        this.auth = auth;
+        this.tokens = tokens;
+    }
+
+    public void process(Context c) {
+        c.preventCaching();
+        var t = c.template("tokens");
+        var user = auth.identityAttribute(c);
+        var userId = user.getAttributes().getUserId();
+
+        if (c.method() == RequestMethod.POST) {
+            if (c.hasParameterValue("erase")) {
+                tokens.eraseToken(userId, c.parameter("erase"));
+            } else {
+                var name = c.parameter("name", "").trim();
+                if (name.isEmpty() || name.length() > TokenManager.MAX_NAME_LENGTH) {
+                    t.setBlock("message", "wrongName");
+                } else {
+                    t.setValueEncoded("token", tokens.createToken(user, name, Duration.ofDays(90)));
+                    t.setBlock("message", "created");
+                }
+            }
+        }
+
+        tokens.listTokens(userId, token -> {
+            t.setValueEncoded("id", token.id());
+            t.setValueEncoded("name", token.name());
+            t.setValueEncoded("expires", token.expires() == null ? "never" : token.expires().toString());
+            t.setValueEncoded("used", token.lastUsed() == null ? "never" : token.lastUsed().toString());
+            t.appendBlock("tokens", "token");
+            return true;
+        });
+        c.print(t);
+    }
+}
+```
+
+This is its template, `tokens.html`:
+
+```html
+<!--v message--><!--/v-->
+<!--b created--><p>Copy your token now, it isn't shown again: <code><!--v token/--></code></p><!--/b-->
+<!--b wrongName--><p>A name has 1 to 100 characters.</p><!--/b-->
+
+<ul>
+<!--v tokens--><!--/v-->
+<!--b token-->
+  <li>
+    <!--v name/-->, expires <!--v expires/-->, last used <!--v used/-->
+    <form name="erase" action="{{v route:action:/}}" method="post">
+      <!--v route:inputs:/-->
+      <button name="erase" value="{{v id/}}">Erase</button>
+    </form>
+  </li>
+<!--/b-->
+</ul>
+
+<form name="create" action="{{v route:action:/}}" method="post">
+  <!--v route:inputs:/-->
+  <input name="name" maxlength="100" placeholder="What it's for">
+  <button>Create a token</button>
+</form>
+```
+
+Leave the duration `null` for a token that never expires. The moment that a token
+was last used is stored once an hour, so it can be that much too early.
+
+When you remove a user, erase their logins and their tokens afterwards, and do
+the same when a password is changed because somebody else may know it. Logging
+out or changing a password doesn't affect tokens by itself:
+
+```java
+validator.getSessionManager().eraseUserSessions(userId);
+validator.getRememberManager().eraseUserRememberIds(userId);
+tokens.eraseUserTokens(userId);
+```
+
+The id of a removed user can be given to a new one, so also remove or change
+what your own tables have for it.
+
+## Refusing some users
+
+A user who's blocked, or who hasn't confirmed their address, has to be refused
+by the [session validator](Authentication-Sessions#session-validation). It has a
+method for logins and one for tokens:
+
+```java
+public class ShopValidator extends BasicSessionValidator<DatabaseUsers, DatabaseSessions, DatabaseRemember> {
+    public ShopValidator(Datasource datasource) {
+        setCredentialsManager(DatabaseUsersFactory.instance(datasource));
+        setSessionManager(DatabaseSessionsFactory.instance(datasource));
+        setRememberManager(DatabaseRememberFactory.instance(datasource));
+    }
+
+    public int validateSession(String authId, String authData, SessionAttributes attributes)
+    throws SessionValidatorException {
+        var result = super.validateSession(authId, authData, attributes);
+        if (isAccessAuthorized(result) && isBlocked(getSessionManager().getSessionUserId(authId))) {
+            return SESSION_INVALID;
+        }
+        return result;
+    }
+
+    public boolean isUserAuthorized(long userId, String role) {
+        return !isBlocked(userId) && super.isUserAuthorized(userId, role);
+    }
+
+    private boolean isBlocked(long userId) {
+        // ... look it up in your own table
+    }
+}
+```
+
+Both are asked for each request, so blocking somebody works at once.
+`TokenAuthenticated` refuses to start with a validator of your own that doesn't
+have `isUserAuthorized`.
+
+Such a user can still fill in the login form with the right password, and then
+gets it back with an error. Override `sessionCreationError` in your login
+element to add your own.
+
+> **NOTE:** tokens are available as of RIFE2 v1.11.
+
 ---
 
 *Next learn more about [Workflow Continuations](Workflow-Continuations)*

@@ -88,6 +88,7 @@ each run live on the page and link to their own source.**
 * [Scheduler](Scheduler)
 * [Resource Abstraction](Resource-Abstraction)
 * [JSON](JSON)
+* [MCP Server](MCP-Server)
 * [`bld` tool documentation](https://github.com/rife2/bld/wiki)
 * Miscellaneous
   * [Requirements](Requirements)

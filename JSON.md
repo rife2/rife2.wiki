@@ -119,4 +119,4 @@ event builder can also serialize values directly with its `json()` method.
 
 ---
 
-*Next learn more about [What is bld?](https://github.com/rife2/bld/wiki)*
+*Next learn more about [MCP Server](MCP-Server)*

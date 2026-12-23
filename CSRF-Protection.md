@@ -6,7 +6,7 @@ your user never intended to perform it.
 RIFE2 protects against this by verifying that requests which change state
 provide a token that only your own pages know about. This protection is
 opt-in, so nothing will be verified until you add the `CsrfProtected`
-element.
+element, which is in `rife.engine.elements`.
 
 > **NOTE:** CSRF protection is available as of RIFE2 v1.10.
 
@@ -36,6 +36,39 @@ For instance, to also verify `GET`:
 ```java
 before(new CsrfProtected(EnumSet.of(RequestMethod.GET, RequestMethod.POST)));
 ```
+
+## Leaving out a route
+
+A route for programs, like an [MCP server](MCP-Server) or an API with
+[tokens](Protected-Routes#tokens-for-programs), can't provide a CSRF token and
+doesn't need one, since it never accepts the cookies of a browser. Place it in
+another router than the one that has `CsrfProtected`. When that's in front of
+your whole site, let it skip the route instead:
+
+```java
+public class MySite extends Site {
+    Route mcp;
+
+    public void setup() {
+        before(new CsrfProtected() {
+            public void process(Context c) {
+                if (c.route() != mcp) {
+                    super.process(c);
+                }
+            }
+        });
+        group(new Router() {
+            public void setup() {
+                before(new TokenAuthenticated(auth, tokens));
+                mcp = route("/mcp", new McpElement(server));
+            }
+        });
+        // ... the pages
+    }
+}
+```
+
+Only do this for routes that don't look at cookies.
 
 ## Providing the token
 
