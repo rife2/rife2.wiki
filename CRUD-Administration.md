@@ -462,7 +462,13 @@ runs at its own moment:
   instance as it was stored before. A `remove` that throws is logged, and the next page says
   that the operation succeeded but that the work after it failed. When your
   own code opened a transaction around the request, `remove` and `replaced`
-  run before it commits.
+  run before it commits. After an edit, the row is held while `remove` runs,
+  so another edit that stores a file for the same instance waits for it, like
+  everything else that changes the row, or its list when the entity is
+  ordered. A database only waits for so long before it refuses the other
+  change, so leave slow work to something that runs later. When another edit
+  already stored a file by then, `remove` isn't called. `replaced` is called
+  instead when the row keeps something else of that new file.
 
 A store that keeps each file under the same name, like the identifier above,
 replaces a file in place and has nothing more to do. One that gives every file
