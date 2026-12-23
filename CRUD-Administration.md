@@ -386,7 +386,9 @@ since the query manager loads such a bean whole. Hold its identifier in an
 
 `RifeConfig.engine().setFileUploadSizeLimit` limits the size of an upload,
 which is 2 MiB by default. A larger file is refused with a message that says
-the limit. The `maxLength` of a file in a `byte[]` limits its size in bytes
+the limit. All the files of a form can be ten times that together, and
+`setFileUploadTotalSizeLimit` changes it. A form that goes over that is answered
+with a plain 413. The `maxLength` of a file in a `byte[]` limits its size in bytes
 below that, like `maxLength(500_000)` for half a megabyte. The uploaded file is deleted when the request ends, and that's so for
 every file uploaded to a page of the administration, your own pages and
 actions included.

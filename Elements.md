@@ -160,6 +160,45 @@ you add to the response goes to the client and only comes back with its next
 request, so a later step of the same request doesn't see it. Keep a value that
 the rest of the request needs in a request attribute.
 
+## File uploads
+
+`c.file(name)` gives you an `UploadedFile`, whose `getFile()` is a temporary file
+on the server:
+
+```java
+post("/photo", c -> {
+    if (c.isFileEmpty("photo")) {
+        c.print("Choose a photo that's smaller than 2 MB.");
+        return;
+    }
+    Files.copy(c.file("photo").getFile().toPath(), photos.resolve(newName()));
+    c.print("Thanks!");
+});
+```
+
+The temporary file is deleted when the request ends. Move or copy it when you
+want to keep it, also when another thread or a later step of a
+[continuation](Continuations) still needs it.
+
+> **NOTE:** Before RIFE2 v1.11, uploaded files were only deleted when the JVM
+> exited. That still happens to the files that are left at that time.
+
+RIFE2 reads the form once it has found a route for the request, and
+`RifeConfig.engine()` limits how much of it is accepted:
+
+| Setting | Default | What happens beyond it |
+|---|---|---|
+| `setFileUploadSizeLimit` | 2 MiB for each file | the file is dropped and `wasSizeExceeded()` is `true`, or the answer is 413 with `setFileUploadSizeException(true)` |
+| `setFileUploadTotalSizeLimit` | 10 times the limit of a file, for all the files together (v1.11) | 413 |
+| `setMultipartPartLimit` | 1000 values and files (v1.11) | 400 |
+| `setMultipartTextSizeLimit` | 2 MiB for everything outside the files (v1.11) | 400 |
+
+`setFileUploadSizeCheck(false)` turns off the first two. A form that stops
+before its end is answered with 400.
+
+RIFE2 creates the upload directory so that only the user that runs your
+application can open it. A directory that exists already keeps its permissions.
+
 ---
 
 *Next learn more about [Field Annotations](Field-Annotations)*

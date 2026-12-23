@@ -62,13 +62,12 @@ name isn't case-sensitive, and the body can be text, bytes or a stream.
 
 RIFE2 parses the parameters itself, the same way as for a deployed site: from
 the query string, from the urlencoded bodies of `POST`, `PUT` and `PATCH`
-requests, and from multipart bodies with the usual upload limits. Like with
+requests, and from multipart bodies with the usual
+[upload limits](Elements#file-uploads). Like with
 Jetty, a request is answered with 400 when it has a malformed escape like
 `%zz`, or a urlencoded body that's larger than 200000 bytes or has more than
 1000 parameter names. `maxFormContentSize(int)` and `maxFormParameters(int)`
-change those limits. A multipart body that can't be read is answered with 400
-too, and an uploaded file that's too large with 413 when you made that an
-exception with `RifeConfig.engine().setFileUploadSizeException(true)`.
+change those limits.
 
 The cookies come from the `Cookie` header and the locales from
 `Accept-Language`. A request can only be handled once.
@@ -312,10 +311,9 @@ application owns:
 RifeConfig.engine().setFileUploadPath(dataDirectory + "/uploads");
 ```
 
-An uploaded file is otherwise only deleted when the JVM exits, which an app on a
-phone rarely does. Close the `UploadedFile` once you're done with it. When it
-starts, the site runner removes the uploads that an earlier run left in a file
-upload path that you set.
+An uploaded file is deleted when its request ends. When the system kills your
+application during a request, the file stays. If you set your own file upload path,
+the site runner removes those files from it the next time it starts.
 
 ## Long-running applications
 
