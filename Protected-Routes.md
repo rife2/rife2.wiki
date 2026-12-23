@@ -283,6 +283,11 @@ validator.getSessionManager().eraseUserSessions(userId);
 validator.getRememberManager().eraseUserRememberIds(userId);
 ```
 
+Do the same when you remove a user. The id of a removed user can be given to
+the next one that's added, and a login that's still stored would then work for
+that user. After removing all the users, use `eraseAllSessions()` and
+`eraseAllRememberIds()`.
+
 ## Logging in another way
 
 When a user is checked in another way than with the login form, like by

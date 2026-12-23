@@ -45,6 +45,13 @@ eraseAllRememberIds();                  // Removes all available remember IDs
 setRememberDuration(long milliseconds); // Sets the maximum time that a remember ID can be used
 ```
 
+`DatabaseRemember` only stores a hash of each remember ID, so the IDs can't be
+read from a copy of the database. IDs that were stored by an earlier version
+keep working until they're used or expire.
+
+> **NOTE:** the hashes, and refusing an expired ID before it's purged, are
+> available as of RIFE2 v1.11.
+
 ## Session validation
 
 The last piece of the authentication management is the `SessionValidator`
