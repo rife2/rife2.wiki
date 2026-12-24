@@ -96,7 +96,7 @@ only applies while the image is built.
 ## Inside an app
 
 A site can also be built into a shared library that an iOS, macOS,
-visionOS or Android app links, which answers its web view without a server.
+visionOS, Android or Linux app links, which answers its web view without a server.
 `rife.nativeapp` has the C functions that the app calls, and
 [rife2-native-app](https://github.com/rife2/rife2-native-app) has the code of
 the apps and a bld extension that builds the library and checks it. The

@@ -276,9 +276,9 @@ script that the pages need inside an app.
 
 The side of the web view is in
 [rife2-native-app](https://github.com/rife2/rife2-native-app): a Swift package
-for iOS, macOS and visionOS apps, the classes for Android apps, and a bld
-extension that builds the native library and checks that it answers like the
-JVM does.
+for iOS, macOS and visionOS apps, the classes for Android apps, the program for
+Linux apps, and a bld extension that builds the native library and checks that
+it answers like the JVM does.
 
 ### Bridging a web view yourself
 

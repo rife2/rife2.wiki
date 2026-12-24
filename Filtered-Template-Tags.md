@@ -53,8 +53,8 @@ the [reloader](Hot-Reload).
 
 ### The tag `context:nativeAppScript`
 
-As of RIFE2 v1.11, a site that runs inside an iOS, macOS, visionOS or Android app
-includes the script that its pages need there with this tag in their
+As of RIFE2 v1.11, a site that runs inside an iOS, macOS, visionOS, Android or
+Linux app includes the script that its pages need there with this tag in their
 `<head>`, after the viewport `<meta>`:
 
 ```html
