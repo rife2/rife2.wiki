@@ -332,6 +332,8 @@ The list below summarizes some of the most frequently used ones:
 ```java
 m.executeUpdate(Query);                                                 // execute an update query directly
 m.executeUpdate(Query, PreparedStatementHandler);                       // execute a customizable update query
+m.executeBatch(Query, Iterable);                                        // execute an update query for each bean, as a batch (v1.11)
+m.executeBatch(Query, Iterable, BiConsumer);                            // execute a customizable update query for each item, as a batch (v1.11)
 m.executeUpdate(String);                                                // execute update SQL directly
 m.executeQuery(ReadQuery, PreparedStatementHandler);                    // execute a customizable select query
 m.executeHasResultRows(ReadQuery, PreparedStatementHandler);            // check result rows of a customizable select query
@@ -344,6 +346,25 @@ m.inTransaction(TransactionUser);                                       // execu
 
 // ... and much more ...
 ```
+
+## Records
+
+A record works wherever these queries take a bean, both to store its
+components in the columns with the same names and to fetch rows:
+
+```java
+record City(int id, String name) {}
+
+m.executeBatch(new Insert(datasource).into("city").fieldsParameters(City.class),
+    List.of(new City(1, "Ghent"), new City(2, "Bruges")));
+List<City> cities = m.executeFetchAllBeans(new Select(datasource).from("city"), City.class);
+```
+
+A batch is a lot faster than executing the query for each of them, and it's
+executed in a transaction, so either all of it is stored or nothing is.
+
+> **NOTE:** records in queries and `executeBatch` are available as of RIFE2
+> v1.11.
 
 ---
 

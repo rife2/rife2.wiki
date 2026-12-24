@@ -102,6 +102,19 @@ it in a header:
 
 You can also get the token in your element with `c.csrfToken()`.
 
+## Testing
+
+In an [out-of-container test](Out-of-container-Testing), you get the form from
+the page, fill it in and submit it, like a browser would. The token is one of
+its inputs, so there's nothing to do for it:
+
+```java
+var m = new MockConversation(new MySite());
+var form = m.doRequest("/add").getParsedHtml().getForms().get(0);
+form.setParameter("name", "Ada");
+assertEquals(200, form.submit().getStatus());
+```
+
 ## How the token works
 
 The first time a browser needs a token, RIFE2 generates 32 random bytes

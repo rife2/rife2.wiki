@@ -108,6 +108,9 @@ c.method();                                // the request method as an enum
 c.parameters();                            // the request parameters (query, form, path info)
 c.parameter(String name);                  // the first value of a named request parameter
 c.parameterValues(String name);            // the value array of a named request parameter
+c.parameterLocalDate(String name);         // the value of a date field, null when it isn't a date (v1.11)
+c.parameterLocalDateTime(String name);     // the value of a datetime-local field (v1.11)
+c.parameterLocalTime(String name);         // the value of a time field (v1.11)
 c.parametersBean(Class klass);             // new bean instance with properties filled from parameters
 c.parametersBean(Object bean);             // existing bean with properties filled from parameters
 c.parametersBean(Class klass,
@@ -154,6 +157,10 @@ c.response();                              // direct access to the Response meth
 
 // ... and much more ...
 ```
+
+As of RIFE2 v1.11, a date or a time in a bean is also accepted in the formats
+that a browser sends for `date`, `datetime-local` and `time` fields, like
+`2026-12-24`. With a `format` constraint, a property only accepts that format.
 
 The cookie methods read the cookies that the request brought. A cookie that
 you add to the response goes to the client and only comes back with its next

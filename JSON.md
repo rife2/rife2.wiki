@@ -87,6 +87,26 @@ application stores.
 When a bean has cyclical references, the conversion will throw an
 `IllegalArgumentException` instead of recursing endlessly.
 
+## Answering with JSON
+
+`c.printJson()` prints any of these values in an element, a bean, a record or
+a list of them for instance, and sets the content type of the response:
+
+```java
+get("/products", c -> c.printJson(products));
+get("/product", PathInfoHandling.MAP(m -> m.p("id")), c -> {
+    var product = find(c.parameterInt("id"));
+    if (product == null) {
+        c.setStatus(404);
+        c.printJson(Map.of("error", "There's no such product"));
+    } else {
+        c.printJson(product);
+    }
+});
+```
+
+> **NOTE:** `printJson` is available as of RIFE2 v1.11.
+
 ## JSON templates
 
 The [template engine](Bidirectional-Templates) also has a JSON template

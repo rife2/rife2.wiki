@@ -65,7 +65,6 @@ of your application:
 
 ```java
 var state = DatabaseResourcesFactory.instance(datasource);
-state.install(); // creates the table for the version, only do this once
 var migrations = new DbMigrations(datasource)
     .state(state)
     .add(1, new CreateArticles())
@@ -89,14 +88,21 @@ changes behind.
 
 The current version is stored as the content of a resource through the
 [resource abstraction](Resource-Abstraction). You can use
-`DatabaseResources`, which you have to install once beforehand, to store it in
-the same database, or `DirectoryResources` to store it as a plain file:
+`DatabaseResources` to store it in the same database, or
+`DirectoryResources` to store it as a plain file:
 
 ```java
 var migrations = new DbMigrations(datasource)
     .state(new DirectoryResources(new File("data")), "schema/version")
     .add(1, new CreateArticles());
 ```
+
+`migrate()` and `baseline()` create the table that `DatabaseResources` needs
+when it isn't there yet, and nothing is migrated when the version can't be
+read.
+
+> **NOTE:** the table is created for you as of RIFE2 v1.11, call `install()`
+> on the `DatabaseResources` once beforehand with an earlier version.
 
 The resource name defaults to `rife/migrations/version`, and you can
 change it through `RifeConfig.migrations()` or for each instance. RIFE2
