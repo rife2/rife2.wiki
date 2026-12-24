@@ -40,9 +40,9 @@ application updates the list in every connected browser, and
 your form inputs, so an existing form carries the token without a template
 change.
 
-RIFE2 keeps pace with modern Java too. On Java 21 and later, the embedded server
-runs every request on its own virtual thread with no configuration, so ordinary
-blocking code can scale to many concurrent I/O-bound requests, and
+RIFE2 keeps pace with modern Java too. On Java 21 and later, the embedded Jetty
+server runs every request on its own virtual thread with no configuration, so
+ordinary blocking code can scale to many concurrent I/O-bound requests, and
 [continuations](Continuations) and the [workflow engine](Work-Coordination)
 extend that same sequential model across requests. Because everything is plain,
 type-safe Java with no hidden XML, YAML or reflection, the compiler and an AI

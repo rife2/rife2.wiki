@@ -64,8 +64,10 @@ increasing version numbers, and this list is the complete migration history
 of your application:
 
 ```java
+var state = DatabaseResourcesFactory.instance(datasource);
+state.install(); // creates the table for the version, only do this once
 var migrations = new DbMigrations(datasource)
-    .state(DatabaseResourcesFactory.instance(datasource))
+    .state(state)
     .add(1, new CreateArticles())
     .add(2, new AddPublicationDate());
 migrations.migrate();
@@ -87,7 +89,7 @@ changes behind.
 
 The current version is stored as the content of a resource through the
 [resource abstraction](Resource-Abstraction). You can use
-`DatabaseResources`, which you have to install beforehand, to store it in
+`DatabaseResources`, which you have to install once beforehand, to store it in
 the same database, or `DirectoryResources` to store it as a plain file:
 
 ```java

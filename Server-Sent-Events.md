@@ -34,8 +34,8 @@ public class HelloSse extends Site {
 }
 ```
 
-RIFE2's embedded server automatically uses virtual threads on Java 21 and
-later, so each open event stream will occupy a virtual thread instead of a
+RIFE2's embedded Jetty server automatically uses virtual threads on Java 21
+and later, so each open event stream will occupy a virtual thread instead of a
 platform thread, and this blocking style won't limit how many streams can
 be open at the same time.
 
@@ -566,8 +566,8 @@ requirements:
   open, so on a servlet container that uses a thread for each request, a
   large number of streams can use up all the request threads. On Java 21 and
   later, the best way to address this is to configure the container to use
-  virtual threads for requests, which the embedded server does
-  automatically.
+  virtual threads for requests, which the embedded Jetty server
+  does automatically.
 * **Detached broadcaster mode** (`c.sse(broadcaster)`) uses asynchronous
   request processing, which the servlet specification disables by default.
   The RIFE2 filter, and any other filters and the servlet that handle the
