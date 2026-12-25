@@ -361,7 +361,8 @@ List<City> cities = m.executeFetchAllBeans(new Select(datasource).from("city"), 
 ```
 
 A batch is a lot faster than executing the query for each of them, and it's
-executed in a transaction, so either all of it is stored or nothing is.
+executed in a transaction, so either all of it is stored or nothing is. When you
+already have a transaction around it, an error rolls that one back entirely.
 
 > **NOTE:** records in queries and `executeBatch` are available as of RIFE2
 > v1.11.
