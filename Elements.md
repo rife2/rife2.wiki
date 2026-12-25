@@ -203,8 +203,67 @@ RIFE2 reads the form once it has found a route for the request, and
 `setFileUploadSizeCheck(false)` turns off the first two. A form that stops
 before its end is answered with 400.
 
+### Settings for a site or a group
+
+`uploads` in the `setup()` method of a site or a group sets where its files are
+stored and how large they can be:
+
+```java
+public class MySite extends Site {
+    static final long MB = 1024 * 1024;
+
+    public void setup() {
+        uploads(u -> u.directory(Path.of("/var/lib/mysite/uploads")).sizeLimit(5 * MB));
+        post("/avatar", Avatar.class);
+
+        group("/videos", new Router() {
+            public void setup() {
+                uploads(u -> u.sizeLimit(500 * MB));
+                post("/add", AddVideo.class);
+            }
+        });
+    }
+}
+```
+
+| Method | Setting of `RifeConfig.engine()` that it replaces |
+|---|---|
+| `directory` | `setFileUploadPath` |
+| `sizeLimit` | `setFileUploadSizeLimit` |
+| `totalSizeLimit` | `setFileUploadTotalSizeLimit` |
+| `sizeCheck` | `setFileUploadSizeCheck` |
+| `sizeException` | `setFileUploadSizeException` |
+| `partLimit` | `setMultipartPartLimit` |
+| `textSizeLimit` | `setMultipartTextSizeLimit` |
+
+What a group doesn't set comes from the groups around it, then from the site,
+and finally from `RifeConfig.engine()`. A `sizeLimit` without a
+`totalSizeLimit` also sets the limit of all files together to ten times that
+size. `c.router().uploadSettings().getSizeLimit()` gives you the limit of the
+route that's handled, to tell a visitor about it.
+
+RIFE2 reads the form before the elements that you add with `before()`. A visitor
+who isn't logged in can therefore send files up to the limit of the group before
+your site refuses them, so only raise it for the routes that need it.
+
+> **NOTE:** `uploads` is available as of RIFE2 v1.11.
+
+### The upload directory
+
 RIFE2 creates the upload directory so that only the user that runs your
 application can open it. A directory that exists already keeps its permissions.
+
+Each process has its own directory inside it, with a file named `lock` that
+stays locked while the process runs. The users that can read the upload
+directory can read this one too, for instance to check the files for viruses. When a process is killed during a
+request, its uploaded files stay behind. The next time that a site starts with
+the same upload directory, RIFE2 removes them, but never the files of a process
+that still runs. Give each computer its own upload directory when they share a
+network drive, since not every network drive has locks that work between
+computers.
+
+> **NOTE:** the directory for each process and the removal of files that were
+> left behind are available as of RIFE2 v1.11.
 
 ---
 

@@ -308,12 +308,19 @@ inside the temporary directory by default. Set it to a directory that your
 application owns:
 
 ```java
-RifeConfig.engine().setFileUploadPath(dataDirectory + "/uploads");
+public void setup() {
+    uploads(u -> u.directory(dataDirectory.resolve("uploads")));
+    // ...
+}
 ```
 
 An uploaded file is deleted when its request ends. When the system kills your
-application during a request, the file stays. If you set your own file upload path,
-the site runner removes those files from it the next time it starts.
+application during a request, the file stays until the next time that the site
+starts, see [the upload directory](Elements#the-upload-directory). RIFE2 keeps a
+file in that directory locked while your application runs. On iOS, use a
+directory in the container of the application itself and not one that it shares
+with its extensions, since the system can end an application that keeps a file
+in a shared container locked while it's suspended.
 
 ## Long-running applications
 
