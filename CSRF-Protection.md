@@ -209,6 +209,11 @@ The [authentication](Authentication-Sessions) cookies use
 
 ## What isn't verified
 
+Requests that only read aren't verified, so a page of another site can still make
+your routes run. [`SameOrigin`](Local-Site-Security#requests-of-other-sites)
+refuses those, and [`AllowedHosts`](Local-Site-Security#the-host-name) stops a
+page that pretends to be yours and could read the token.
+
 Streams of [server-sent events](Server-Sent-Events) are `GET` requests
 and aren't verified, since `EventSource` can't send headers and a stream
 doesn't change state. Cross-origin access to them is controlled by the
@@ -221,4 +226,4 @@ verified like any other.
 
 ---
 
-*Next learn more about [Protected Routes](Protected-Routes)*
+*Next learn more about [Local Site Security](Local-Site-Security)*
