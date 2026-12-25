@@ -164,7 +164,8 @@ use `CsrfProtected` as well.
 
 In those same places, a page with `Referrer-Policy: no-referrer` sends its own
 forms with the origin `null`, which is refused. Use `same-origin` instead, like
-`isolated()` below does.
+`isolated()` below does. A `<meta name="referrer">` tag in your page overrides the
+header, so look there too when your own forms are refused.
 
 ## The headers
 
